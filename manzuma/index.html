@@ -167,6 +167,7 @@ textarea{min-height:90px}
 .tj-h,.tj-l,.tj-s{color:#AAAAAA}.tj-n{color:#537FFF}.tj-p{color:#4050FF}.tj-m{color:#000EBC}.tj-o{color:#2144C1}.tj-q{color:#DD0008}.tj-c{color:#D500B7}.tj-f{color:#9400A8}.tj-w{color:#58B800}.tj-i{color:#26BFFD}.tj-a{color:#169777}.tj-u{color:#169200}.tj-d,.tj-b{color:#A1A1A1}.tj-g{color:#FF7E1E}
 [data-theme=dark] .tj-h,[data-theme=dark] .tj-l,[data-theme=dark] .tj-s{color:#8b8b8b}[data-theme=dark] .tj-n{color:#86a6ff}[data-theme=dark] .tj-p{color:#949cff}[data-theme=dark] .tj-m{color:#7d88ff}[data-theme=dark] .tj-o{color:#7896ff}[data-theme=dark] .tj-q{color:#ff6b6f}[data-theme=dark] .tj-c{color:#ff74ee}[data-theme=dark] .tj-f{color:#d77ce9}[data-theme=dark] .tj-w{color:#8be04a}[data-theme=dark] .tj-i{color:#62d6ff}[data-theme=dark] .tj-a{color:#3fd0aa}[data-theme=dark] .tj-u{color:#5ad655}[data-theme=dark] .tj-d,[data-theme=dark] .tj-b{color:#b9b9b9}[data-theme=dark] .tj-g{color:#ffa45f}
 nav#tabs button{font-size:.68rem}
+.tjrule{border-top:1px solid var(--line);padding:.6rem 0}.exrow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.3rem 0}.qtext.ex{flex:1;min-width:12rem;font-size:1.35rem;line-height:2;text-align:start;text-align-last:auto}.tj.hl{background:color-mix(in srgb,currentColor 14%,transparent);border-radius:4px;font-weight:700}
 @media print{header,nav#tabs,#lesson .top,.noprint{display:none!important}body{padding:0}#lesson{position:static}.card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
@@ -1276,16 +1277,17 @@ function rcFolder(){return RECITERS[S.set.rc||'m'][1]}
 function aKey(s,a){return 'a:'+rcFolder()+':'+s+':'+a}
 function aUrl(s,a){return 'https://everyayah.com/data/'+rcFolder()+'/'+('00'+s).slice(-3)+('00'+a).slice(-3)+'.mp3'}
 var AU=new Audio();AU.preload='auto';var lastBlob=null;
-function srcFor(s,a){return iget(aKey(s,a)).then(function(b){if(lastBlob){URL.revokeObjectURL(lastBlob);lastBlob=null}if(b){lastBlob=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));return lastBlob}return aUrl(s,a)})}
+function fetchSave(s,a){var k=aKey(s,a);return iget(k).then(function(b){if(b)return b;if(navigator.onLine===false)return null;return fetch(aUrl(s,a)).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(buf){return iput(k,buf).then(function(){return buf},function(){return buf})}).catch(function(){return null})})}
+function srcFor(s,a){return fetchSave(s,a).then(function(b){if(lastBlob){URL.revokeObjectURL(lastBlob);lastBlob=null}if(b){lastBlob=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));return lastBlob}return aUrl(s,a)})}
 
 // ---- المشغّل ----
 var PL={on:false,q:[],i:0,k:0,tm:null};
-function plStop(){PL.on=false;clearTimeout(PL.tm);try{AU.pause()}catch(e){}$$('.ay.cur',LV).forEach(function(e){e.classList.remove('cur')});var b=$('#hPlay');if(b)b.textContent='▶ تشغيل'}
-function plPlay(q){PL.q=q;PL.i=0;PL.k=0;PL.on=true;var b=$('#hPlay');if(b)b.textContent='⏸ إيقاف';plStep()}
+function plStop(){PL.on=false;clearTimeout(PL.tm);try{AU.pause()}catch(e){}$$('.ay.cur',LV).forEach(function(e){e.classList.remove('cur')});$$('.plbtn',LV).forEach(function(b){b.textContent=b.dataset.lbl})}
+function plPlay(q){PL.q=q;PL.i=0;PL.k=0;PL.on=true;$$('.plbtn',LV).forEach(function(b){b.textContent='⏸ إيقاف'});plStep()}
 function plStep(){if(!PL.on)return;if(PL.i>=PL.q.length){if(S.set.loop){PL.i=0;PL.k=0}else{plStop();toast('انتهى المقطع. أحسنتِ');return}}
  var it=PL.q[PL.i];$$('.ay.cur',LV).forEach(function(e){e.classList.remove('cur')});var el=$('.ay[data-a="'+it[1]+'"]',LV);if(el&&it[2]!=='b'){el.classList.add('cur');try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
  var c=$('#hNow');if(c)c.textContent=it[2]==='b'?'البسملة':'الآية '+arN(it[1])+(it[3]>1?' · التكرار '+arN(PL.k+1)+' من '+arN(it[3]):'');
- srcFor(it[0],it[2]==='b'?1:it[1]).then(function(src){if(!PL.on)return;AU.src=src;var p=AU.play();if(p&&p.catch)p.catch(function(){plStop();toast('تعذّر تشغيل الصوت: تحتاجين إنترنت أو حفظ صوت السورة مسبقًا')})})}
+ srcFor(it[0],it[2]==='b'?1:it[1]).then(function(src){if(!PL.on)return;AU.src=src;var nx=PL.q[PL.i+1];if(nx)fetchSave(nx[0],nx[2]==='b'?1:nx[1]);var p=AU.play();if(p&&p.catch)p.catch(function(){plStop();toast('تعذّر تشغيل الصوت: تحتاجين إنترنت أو حفظ صوت السورة مسبقًا')})})}
 AU.onended=function(){if(!PL.on)return;var it=PL.q[PL.i],gap=S.set.gap&&it[2]!=='b'?Math.min(15000,(AU.duration||4)*1000*1.1):250;
  var c=$('#hNow');if(S.set.gap&&it[2]!=='b'&&c)c.textContent='🗣 ردّدي الآية '+arN(it[1])+' الآن…';
  PL.tm=setTimeout(function(){PL.k++;if(PL.k>=it[3]){PL.k=0;PL.i++}plStep()},gap)};
@@ -1333,11 +1335,12 @@ function renderSurah(){var s=SV.s,d=SV.d,n=d.ayat.length,col=S.set.tjOff?0:1,h='
   h+='<div class="small" style="margin-top:.5rem">تكرار كل آية:</div><div class="chips">'+[1,3,5,10].map(function(r){return '<button class="chip" data-rep="'+r+'" aria-pressed="'+(SV.rep===r)+'">'+arN(r)+'</button>'}).join('')+'</div>';
   h+='<div class="chips"><button class="chip" id="hGap" aria-pressed="'+!!S.set.gap+'">🗣 وقفة للترديد بعد كل آية</button><button class="chip" id="hLoop" aria-pressed="'+!!S.set.loop+'">🔁 إعادة المقطع</button></div>';
   h+='<div class="chips">'+Object.keys(RECITERS).map(function(k){return '<button class="chip" data-rc="'+k+'" aria-pressed="'+((S.set.rc||'m')===k)+'">'+RECITERS[k][0]+'</button>'}).join('')+'</div>';
-  h+='<div class="row"><button class="btn" id="hPlay">▶ تشغيل</button><span id="hNow" class="small muted"></span></div>';
+  h+='<div class="row"><button class="btn plbtn" id="hPlay" data-lbl="▶ تشغيل">▶ تشغيل</button><span id="hNow" class="small muted"></span></div>';
   h+='<div class="small" style="margin-top:.6rem">الإخفاء التدريجي:</div><div class="chips">'+['النص كاملًا','أوائل الكلمات','أول كلمة','مخفي'].map(function(t,i){return '<button class="chip" data-hide="'+i+'" aria-pressed="'+(SV.hide===i)+'">'+t+'</button>'}).join('')+'</div>';
   h+='<div class="row" style="margin-top:.4rem"><button class="btn ghost" id="hRec">🎙 سجّلي تلاوتك</button><button class="btn ghost sm" id="hSave">⬇️ احفظي صوت السورة دون إنترنت</button></div><div id="hRecBox"></div>';
   h+='<div id="hScore" class="small"></div></div>';
  }
+ if(SV.mode!=='halaqa')h+='<div class="row"><button class="btn plbtn" id="rPlay" data-lbl="▶ استمعي للسورة مع المتابعة">▶ استمعي للسورة مع المتابعة</button><span id="hNow" class="small muted"></span></div>';
  h+='<div class="card mushaf'+(SV.hide?' hidden-mode':'')+'" id="mushaf">';
  if(s!==1&&s!==9)h+='<div class="basmala qtext">'+tajHTML(QT[1][0][2],col)+'</div>';
  if(SV.mode==='tafsir'){d.tf.forEach(function(g){h+='<div class="tgrp"><div class="qtext">';for(var a=g[1];a<=g[2];a++)h+=ayahHTML(d.ayat[a-1],col);h+='</div><p class="tafs"><span class="lbl2">التفسير الميسر ('+arN(g[1])+(g[2]>g[1]?'–'+arN(g[2]):'')+')</span> '+esc(g[3])+'</p></div>'})}
@@ -1355,6 +1358,7 @@ function bindSurah(){var s=SV.s,d=SV.d;
  $$('[data-mode]',LV).forEach(function(b){b.onclick=function(){plStop();SV.mode=b.dataset.mode;SV.hide=0;renderSurah()}});
  $('#tjTog').onclick=function(){S.set.tjOff=!S.set.tjOff;save();renderSurah()};
  $$('.ay',LV).forEach(function(el){el.onclick=function(){var a=+el.dataset.a;ayTap(a,el)}});
+ var rp=$('#rPlay');if(rp)rp.onclick=function(){if(PL.on){plStop();return}plPlay(buildQueue(s,1,d.ayat.length,1))};
  if(SV.mode!=='halaqa')return;
  $('#hFrom').onchange=function(){SV.from=+this.value;if(SV.to<SV.from)SV.to=SV.from;renderSurah()};
  $('#hTo').onchange=function(){SV.to=+this.value;if(SV.from>SV.to)SV.from=SV.to;renderSurah()};
@@ -1432,13 +1436,23 @@ function rLib(){var el=$('#v-lib'),h='<h2>📖 المصحف والمكتبة</h2
  [1].concat((function(){var a=[];for(var s=114;s>=78;s--)a.push(s);return a})()).forEach(function(s){var z=(S.hifz||{})[s];h+='<button class="sbtn'+(z&&z.m?' mem':'')+'" data-sur="'+s+'"><span class="sn">'+arN(s)+'</span>'+SN[s]+'</button>'});
  h+='</div></div>';
  h+='<details class="card"><summary><b>باقي السور (تُحمَّل مرة واحدة مع الإنترنت)</b></summary><div class="sgrid">';for(var s=2;s<=77;s++)h+='<button class="sbtn" data-sur="'+s+'"><span class="sn">'+arN(s)+'</span>'+SN[s]+'</button>';h+='</div></details>';
+ h+='<div class="card"><b>🔊 الصوت</b><p class="small">يعمل الصوت تلقائيًا: عند الاتصال يُجلب من الإنترنت <b>ويُحفظ على جهازك فورًا</b>، فما سمعتِه مرة يعمل بعدها دون إنترنت. ولحفظ كل شيء مسبقًا:</p><div class="row"><button class="btn" id="saveAll">⬇️ احفظي صوت الفاتحة وجزء عمّ كاملًا (نحو 80 ميغابايت)</button></div><p class="small muted">القارئ: '+RECITERS[S.set.rc||'m'][0]+'. يُفضّل شبكة Wi‑Fi. إن انقطع الحفظ، اضغطي الزر مرة أخرى فيكمل من حيث توقف.</p></div>';
+ h+='<details class="card" id="tjBox"><summary><b>🎨 تعلّمي أحكام التجويد بالأمثلة المسموعة</b></summary><p class="small muted">لكل حكم أمثلة من جزء عمّ، ملوّن فيها الحكم وحده. استمعي للحصري وركّزي على موضع اللون، ثم ردّدي.</p><div id="tjEx"></div></details>';
  h+='<details class="card"><summary><b>📜 الأربعون النووية (42 حديثًا بنصوصها)</b></summary><div class="hlist">';
  for(var i=0;i<42;i++)h+='<button class="lrow'+(S.hadith&&S.hadith[i]?' done':'')+'" data-hd="'+i+'"><span class="chk">'+(S.hadith&&S.hadith[i]?'✓':arN(i+1))+'</span><span class="ln">'+esc(NAWAWI[i])+'</span></button>';
  h+='</div></details>';
  h+='<details class="card"><summary><b>كيف أستعمل حلقة التحفيظ؟</b></summary><ol><li>افتحي السورة، واختاري «حلقة التحفيظ».</li><li>حددي المقطع (مثلًا 3 آيات)، واجعلي التكرار 3، وشغّلي واستمعي مع النظر.</li><li>فعّلي «وقفة للترديد» وردّدي خلف الشيخ.</li><li>اختاري «أوائل الكلمات» واقرئي، ثم «أول كلمة»، ثم «مخفي».</li><li>في «مخفي»: اقرئي كل آية من حفظك ثم اضغطيها لتكشفيها وقيّميها ✓ أو ✗.</li><li>سجّلي تلاوة المقطع كاملًا بزر 🎙 واستمعي لها، وقارنيها بالحصري.</li><li>عند تقييم كل آيات السورة ✓ في وضع «مخفي»، تُسجَّل محفوظة وتدخل جدول المراجعة.</li></ol><p class="small muted">الصوت يحتاج إنترنت أول مرة. اضغطي «احفظي صوت السورة دون إنترنت» وأنت متصلة، فيعمل بعدها دون اتصال على الجهاز نفسه.</p></details>';
  el.innerHTML=h;
  $$('[data-sur]',el).forEach(function(b){b.onclick=function(){openSurah(+b.dataset.sur,{mode:b.dataset.mode||'read'})}});
- $$('[data-hd]',el).forEach(function(b){b.onclick=function(){openHadith(+b.dataset.hd)}})}
+ $$('[data-hd]',el).forEach(function(b){b.onclick=function(){openHadith(+b.dataset.hd)}});
+ var sa=$('#saveAll');sa.onclick=function(){var l=[[1,1]];[1].concat(range(78,114)).forEach(function(s){QT[s].forEach(function(r){l.push([s,r[0]])})});saveAudio(0,l,sa)};
+ var tx=$('#tjEx');$('#tjBox').addEventListener('toggle',function(){if(tx.dataset.done)return;tx.dataset.done=1;tx.innerHTML=tjExamples();$$('[data-ex]',tx).forEach(function(b){b.onclick=function(){var p=b.dataset.ex.split(':');exPlay(+p[0],+p[1])}})})}
+function range(a,b){var r=[];for(var i=a;i<=b;i++)r.push(i);return r}
+function tjExamples(){var h='',order=range(90,114).reverse().concat([1]);
+ TJ_ORDER.forEach(function(k){var ex=[];order.some(function(s){(QT[s]||[]).some(function(r){if(r[2].indexOf('['+k+'[')>=0&&ex.length<3)ex.push([s,r[0],r[2]]);return ex.length>=3});return ex.length>=3});
+  if(!ex.length)return;h+='<div class="tjrule"><b><span class="sw tj-'+k+'">ــــ</span> '+TJ[k]+'</b>';
+  ex.forEach(function(e){h+='<div class="exrow"><span class="qtext ex">'+e[2].replace(/\[([a-z])\[([^\]]*)\]/g,function(m,t,x){return t===k?'<span class="tj tj-'+t+' hl">'+x+'</span>':x})+'</span><button class="btn sm ghost" data-ex="'+e[0]+':'+e[1]+'">▶ '+SN[e[0]]+' '+arN(e[1])+'</button></div>'});h+='</div>'});return h}
+var EXA=new Audio();function exPlay(s,a){fetchSave(s,a).then(function(buf){EXA.src=buf?URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'})):aUrl(s,a);var p=EXA.play();if(p&&p.catch)p.catch(function(){toast('الصوت يحتاج إنترنت أول مرة')})})}
 
 // ---- مساعدة التشغيل ----
 var IS_APP=!!window.MANZUMA_PWA,IS_STANDALONE=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
