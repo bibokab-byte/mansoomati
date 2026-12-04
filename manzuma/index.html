@@ -167,6 +167,7 @@ textarea{min-height:90px}
 .tj-h,.tj-l,.tj-s{color:#AAAAAA}.tj-n{color:#537FFF}.tj-p{color:#4050FF}.tj-m{color:#000EBC}.tj-o{color:#2144C1}.tj-q{color:#DD0008}.tj-c{color:#D500B7}.tj-f{color:#9400A8}.tj-w{color:#58B800}.tj-i{color:#26BFFD}.tj-a{color:#169777}.tj-u{color:#169200}.tj-d,.tj-b{color:#A1A1A1}.tj-g{color:#FF7E1E}
 [data-theme=dark] .tj-h,[data-theme=dark] .tj-l,[data-theme=dark] .tj-s{color:#8b8b8b}[data-theme=dark] .tj-n{color:#86a6ff}[data-theme=dark] .tj-p{color:#949cff}[data-theme=dark] .tj-m{color:#7d88ff}[data-theme=dark] .tj-o{color:#7896ff}[data-theme=dark] .tj-q{color:#ff6b6f}[data-theme=dark] .tj-c{color:#ff74ee}[data-theme=dark] .tj-f{color:#d77ce9}[data-theme=dark] .tj-w{color:#8be04a}[data-theme=dark] .tj-i{color:#62d6ff}[data-theme=dark] .tj-a{color:#3fd0aa}[data-theme=dark] .tj-u{color:#5ad655}[data-theme=dark] .tj-d,[data-theme=dark] .tj-b{color:#b9b9b9}[data-theme=dark] .tj-g{color:#ffa45f}
 nav#tabs button{font-size:.68rem}
+.guide li{margin:.45rem 0}.guide ul{margin:.2rem 0}
 .tjrule{border-top:1px solid var(--line);padding:.6rem 0}.exrow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.3rem 0}.qtext.ex{flex:1;min-width:12rem;font-size:1.35rem;line-height:2;text-align:start;text-align-last:auto}.tj.hl{background:color-mix(in srgb,currentColor 14%,transparent);border-radius:4px;font-weight:700}
 @media print{header,nav#tabs,#lesson .top,.noprint{display:none!important}body{padding:0}#lesson{position:static}.card{box-shadow:none;break-inside:avoid}}
 </style>
@@ -1007,7 +1008,7 @@ document.addEventListener('click',function(e){var s=e.target.closest&&e.target.c
 // ---------- navigation ----------
 var cur='today';
 function go(v){cur=v;$$('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});$$('#tabs button').forEach(function(b){b.setAttribute('aria-current',b.dataset.v===v)});
- ({today:rToday,tracks:rTracks,cards:rCards,review:rReview,more:rMore,lib:rLib})[v]();window.scrollTo(0,0);S.set.tab=v;save()}
+ if(v==='more'&&!S.set.guideSeen)S.set.guideOpen=1;({today:rToday,tracks:rTracks,cards:rCards,review:rReview,more:rMore,lib:rLib})[v]();if(v==='today'&&!S.set.guideSeen){var gb=document.createElement('div');gb.className='card';gb.innerHTML='<b>جديدة على المنظومة؟</b> اقرئي دليل الاستخدام في دقيقتين.<div class="row" style="margin-top:.4rem"><button class="btn sm" id="gOpen">❓ افتحي الدليل</button><button class="btn sm ghost" id="gHide">لاحقًا</button></div>';var vt=$('#v-today');vt.insertBefore(gb,vt.children[1]||null);$('#gOpen').onclick=function(){S.set.guideSeen=1;S.set.guideOpen=1;save();go('more');var g=$('#guideBox');if(g){g.open=true;g.scrollIntoView()}};$('#gHide').onclick=function(){S.set.guideSeen=1;save();gb.remove()}}window.scrollTo(0,0);S.set.tab=v;save()}
 $$('#tabs button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
 
 // ---------- TODAY ----------
@@ -1208,7 +1209,8 @@ function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigato
 function rMore(){
  var el=$('#v-more');
  var h='<h2>⚙️ المزيد</h2>';
- h+='<details class="card" open><summary><b>كيف تعمل المنظومة على الآيفون والكمبيوتر، بالإنترنت ودونه</b></summary>'+OFFLINE_HELP+'</details>';
+ h+='<details class="card" id="guideBox"'+(S.set.guideOpen?' open':'')+'><summary><b>❓ دليل الاستخدام</b></summary>'+GUIDE+'</details>';
+ h+='<details class="card"><summary><b>كيف تعمل المنظومة على الآيفون والكمبيوتر، بالإنترنت ودونه</b></summary>'+OFFLINE_HELP+'</details>';
  h+='<details class="card"><summary><b>اختبار تحديد المستوى في الإنجليزية (20 دقيقة)</b></summary><div id="ptest"></div></details>';
  h+='<details class="card"><summary><b>مع الطفلين وزوجك</b></summary><ul><li><b>يوميًا (10 د):</b> آية الأسبوع بعد المغرب، ونجمة على لوحة الثلاجة. وقصة النوم من درس السيرة تنتهي بسؤال: «ماذا كنت ستفعل لو كنت مكانه؟»</li><li><b>الثلاثاء:</b> حديث الأسبوع على الغداء، وكل فرد يذكر مثالًا يطبقه.</li><li><b>الجمعة مع زوجك (30 د):</b> تسميع آية الأسبوع، سؤالان عن السيرة، وعمل خير للأسبوع القادم.</li><li><b>صلاة جماعة في البيت:</b> صلاة واحدة يوميًا على الأقل بإمامة زوجك عند وجوده.</li><li><b>شهريًا:</b> أم المؤمنين التي تدرسينها تُحكى للطفلين مع رسمة يصنعانها، واحتفال صغير عند إتمام سورة.</li><li><b>بالإنجليزية:</b> جملتان يوميًا مع الطفلين (ألوان، أعداد، Wash your hands).</li><li><b>مع زوجك وحده:</b> جلسة شهرية لقراءة باب حق الزوجين من رياض الصالحين.</li></ul></details>';
  h+='<details class="card"><summary><b>تجهيزات مرة واحدة (عند توفر الإنترنت)</b></summary><ul><li>مصحف ورقي بالرسم العثماني (مصحف المدينة).</li><li>تطبيق مصحف يسمح بتنزيل التلاوات، وتنزيل تلاوة الحصري «المصحف المعلّم» لجزء عمّ.</li><li>شرح صوتي للقاعدة النورانية ولتحفة الأطفال.</li><li>كتب PDF: الرحيق المختوم، الأربعون النووية وشرحها، متن الأخضري، تفسير السعدي، تراجم سيدات بيت النبوة.</li><li>كتاب English Grammar in Use (Murphy)، و10 حلقات من BBC 6 Minute English شهريًا.</li><li>دفتر بثلاثة أقسام: طب الأسنان، الإنجليزية، العلوم الشرعية.</li></ul></details>';
@@ -1461,6 +1463,20 @@ var OFFLINE_HELP='<h4>📱 على الآيفون</h4>'+(APP_URL?'<ol><li>افت�
 '<h4>ما الذي يعمل دون إنترنت؟</h4><ul><li>✅ كل الدروس والاختبارات والبطاقات والمراجعة الأسبوعية.</li><li>✅ نص الفاتحة وجزء عمّ بالتجويد الملوّن، والتفسير الميسر لهما، والأربعون النووية.</li><li>✅ صوت السور التي حفظتِ صوتها مسبقًا، وتسجيل صوتك (في الملف أو التطبيق المثبت).</li><li>🌐 تحتاج إنترنت أول مرة فقط: باقي السور (تُحفظ بعد فتحها)، وصوت السور غير المحفوظ.</li></ul>'+
 '<h4>ملاحظات</h4><ul><li>تقدمك يُحفظ على كل جهاز وحده. لنقله بين الهاتف والكمبيوتر استعملي «النسخ الاحتياطي» أدناه.</li><li>النطق الإنجليزي يستعمل صوت جهازك.</li><li>للطباعة أو PDF: افتحي الدرس ثم «طباعة» من المتصفح.</li></ul>';
 if(IS_APP&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
+
+// ---- دليل الاستخدام ----
+var GUIDE='<ol class="guide">'+
+'<li><b>☀️ اليوم:</b> افتحيه كل يوم. فيه دروس اليوم الأربعة بمواعيدها: القرآن بعد الفجر (35 د)، وطب الأسنان (35 د)، والإنجليزية (35 د)، والعلوم الشرعية مساءً (25 د). اضغطي «ابدئي الدرس». إن تأخر درس ظهرت علامة «متأخرة» وزر «أكملي الفائت أولًا». وفي اليوم الصعب يكفي الحد الأدنى: 10 د قرآن و10 د بطاقات.</li>'+
+'<li><b>داخل الدرس:</b> اقرئي الهدف ثم الشرح والأمثلة، ونفّذي النشاط. شغّلي المؤقت ⏱ إن أردتِ. أجيبي الاختبار ثم «صحّحي» (80% فأكثر ممتاز). اكتبي ملاحظتك، ثم اضغطي <b>«أنهيتُ الدرس ✓»</b> ليُحسب في تقدمك. في الإنجليزية اضغطي أي كلمة عليها 🔊 لتسمعي نطقها.</li>'+
+'<li><b>📖 المصحف:</b> الفاتحة وجزء عمّ مكتوبان كاملين بألوان التجويد. اضغطي أي سورة، ثم اختاري:<ul><li><b>📖 قراءة:</b> اضغطي أي آية لتسمعيها وتقرئي تفسيرها، أو «استمعي للسورة مع المتابعة».</li><li><b>🎧 حلقة التحفيظ:</b> حددي الآيات وعدد التكرار، ثم استمعي، ثم فعّلي «وقفة للترديد»، ثم أخفي النص تدريجيًا (أوائل الكلمات، ثم أول كلمة، ثم مخفي). في «مخفي» اقرئي من حفظك، واضغطي الآية لتكشفيها، وقيّميها ✓ أو ✗. سجّلي صوتك بزر 🎙 وقارنيه بالحصري.</li><li><b>📝 التفسير الميسر:</b> كل مجموعة آيات وتحتها معناها.</li></ul>وفيه أيضًا: محفوظاتي ومواعيد مراجعتها، وأمثلة التجويد المسموعة، والأربعون النووية.</li>'+
+'<li><b>📚 المسارات:</b> خطة السنة كاملة (48 أسبوعًا) لكل مسار، مع ما أنجزتِ. الدروس الرمادية «قادمة»: عنوانها محدد ومحتواها يُضاف قبل موعدها. ودروس القرآن والحديث والتفسير القادمة فيها النص الكامل من الآن.</li>'+
+'<li><b>🗂️ البطاقات:</b> 10 دقائق يوميًا لمصطلحات الأسنان والإنجليزية. اقلبي البطاقة، ثم اختاري «عرفتها» أو «لم أعرفها»، فتعود إليك الصعبة أسرع. كلمات كل درس إنجليزي تُضاف وحدها عند إنهائه.</li>'+
+'<li><b>📝 المراجعة (يوم الجمعة):</b> تحسب إنجازك تلقائيًا وتعطيك تقييمًا صريحًا، واقتراحًا إن تأخرتِ. اكتبي ما أعاقك، ثم «انسخي ملخص الأسبوع لإرساله لي» لأعدّل خطتك.</li>'+
+'<li><b>⚙️ المزيد:</b> خطوات التشغيل على الآيفون والكمبيوتر، واختبار مستوى الإنجليزية، وأنشطة العائلة، والإعدادات، و<b>النسخ الاحتياطي</b>.</li>'+
+'<li><b>أعلى الشاشة:</b> «أ−» و«أ+» لحجم الخط، و🌙 للوضع الليلي.</li>'+
+'<li><b>تقدمك محفوظ على جهازك وحده.</b> كل جمعة: المزيد ← «تصدير نسخة» أو «نسخ التقدم كنص». ولنقله لجهاز آخر استعملي «استيراد نسخة».</li>'+
+'<li><b>الأسبوع المثالي:</b> السبت إلى الخميس دروس، والجمعة مراجعة وسورة الكهف وجلسة العائلة. خمسة أيام أو ستة إنجاز جيد، وأربعة مقبول، وأقل من ذلك نعدّل الخطة معًا دون لوم.</li>'+
+'</ol>';
 
 // ---------- start ----------
 go(S.set.tab&&S.set.tab!=='lesson'?S.set.tab:'today');
