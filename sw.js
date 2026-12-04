@@ -1,6 +1,6 @@
 /* يحفظ المنظومة على الجهاز لتعمل دون إنترنت. غيّر رقم الإصدار عند كل تحديث.
    لا يحذف إلا ذاكرته هو (mansoomati-)، فلا يمس منظومة مودة في مجلد manzuma. */
-const CACHE = "mansoomati-v7";
+const CACHE = "mansoomati-v8";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

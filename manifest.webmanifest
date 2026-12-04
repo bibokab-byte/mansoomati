@@ -1,6 +1,6 @@
 {
-  "name": "كشف حساب التعلّم — منظومة خالد",
-  "short_name": "منظومتي",
+  "name": "زاد — منظومة خالد للعلم والعمل والإيمان والأسرة",
+  "short_name": "زاد",
   "description": "منظومة تعليمية لمدة 12 شهرًا تعمل دون إنترنت",
   "lang": "ar",
   "dir": "rtl",
@@ -11,8 +11,21 @@
   "background_color": "#ffffff",
   "theme_color": "#0b5d63",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
