@@ -917,7 +917,7 @@ var KEY='manzuma-mawadda-v1';
 var S; try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
 ['done','notes','reviews','cards','quiz','hifz','hadith'].forEach(function(k){if(!S[k])S[k]={}});
 if(!S.set)S.set={};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('تعذّر الحفظ على هذا الجهاز')}}
+function save(){try{track()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S));syLater()}catch(e){toast('تعذّر الحفظ على هذا الجهاز')}}
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -1217,15 +1217,18 @@ function rMore(){
  h+='<details class="card"><summary><b>مع الطفلين وزوجك</b></summary><ul><li><b>يوميًا (10 د):</b> آية الأسبوع بعد المغرب، ونجمة على لوحة الثلاجة. وقصة النوم من درس السيرة تنتهي بسؤال: «ماذا كنت ستفعل لو كنت مكانه؟»</li><li><b>الثلاثاء:</b> حديث الأسبوع على الغداء، وكل فرد يذكر مثالًا يطبقه.</li><li><b>الجمعة مع زوجك (30 د):</b> تسميع آية الأسبوع، سؤالان عن السيرة، وعمل خير للأسبوع القادم.</li><li><b>صلاة جماعة في البيت:</b> صلاة واحدة يوميًا على الأقل بإمامة زوجك عند وجوده.</li><li><b>شهريًا:</b> أم المؤمنين التي تدرسينها تُحكى للطفلين مع رسمة يصنعانها، واحتفال صغير عند إتمام سورة.</li><li><b>بالإنجليزية:</b> جملتان يوميًا مع الطفلين (ألوان، أعداد، Wash your hands).</li><li><b>مع زوجك وحده:</b> جلسة شهرية لقراءة باب حق الزوجين من رياض الصالحين.</li></ul></details>';
  h+='<details class="card"><summary><b>تجهيزات مرة واحدة (عند توفر الإنترنت)</b></summary><ul><li>مصحف ورقي برواية قالون عن نافع.</li><li>تطبيق مصحف يسمح بتنزيل التلاوات، وتنزيل تلاوة الحصري «المصحف المعلّم» لجزء عمّ.</li><li>شرح صوتي للقاعدة النورانية ولتحفة الأطفال.</li><li>كتب PDF: الرحيق المختوم، الأربعون النووية وشرحها، متن الأخضري، تفسير السعدي، تراجم سيدات بيت النبوة.</li><li>كتاب English Grammar in Use (Murphy)، و10 حلقات من BBC 6 Minute English شهريًا.</li><li>دفتر بثلاثة أقسام: طب الأسنان، الإنجليزية، العلوم الشرعية.</li></ul></details>';
  h+='<div class="card"><b>الإعدادات</b><div class="grid2" style="margin-top:.5rem"><label>تاريخ بدء المنظومة (سبت)<input type="date" id="sDate" value="'+startDate()+'"></label><label>سرعة النطق الإنجليزي<select id="sRate"><option value="0.7">بطيء</option><option value="0.85">متوسط</option><option value="1">عادي</option></select></label></div><p class="small muted">غيّري تاريخ البدء إن بدأتِ متأخرة، فيُعاد ترتيب الأسابيع على التاريخ الجديد.</p></div>';
- h+='<div class="card"><b>النسخ الاحتياطي ونقل التقدم</b><p class="small muted">احفظي نسخة كل جمعة. ولنقل تقدمك من الهاتف إلى الكمبيوتر: صدّري هنا، ثم استوردي هناك.</p><div class="row"><button class="btn" id="bExp">تصدير نسخة</button><label class="btn ghost">استيراد نسخة<input type="file" id="bImp" accept=".json,application/json" hidden></label><button class="btn ghost" id="bCopy">نسخ التقدم كنص</button><button class="btn ghost" id="bReset" style="color:var(--bad)">مسح كل التقدم</button></div></div>';
+ h+=syncCard();
+ h+='<div class="card"><b>النسخ الاحتياطي والنقل اليدوي</b><p class="small muted">احفظي نسخة كل جمعة. وللنقل دون مزامنة: «نسخ التقدم كنص» هنا، وأرسليه لنفسك (واتساب مثلًا)، ثم في الجهاز الآخر الصقيه في الخانة بالأسفل واضغطي «دمج». الدمج يضيف تقدّم الجهاز الآخر ولا يمسح ما عندك.</p><div class="row"><button class="btn" id="bExp">تصدير نسخة</button><label class="btn ghost">استيراد نسخة<input type="file" id="bImp" accept=".json,application/json" hidden></label><button class="btn ghost" id="bCopy">نسخ التقدم كنص</button><button class="btn ghost" id="bReset" style="color:var(--bad)">مسح كل التقدم</button></div><div class="row" style="margin-top:.5rem"><textarea id="bPaste" dir="ltr" rows="2" placeholder="الصقي التقدم المنسوخ هنا" style="flex:1;min-width:12rem"></textarea><button class="btn ghost" id="bMerge">دمج</button></div></div>';
  h+='<p class="small muted" style="text-align:center">منظومتي · النسخة 1 · ديسمبر 2026<br>«من سلك طريقًا يلتمس فيه علمًا سهّل الله له به طريقًا إلى الجنة» رواه مسلم (2699)</p>';
  el.innerHTML=h;
  $('#sRate').value=String(S.set.rate||0.85);$('#sRate').onchange=function(){S.set.rate=+this.value;save();speak('Hello Mawadda. This is the speed.')};
  $('#sDate').onchange=function(){if(!this.value)return;if(dayIdx(this.value)!==0){toast('اختاري يوم سبت');this.value=startDate();return}S.set.start=this.value;save();toast('تم تعديل تاريخ البدء')};
  $('#bExp').onclick=function(){var b=new Blob([JSON.stringify(S)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='manzuma-mawadda-'+TODAY+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('تم تنزيل النسخة')};
- $('#bImp').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.done)throw 0;S=d;['done','notes','reviews','cards','quiz','hifz','hadith'].forEach(function(k){if(!S[k])S[k]={}});if(!S.set)S.set={};save();applySet();toast('تم استيراد تقدمك');rMore()}catch(e){toast('الملف غير صالح')}};r.readAsText(f)};
- $('#bReset').onclick=function(){var b=this;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكدة؟ اضغطي مرة ثانية للمسح';setTimeout(function(){delete b.dataset.sure;b.textContent='مسح كل التقدم'},5000);return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
- $('#bCopy').onclick=function(){copy(JSON.stringify(S))};
+ $('#bImp').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.done)throw 0;importMerge(d);toast('تم دمج النسخة مع تقدمك');rMore()}catch(e){toast('الملف غير صالح')}};r.readAsText(f)};
+ $('#bReset').onclick=function(){var b=this;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكدة؟ اضغطي مرة ثانية للمسح';setTimeout(function(){delete b.dataset.sure;b.textContent='مسح كل التقدم'},5000);return}try{localStorage.removeItem(KEY);localStorage.removeItem(SYK)}catch(e){}location.reload()};
+ $('#bCopy').onclick=function(){var x=JSON.parse(JSON.stringify(S));delete x.audio;copy(JSON.stringify(x))};
+ $('#bMerge').onclick=function(){try{var d=JSON.parse($('#bPaste').value.trim());if(!d.done)throw 0;toast(importMerge(d)?'تم دمج التقدم':'لا جديد، تقدمك محدّث');rMore()}catch(e){toast('النص غير صالح. انسخيه كاملًا من الجهاز الآخر')}};
+ bindSync();
  placement();
 }
 function placement(){
@@ -1484,12 +1487,69 @@ var GUIDE='<ol class="guide">'+
 '<li><b>📝 المراجعة (يوم الجمعة):</b> تحسب إنجازك تلقائيًا وتعطيك تقييمًا صريحًا، واقتراحًا إن تأخرتِ. اكتبي ما أعاقك، ثم «انسخي ملخص الأسبوع لإرساله لي» لأعدّل خطتك.</li>'+
 '<li><b>⚙️ المزيد:</b> خطوات التشغيل على الآيفون والكمبيوتر، واختبار مستوى الإنجليزية، وأنشطة العائلة، والإعدادات، و<b>النسخ الاحتياطي</b>.</li>'+
 '<li><b>أعلى الشاشة:</b> «أ−» و«أ+» لحجم الخط، و🌙 للوضع الليلي.</li>'+
-'<li><b>تقدمك محفوظ على جهازك وحده.</b> كل جمعة: المزيد ← «تصدير نسخة» أو «نسخ التقدم كنص». ولنقله لجهاز آخر استعملي «استيراد نسخة».</li>'+
+'<li><b>الهاتف والكمبيوتر معًا:</b> فعّلي مرة واحدة «المزامنة» من تبويب المزيد بالرمز نفسه في الجهازين، فينتقل تقدمك بينهما تلقائيًا عند الاتصال. ودون مزامنة: «نسخ التقدم كنص» ثم «دمج» في الجهاز الآخر. واحفظي «تصدير نسخة» كل جمعة احتياطًا.</li>'+
 '<li><b>الأسبوع المثالي:</b> السبت إلى الخميس دروس، والجمعة مراجعة وسورة الكهف وجلسة العائلة. خمسة أيام أو ستة إنجاز جيد، وأربعة مقبول، وأقل من ذلك نعدّل الخطة معًا دون لوم.</li>'+
 '</ol>';
 
+// ---------- المزامنة بين الأجهزة (Gist سري في حسابها على GitHub، مشفّر AES-GCM) ----------
+var SYK='manzuma-sync',NOSYNC={audio:1,mt:1},NOTRACK={'set/tab':1,'set/guideOpen':1};
+function syCfg(){try{return JSON.parse(localStorage.getItem(SYK)||'null')}catch(e){return null}}
+function sySet(c){try{if(c)localStorage.setItem(SYK,JSON.stringify(c));else localStorage.removeItem(SYK)}catch(e){}}
+function entries(o){var r={};Object.keys(o||{}).forEach(function(k){if(NOSYNC[k])return;var v=o[k];if(v&&typeof v==='object'&&!Array.isArray(v))Object.keys(v).forEach(function(s){r[k+'/'+s]=JSON.stringify(v[s])});else r[k]=JSON.stringify(v)});return r}
+var SNAP=null;
+function track(){if(!NOSYNC)return;if(!SNAP){SNAP=entries(S);return}var now=Date.now(),e=entries(S);S.mt=S.mt||{};Object.keys(e).concat(Object.keys(SNAP)).forEach(function(p){if(e[p]!==SNAP[p]&&!NOTRACK[p])S.mt[p]=now});SNAP=e}
+function mergeState(L,R){var out=JSON.parse(JSON.stringify(L)),lm=L.mt||{},rm=R.mt||{},ch=0;out.mt=out.mt||{};
+ Object.keys(R).forEach(function(k){if(NOSYNC[k])return;var v=R[k];
+  if(v&&typeof v==='object'&&!Array.isArray(v)){out[k]=out[k]||{};Object.keys(v).forEach(function(s){var p=k+'/'+s,has=Object.prototype.hasOwnProperty.call(out[k],s);
+   if(has?(rm[p]||0)>(lm[p]||0):!((lm[p]||0)>(rm[p]||0))){if(JSON.stringify(out[k][s])!==JSON.stringify(v[s])){out[k][s]=JSON.parse(JSON.stringify(v[s]));ch=1}if(rm[p])out.mt[p]=rm[p]}})}
+  else{var has=Object.prototype.hasOwnProperty.call(out,k);if(has?(rm[k]||0)>(lm[k]||0):!((lm[k]||0)>(rm[k]||0))){if(JSON.stringify(out[k])!==JSON.stringify(v)){out[k]=v;ch=1}if(rm[k])out.mt[k]=rm[k]}}});
+ Object.keys(out).forEach(function(k){if(NOSYNC[k])return;var v=out[k];if(v&&typeof v==='object'&&!Array.isArray(v)){Object.keys(v).forEach(function(x){var p=k+'/'+x;if(!(R[k]&&Object.prototype.hasOwnProperty.call(R[k],x))&&(rm[p]||0)>(lm[p]||0)){delete v[x];out.mt[p]=rm[p];ch=1}})}});
+ return {s:out,changed:ch}}
+function adoptState(n){S=n;['done','notes','reviews','cards','quiz','hifz','hadith'].forEach(function(k){if(!S[k])S[k]={}});if(!S.set)S.set={};SNAP=entries(S);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applySet();
+ var a=document.activeElement;if(cur!=='lesson'&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))go(cur)}
+// تشفير
+function b64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function syKey(tok){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('manzuma:'+tok)).then(function(h){return crypto.subtle.importKey('raw',h,'AES-GCM',false,['encrypt','decrypt'])})}
+function enc(tok,obj){var iv=crypto.getRandomValues(new Uint8Array(12));return syKey(tok).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(obj)))}).then(function(ct){return JSON.stringify({manzuma:1,iv:b64(iv),ct:b64(ct)})})}
+function dec(tok,txt){var o=JSON.parse(txt);return syKey(tok).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},k,unb64(o.ct))}).then(function(b){return JSON.parse(new TextDecoder().decode(b))})}
+// GitHub
+var GH='https://api.github.com',GF='manzuma.json',GD='منظومتي: مزامنة التقدم (مشفّر)';
+function gh(tok,path,opt){opt=opt||{};opt.headers={'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json'};if(opt.body)opt.headers['Content-Type']='application/json';opt.cache='no-store';
+ return fetch(GH+path,opt).then(function(r){if(r.status===401)throw 'auth';if(r.status===403||r.status===404)throw 'perm';if(!r.ok)throw 'net';return r.json()})}
+function findGist(tok){return gh(tok,'/gists?per_page=100').then(function(l){var g=l.filter(function(x){return x.description===GD&&x.files&&x.files[GF]})[0];return g?g.id:null})}
+var SY={busy:false,tm:null,msg:''};
+function syncNow(quiet){var c=syCfg();if(!c||SY.busy)return Promise.resolve();if(navigator.onLine===false){SY.msg='دون إنترنت الآن، وستتم المزامنة عند الاتصال.';syShow();return Promise.resolve()}
+ SY.busy=true;SY.msg='جارٍ المزامنة…';syShow();
+ var idp=c.gid?Promise.resolve(c.gid):findGist(c.tok);
+ return idp.then(function(id){
+  if(!id)return enc(c.tok,S).then(function(body){var f={};f[GF]={content:body};return gh(c.tok,'/gists',{method:'POST',body:JSON.stringify({description:GD,public:false,files:f})})}).then(function(g){c.gid=g.id;return 'new'});
+  return gh(c.tok,'/gists/'+id).then(function(g){c.gid=id;var f=g.files&&g.files[GF];if(!f)throw 'perm';
+   var tx=f.truncated?fetch(f.raw_url,{cache:'no-store'}).then(function(r){return r.text()}):Promise.resolve(f.content);
+   return tx.then(function(t){return dec(c.tok,t)}).then(function(R){var m=mergeState(S,R);if(m.changed)adoptState(m.s);
+    var back=mergeState(R,S);if(!back.changed&&JSON.stringify(R.mt||{})===JSON.stringify(S.mt||{}))return 'same';
+    return enc(c.tok,S).then(function(body){var ff={};ff[GF]={content:body};return gh(c.tok,'/gists/'+id,{method:'PATCH',body:JSON.stringify({files:ff})})}).then(function(){return m.changed?'both':'up'})})})})
+ .then(function(r){c.last=Date.now();sySet(c);SY.busy=false;SY.msg='✓ تمت المزامنة '+new Date(c.last).toLocaleTimeString('ar-LY',{hour:'2-digit',minute:'2-digit'});syShow();if(!quiet&&r==='both')toast('وصل تقدمك من جهازك الآخر')},
+  function(e){SY.busy=false;SY.msg=e==='auth'?'⚠️ رمز المزامنة غير صالح أو انتهت صلاحيته. أنشئي رمزًا جديدًا وضعيه هنا.':e==='perm'?'⚠️ الرمز لا يملك صلاحية «gist». أنشئيه من الرابط في الخطوة 1.':e&&e.name==='OperationError'?'⚠️ الرمز هنا يختلف عن الرمز في جهازك الآخر. استخدمي الرمز نفسه في الجهازين.':'تعذّرت المزامنة الآن، وسأحاول مرة أخرى لاحقًا.';syShow()})}
+function syLater(){if(!SY||!syCfg())return;clearTimeout(SY.tm);SY.tm=setTimeout(function(){syncNow(true)},5000)}
+function syShow(){var e=$('#syMsg');if(e)e.textContent=SY.msg}
+window.addEventListener('online',function(){syncNow()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')syncNow();else if(SY.tm){clearTimeout(SY.tm);syncNow(true)}});
+setTimeout(function(){syncNow()},1500);
+var TOKEN_URL='https://github.com/settings/tokens/new?scopes=gist&description=manzuma-sync';
+function syncCard(){var c=syCfg(),h='<div class="card" id="syncBox"><b>🔄 المزامنة بين الهاتف والكمبيوتر</b>';
+ if(c){h+='<p class="small">المزامنة مفعّلة على هذا الجهاز. يُرسل تقدمك تلقائيًا بعد كل تغيير بثوانٍ، ويُجلب من جهازك الآخر عند فتح المنظومة. ودون إنترنت تعملين عادي، وتتم المزامنة عند عودة الاتصال.</p><p class="small" id="syMsg">'+esc(SY.msg||(c.last?'آخر مزامنة: '+new Date(c.last).toLocaleString('ar-LY'):''))+'</p><div class="row"><button class="btn" id="syGo">زامني الآن</button><button class="btn ghost" id="syOff">إيقاف المزامنة على هذا الجهاز</button></div>'}
+ else h+='<p class="small">مرة واحدة فقط، وتستعملين الرمز نفسه في الجهازين. تقدمك يُحفظ مشفّرًا في حسابك على GitHub (ملف سري لا يراه غيرك، ولا يُقرأ دون الرمز).</p><ol class="small"><li>افتحي <a href="'+TOKEN_URL+'" target="_blank" rel="noopener">هذا الرابط</a> وسجّلي الدخول إلى حسابك على GitHub.</li><li>في خانة <b>Expiration</b> اختاري <b>No expiration</b>، واتركي علامة <b>gist</b> كما هي، ثم اضغطي <b>Generate token</b> في أسفل الصفحة.</li><li>انسخي الرمز الذي يبدأ بـ <span dir="ltr">ghp_</span> والصقيه هنا، ثم اضغطي «تفعيل». احفظي الرمز في ملاحظاتك، فلن يظهر مرة أخرى.</li><li>في الجهاز الآخر: افتحي المنظومة ← المزيد ← المزامنة، والصقي <b>الرمز نفسه</b>.</li></ol><div class="row"><input id="syTok" dir="ltr" placeholder="ghp_…" autocomplete="off" spellcheck="false" style="flex:1;min-width:12rem"><button class="btn" id="syOn">تفعيل</button></div><p class="small" id="syMsg">'+esc(SY.msg)+'</p>';
+ return h+'</div>'}
+function bindSync(){var on=$('#syOn'),go_=$('#syGo'),off=$('#syOff');
+ if(on)on.onclick=function(){var t=$('#syTok').value.trim();if(!/^(ghp_|github_pat_)\w{20,}$/.test(t)){toast('الرمز غير صحيح. يبدأ بـ ghp_');return}on.disabled=true;sySet({tok:t});SY.msg='';syncNow().then(function(){on.disabled=false;var c=syCfg();if(c&&c.last){toast('تم تفعيل المزامنة');rMore()}else{sySet(null);var m=SY.msg;rMore();SY.msg=m;syShow()}})};
+ if(go_)go_.onclick=function(){syncNow()};
+ if(off)off.onclick=function(){sySet(null);SY.msg='';toast('أُوقفت المزامنة على هذا الجهاز، وتقدمك باقٍ فيه');rMore()}}
+function importMerge(d){var m=mergeState(S,d);if(m.changed){adoptState(m.s);syLater()}return m.changed}
+
 // ---------- start ----------
 go(S.set.tab&&S.set.tab!=='lesson'?S.set.tab:'today');
+SNAP=entries(S);
 })();
 
 </script>
