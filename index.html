@@ -1869,29 +1869,44 @@ async function gApi(path,opt){const r=await fetch("https://api.github.com"+path,
  if(r.status===401)throw new Error("auth");if(!r.ok)throw new Error("http"+r.status);return r.status===204?null:r.json()}
 async function gFind(){/* يبحث عن Gist المزامنة السابق، وإلا ينشئ واحدًا سريًا */
  for(let p=1;p<=5;p++){const l=await gApi("/gists?per_page=100&page="+p);const g=l.find(x=>x.files&&x.files[GFILE]);if(g)return g.id;if(l.length<100)break}
- const g=await gApi("/gists",{method:"POST",body:JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:JSON.stringify(S)}}})});return g.id}
+ if(!GS.k)GS.k=b64(crypto.getRandomValues(new Uint8Array(32)));
+ const g=await gApi("/gists",{method:"POST",body:JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:await gEnc(S)}}})});return g.id}
+/* تشفير AES-GCM بمفتاح عشوائي لا يغادر أجهزتك إلا داخل «رمز الربط» — فلا يقرأ الملفَّ أحدٌ ولو وصل إلى رابطه */
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function gKey(){return crypto.subtle.importKey("raw",ub64(GS.k),"AES-GCM",false,["encrypt","decrypt"])}
+async function gEnc(o){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await gKey(),new TextEncoder().encode(JSON.stringify(o)));return JSON.stringify({zad:1,iv:b64(iv),ct:b64(ct)})}
+async function gDec(txt){let o;try{o=JSON.parse(txt)}catch(e){return null}if(!o||!o.ct)return o;
+ if(!GS.k)throw new Error("nokey");try{const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(o.iv)},await gKey(),ub64(o.ct));return JSON.parse(new TextDecoder().decode(pt))}catch(e){throw new Error("nokey")}}
 async function gRead(){const g=await gApi("/gists/"+GS.gist);const f=g.files&&g.files[GFILE];if(!f)return null;
  let txt=f.content;if(f.truncated){const r=await fetch(f.raw_url,{cache:"no-store"});txt=await r.text()}
- try{return JSON.parse(txt)}catch(e){return null}}
+ return gDec(txt)}
 async function gSync(){if(!GS||!GS.token||!GS.gist)return;if(!navigator.onLine){gNote("لا يوجد إنترنت الآن. تقدمك محفوظ على هذا الجهاز وسيُزامَن عند عودة الاتصال.");return}
  if(gBusy){gAgain=true;return}gBusy=true;gNote("جارٍ المزامنة…");
  try{const R=await gRead();let base=null;try{base=JSON.parse(localStorage.getItem(SBASE)||"null")}catch(e){}
   let M;if(!R)M=S;else{const newerL=(+S.upd||0)>=(+R.upd||0);M=merge3(S,R,base||{},newerL);M.upd=Math.max(+S.upd||0,+R.upd||0)}
   const changedHere=!jeq(M,S),changedThere=!R||!jeq(M,R);
-  if(changedThere){M.upd=Math.max(+M.upd||0,Date.now());await gApi("/gists/"+GS.gist,{method:"PATCH",body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(M)}}})})}
+  if(changedThere){M.upd=Math.max(+M.upd||0,Date.now());await gApi("/gists/"+GS.gist,{method:"PATCH",body:JSON.stringify({files:{[GFILE]:{content:await gEnc(M)}}})})}
   try{localStorage.setItem(SBASE,JSON.stringify(M))}catch(e){}
   if(changedHere||changedThere){S=M;norm();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
   if(changedHere){boot(true);toast("وصل تقدمك من جهازك الآخر.")}
   gLast=Date.now();gNote("متزامن بين أجهزتك — آخر مزامنة "+new Date().toLocaleTimeString("ar-LY",{hour:"2-digit",minute:"2-digit"}),true)}
- catch(e){gNote(e.message==="auth"?"رمز GitHub لم يعد صالحًا. أنشئ رمزًا جديدًا والصقه في «كشف الحساب ← المزامنة بين أجهزتك».":"تعذّرت المزامنة الآن. تقدمك محفوظ على هذا الجهاز وسأعيد المحاولة.",false)}
+ catch(e){if(e.message==="nokey"){gBusy=false;gNote("تقدمك على GitHub مشفّر بمفتاح جهازك الآخر. انسخ «رمز الربط» من هناك والصقه هنا.",false);
+  ask("لا يملك هذا الجهاز مفتاح ملف التقدم. الأفضل أن تلصق «رمز الربط» من جهازك الآخر. إن لم يعد لديك جهاز مربوط، أستطيع أن أبدأ الملف من جديد بتقدم هذا الجهاز وحده، ويُستبدل ما في الملف القديم. هل أبدأ من جديد؟",async()=>{GS.k=b64(crypto.getRandomValues(new Uint8Array(32)));localStorage.setItem(SKEY,JSON.stringify(GS));localStorage.removeItem(SBASE);
+   await gApi("/gists/"+GS.gist,{method:"PATCH",body:JSON.stringify({files:{[GFILE]:{content:await gEnc(S)}}})});gSync()},"ابدأ من جديد");return}
+  if(e.message==="auth"){const o=$("gsOff");if(o)o.hidden=false}
+  gNote(e.message==="auth"?"رمز GitHub لم يعد صالحًا. أنشئ رمزًا جديدًا والصقه في «كشف الحساب ← المزامنة بين أجهزتك».":"تعذّرت المزامنة الآن. تقدمك محفوظ على هذا الجهاز وسأعيد المحاولة.",false)}
  gBusy=false;if(gAgain){gAgain=false;gSync()}}
 function gPush(){if(!GS)return;clearTimeout(gT);gT=setTimeout(gSync,4000)}
-function gLinkCode(){return "ZAD1."+btoa(unescape(encodeURIComponent(JSON.stringify({t:GS.token,g:GS.gist}))))}
-async function gConnect(raw){raw=(raw||"").trim();let token=raw,gist=null;
- if(/^ZAD1\./.test(raw)){try{const o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))));token=o.t;gist=o.g}catch(e){gNote("رمز الربط غير مكتمل. انسخه كاملًا من جهازك الآخر.",false);return}}
+function gLinkCode(){return "ZAD1."+btoa(unescape(encodeURIComponent(JSON.stringify({t:GS.token,g:GS.gist,k:GS.k}))))}
+async function gConnect(raw){raw=(raw||"").trim();let token=raw,gist=null,k=null;
+ let prev=null;try{prev=JSON.parse(localStorage.getItem(SKEY+"-k")||"null")}catch(e){}
+ if(/^ZAD1\./.test(raw)){try{const o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))));token=o.t;gist=o.g;k=o.k}catch(e){gNote("رمز الربط غير مكتمل. انسخه كاملًا من جهازك الآخر.",false);return}}
  if(!/^(ghp_|github_pat_)[A-Za-z0-9_]{20,}$/.test(token)){gNote("هذا لا يبدو رمز GitHub. يبدأ الرمز بـ ghp_ أو github_pat_، أو الصق «رمز الربط» الذي يبدأ بـ ZAD1.",false);return}
- GS={token:token,gist:gist};gNote("جارٍ الربط بحسابك على GitHub…");
- try{if(!GS.gist)GS.gist=await gFind();localStorage.setItem(SKEY,JSON.stringify(GS));$("gsTok").value="";drawSyncPanel();await gSync()}
+ GS={token:token,gist:gist,k:k||(prev&&prev.k)||null};gNote("جارٍ الربط بحسابك على GitHub…");
+ try{if(!GS.gist)GS.gist=(prev&&prev.gist)||null;if(!GS.gist)GS.gist=await gFind();
+  if(!GS.k){const R0=await gApi("/gists/"+GS.gist);const f0=R0.files&&R0.files[GFILE];let enc=false;try{enc=!!JSON.parse(f0&&f0.content||"{}").ct}catch(e){}
+   if(!enc)GS.k=b64(crypto.getRandomValues(new Uint8Array(32)))}
+  localStorage.setItem(SKEY,JSON.stringify(GS));if(GS.k)localStorage.setItem(SKEY+"-k",JSON.stringify({k:GS.k,gist:GS.gist}));$("gsTok").value="";drawSyncPanel();await gSync()}
  catch(e){GS=null;gNote(e.message==="auth"?"رفض GitHub هذا الرمز. تأكد أنك نسخته كاملًا وأنه يحمل صلاحية gist.":"تعذّر الاتصال بـ GitHub الآن. تأكد من الإنترنت وحاول مجددًا.",false)}}
 function drawSyncPanel(){const on=!!(GS&&GS.gist);const a=$("gsOff"),b=$("gsOn");if(a)a.hidden=on;if(b)b.hidden=!on;
  if(!on&&!cloudRef)gNote(window.claude?"":"المزامنة غير مفعّلة. تقدمك محفوظ على هذا الجهاز فقط.")}
