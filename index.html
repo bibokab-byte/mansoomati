@@ -96,6 +96,7 @@ ul,ol{padding-inline-start:22px}li{margin:3px 0}
 .kpis{display:flex;gap:30px;flex-wrap:wrap}
 .kpi b{display:block;font:700 clamp(26px,3vw,38px)/1 var(--disp)}
 .kpi span{font-size:14px;opacity:.85}
+.inst{position:absolute;inset-inline-end:calc(max(5vw,16px) + 92px);top:14px;min-height:34px;padding:3px 12px;font-size:13px;background:#fff;color:var(--teal);border-color:#fff;font-weight:600}
 .theme{position:absolute;inset-inline-end:max(5vw,16px);top:14px;min-height:34px;padding:3px 12px;font-size:13px;background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 .top{position:relative}
 
@@ -318,6 +319,7 @@ footer{border-top:1px solid var(--line)}
 <body>
 <header class="band top">
  <button class="theme" id="themeBtn" aria-label="تبديل المظهر"></button>
+ <button class="inst" id="installBtn" hidden>ثبّت التطبيق</button>
  <div class="wrap">
   <div>
    <h1 class="brand">زاد</h1>
@@ -494,6 +496,28 @@ footer{border-top:1px solid var(--line)}
     <div class="passbook"><div class="rhead"><h3 style="font-size:19px">الحركات</h3><span class="tiny" id="bookBal"></span></div><div style="overflow-x:auto"><table id="bookTable"></table></div></div>
     <div>
      <div class="panel"><h3 style="font-size:19px">حزم الدروس</h3><p class="small mute">كل أسبوع يصلك من Claude ملف حزمة (.json) فيه دروس الأسبوع. استورده هنا مرة واحدة، فيعمل بعدها دون إنترنت.</p><label class="pri" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--teal);color:var(--on);font-weight:600;cursor:pointer">استورد حزمة دروس<input type="file" id="packFile" accept=".json" hidden></label><div id="packList"></div></div>
+     <div class="panel" style="margin-top:20px" id="gsPanel"><h3 style="font-size:19px">المزامنة بين أجهزتك</h3>
+ <p class="small mute">اربط الهاتف والكمبيوتر، فيظهر ما تنجزه على أحدهما في الآخر تلقائيًا. يبقى «زاد» يعمل دون إنترنت، ويُزامَن عند عودة الاتصال. يُحفظ تقدمك في ملف سري على حسابك في GitHub لا يراه غيرك.</p>
+ <div id="gsOff">
+  <h4 style="font-size:16px;margin-top:12px">على الجهاز الأول (مرة واحدة)</h4>
+  <ol class="small" style="margin:6px 0;padding-inline-start:22px;line-height:1.9">
+   <li>افتح <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=zad-sync" target="_blank" rel="noopener">صفحة إنشاء رمز في GitHub</a> وسجّل الدخول.</li>
+   <li>اترك صلاحية <b dir="ltr">gist</b> وحدها مختارة، واختر مدة الصلاحية <b>No expiration</b> أو سنة.</li>
+   <li>اضغط <b dir="ltr">Generate token</b>، وانسخ الرمز الذي يبدأ بـ <span dir="ltr">ghp_</span>.</li>
+   <li>الصقه هنا واضغط «اربط هذا الجهاز».</li>
+  </ol>
+  <h4 style="font-size:16px;margin-top:12px">على الجهاز الثاني</h4>
+  <p class="small" style="margin:4px 0">الصق «رمز الربط» الذي تنسخه من الجهاز الأول، أو الرمز نفسه.</p>
+  <input id="gsTok" type="password" autocomplete="off" spellcheck="false" dir="ltr" placeholder="ghp_…  أو  ZAD1.…" style="width:100%;margin-top:8px">
+  <div class="btns"><button class="pri" id="gsGo">اربط هذا الجهاز</button></div>
+ </div>
+ <div id="gsOn" hidden>
+  <div class="btns"><button class="pri" id="gsNow">زامن الآن</button><button id="gsCode">انسخ رمز الربط لجهاز آخر</button><button class="warn" id="gsOffBtn">أوقف المزامنة على هذا الجهاز</button></div>
+  <textarea id="gsCodeTxt" hidden readonly dir="ltr" style="min-height:70px;margin-top:10px;font-size:12px"></textarea>
+  <p class="tiny mute" style="margin-top:8px">رمز الربط يفتح ملف تقدمك، فلا ترسله لأحد. أرسله لنفسك فقط، ثم احذف الرسالة.</p>
+ </div>
+ <p class="small" id="gsNote" role="status" style="margin-top:10px"></p>
+</div>
      <div class="panel" style="margin-top:20px"><h3 style="font-size:19px">نسخة احتياطية</h3><p class="small mute">بياناتك محفوظة في هذا المتصفح فقط. نزّل ملف النسخة كل أسبوع، واستورده على جهاز آخر لتنقل تقدّمك.</p>
       <div class="btns"><button class="pri" id="exportBtn">نزّل ملف النسخة</button><label style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);cursor:pointer">استورد ملف نسخة<input type="file" id="importFile" accept=".json" hidden></label><button class="warn" id="resetBtn">امسح كل البيانات</button></div><p class="tiny" id="storeNote"></p><h4 style="font-size:16px;margin-top:16px">النقل بالنسخ واللصق</h4><p class="small mute">الطريقة التي تعمل في كل مكان، ومنها رابط claude.ai: انسخ النسخة هنا، والصقها في المنظومة على الجهاز الآخر.</p><div class="btns" style="margin-top:6px"><button id="bkCopy">انسخ النسخة الاحتياطية</button><button class="pri" id="bkApply">استعد من النص الملصق</button></div><textarea id="bkTxt" style="min-height:90px;margin-top:10px;direction:ltr;text-align:left;font-size:13px" placeholder="الصق النسخة الاحتياطية هنا"></textarea><p class="tiny" id="bkMsg" role="status"></p></div>
     </div>
@@ -557,7 +581,7 @@ footer{border-top:1px solid var(--line)}
 </div>
 <div class="reader" id="reader" hidden role="dialog" aria-label="قارئ المصحف"><div class="rbar"><button id="rdBack" class="sm">رجوع</button><b id="rdTitle"></b></div><div class="rwrap" id="rdBody"></div></div>
 
-<footer class="band"><div class="wrap"><p class="tiny" style="margin:0">يعمل دون إنترنت. التقدم محفوظ في هذا المتصفح، فاحفظ نسخة احتياطية كل أسبوع من «كشف الحساب».</p><p class="tiny" id="syncNote" style="margin:4px 0 0"></p></div></footer>
+<footer class="band"><div class="wrap"><p class="tiny" style="margin:0">يعمل دون إنترنت. لمزامنة الهاتف والكمبيوتر افتح «كشف الحساب ← المزامنة بين أجهزتك».</p><p class="tiny" id="syncNote" style="margin:4px 0 0"></p></div></footer>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgMsg"><div class="box"><p id="dlgMsg"></p><div class="btns"><button class="pri" id="dlgOk">نعم</button><button id="dlgNo">إلغاء</button></div></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 <script>
@@ -1337,7 +1361,7 @@ function norm(){
  Object.keys(S.test.answers).forEach(k=>{if(S.ans["T"+k]===undefined)S.ans["T"+k]=S.test.answers[k]});
 }
 norm();
-function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){memoryOnly=true}cloudPush()}
+function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){memoryOnly=true}cloudPush();if(typeof gPush==="function")gPush()}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function clean(html){const t=document.createElement("template");t.innerHTML=String(html||"");t.content.querySelectorAll("script,iframe,object,embed,link,style,meta,form,base").forEach(n=>n.remove());t.content.querySelectorAll("*").forEach(el=>{[...el.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))el.removeAttribute(a.name)})});return t.innerHTML}
@@ -1823,6 +1847,71 @@ async function cloudInit(){try{if(!window.claude||typeof claude.use!=="function"
  if(d&&d.json&&(+d.upd||0)>(+S.upd||0)){try{const o=JSON.parse(d.json);S=o;norm();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}boot(true);toast("حُمّل تقدمك المحفوظ في حسابك.")}catch(e){}}
  else cloudPush();
  cloudState("متزامن مع حسابك على claude.ai",true)}catch(e){cloudState("المزامنة غير متاحة الآن. تقدمك محفوظ على هذا الجهاز.")}}
+
+/* ================= المزامنة بين الهاتف والكمبيوتر (عبر GitHub Gist سري) =================
+   الفكرة: نسخة واحدة من التقدم في Gist سري على حساب خالد. كل جهاز يدمج نسخته مع النسخة البعيدة
+   دمجًا ثلاثيًا (نسخته، البعيدة، آخر نسخة اتفقا عليها)، فلا يضيع ما سُجّل على جهازين دون إنترنت. */
+const SKEY=KEY+"-gsync",SBASE=KEY+"-gbase",GFILE="zad-progress.json",GDESC="زاد — تقدم خالد (مزامنة)";
+let GS=null;try{GS=JSON.parse(localStorage.getItem(SKEY)||"null")}catch(e){}
+let gT=null,gBusy=false,gAgain=false,gLast=0;
+const jeq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+function merge3(L,R,B,newerL){
+ if(jeq(L,R))return L;if(jeq(L,B))return R;if(jeq(R,B))return L;
+ if(isObj(L)&&isObj(R)){const b=isObj(B)?B:{},o={};
+  new Set([...Object.keys(L),...Object.keys(R)]).forEach(k=>{const v=merge3(L[k],R[k],b[k],newerL);if(v!==undefined)o[k]=v});return o}
+ if(L===undefined)return R; if(R===undefined)return L; /* أُضيف في جهاز وحُذف في الآخر: نُبقي الإضافة */
+ return newerL?L:R}
+function gHdr(){return{"Authorization":"Bearer "+GS.token,"Accept":"application/vnd.github+json","Content-Type":"application/json"}}
+function gNote(t,ok){const a=$("gsNote");if(a){a.textContent=t;a.style.color=ok===true?"var(--ok)":ok===false?"var(--warn,#b3261e)":"var(--mute)"}
+ const f=$("syncNote");if(f&&!cloudRef){f.textContent=t;f.style.color=ok===true?"var(--ok)":"var(--mute)"}}
+async function gApi(path,opt){const r=await fetch("https://api.github.com"+path,Object.assign({headers:gHdr(),cache:"no-store"},opt||{}));
+ if(r.status===401)throw new Error("auth");if(!r.ok)throw new Error("http"+r.status);return r.status===204?null:r.json()}
+async function gFind(){/* يبحث عن Gist المزامنة السابق، وإلا ينشئ واحدًا سريًا */
+ for(let p=1;p<=5;p++){const l=await gApi("/gists?per_page=100&page="+p);const g=l.find(x=>x.files&&x.files[GFILE]);if(g)return g.id;if(l.length<100)break}
+ const g=await gApi("/gists",{method:"POST",body:JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:JSON.stringify(S)}}})});return g.id}
+async function gRead(){const g=await gApi("/gists/"+GS.gist);const f=g.files&&g.files[GFILE];if(!f)return null;
+ let txt=f.content;if(f.truncated){const r=await fetch(f.raw_url,{cache:"no-store"});txt=await r.text()}
+ try{return JSON.parse(txt)}catch(e){return null}}
+async function gSync(){if(!GS||!GS.token||!GS.gist)return;if(!navigator.onLine){gNote("لا يوجد إنترنت الآن. تقدمك محفوظ على هذا الجهاز وسيُزامَن عند عودة الاتصال.");return}
+ if(gBusy){gAgain=true;return}gBusy=true;gNote("جارٍ المزامنة…");
+ try{const R=await gRead();let base=null;try{base=JSON.parse(localStorage.getItem(SBASE)||"null")}catch(e){}
+  let M;if(!R)M=S;else{const newerL=(+S.upd||0)>=(+R.upd||0);M=merge3(S,R,base||{},newerL);M.upd=Math.max(+S.upd||0,+R.upd||0)}
+  const changedHere=!jeq(M,S),changedThere=!R||!jeq(M,R);
+  if(changedThere){M.upd=Math.max(+M.upd||0,Date.now());await gApi("/gists/"+GS.gist,{method:"PATCH",body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(M)}}})})}
+  try{localStorage.setItem(SBASE,JSON.stringify(M))}catch(e){}
+  if(changedHere||changedThere){S=M;norm();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  if(changedHere){boot(true);toast("وصل تقدمك من جهازك الآخر.")}
+  gLast=Date.now();gNote("متزامن بين أجهزتك — آخر مزامنة "+new Date().toLocaleTimeString("ar-LY",{hour:"2-digit",minute:"2-digit"}),true)}
+ catch(e){gNote(e.message==="auth"?"رمز GitHub لم يعد صالحًا. أنشئ رمزًا جديدًا والصقه في «كشف الحساب ← المزامنة بين أجهزتك».":"تعذّرت المزامنة الآن. تقدمك محفوظ على هذا الجهاز وسأعيد المحاولة.",false)}
+ gBusy=false;if(gAgain){gAgain=false;gSync()}}
+function gPush(){if(!GS)return;clearTimeout(gT);gT=setTimeout(gSync,4000)}
+function gLinkCode(){return "ZAD1."+btoa(unescape(encodeURIComponent(JSON.stringify({t:GS.token,g:GS.gist}))))}
+async function gConnect(raw){raw=(raw||"").trim();let token=raw,gist=null;
+ if(/^ZAD1\./.test(raw)){try{const o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))));token=o.t;gist=o.g}catch(e){gNote("رمز الربط غير مكتمل. انسخه كاملًا من جهازك الآخر.",false);return}}
+ if(!/^(ghp_|github_pat_)[A-Za-z0-9_]{20,}$/.test(token)){gNote("هذا لا يبدو رمز GitHub. يبدأ الرمز بـ ghp_ أو github_pat_، أو الصق «رمز الربط» الذي يبدأ بـ ZAD1.",false);return}
+ GS={token:token,gist:gist};gNote("جارٍ الربط بحسابك على GitHub…");
+ try{if(!GS.gist)GS.gist=await gFind();localStorage.setItem(SKEY,JSON.stringify(GS));$("gsTok").value="";drawSyncPanel();await gSync()}
+ catch(e){GS=null;gNote(e.message==="auth"?"رفض GitHub هذا الرمز. تأكد أنك نسخته كاملًا وأنه يحمل صلاحية gist.":"تعذّر الاتصال بـ GitHub الآن. تأكد من الإنترنت وحاول مجددًا.",false)}}
+function drawSyncPanel(){const on=!!(GS&&GS.gist);const a=$("gsOff"),b=$("gsOn");if(a)a.hidden=on;if(b)b.hidden=!on;
+ if(!on&&!cloudRef)gNote(window.claude?"":"المزامنة غير مفعّلة. تقدمك محفوظ على هذا الجهاز فقط.")}
+function syncUI(){if(!$("gsGo"))return;if(window.claude){$("gsPanel").hidden=true;return}
+ $("gsGo").onclick=()=>gConnect($("gsTok").value);
+ $("gsNow").onclick=()=>gSync();
+ $("gsCode").onclick=()=>{const c=gLinkCode();(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast("نُسخ رمز الربط. الصقه في «زاد» على جهازك الآخر."),()=>{$("gsCodeTxt").hidden=false;$("gsCodeTxt").value=c;$("gsCodeTxt").select()})};
+ $("gsOffBtn").onclick=()=>ask("سيتوقف هذا الجهاز عن المزامنة، ويبقى تقدمه محفوظًا عليه. هل تتابع؟",()=>{GS=null;try{localStorage.removeItem(SKEY);localStorage.removeItem(SBASE)}catch(e){}drawSyncPanel();toast("أُوقفت المزامنة على هذا الجهاز.")},"أوقف");
+ drawSyncPanel();
+ if(GS&&GS.gist){gSync();
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-gLast>20000)gSync()});
+  window.addEventListener("online",()=>gSync());
+  setInterval(()=>{if(document.visibilityState==="visible")gSync()},120000)}}
+
+/* ================= التثبيت كتطبيق ================= */
+let installEvt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=$("installBtn");if(b)b.hidden=false});
+window.addEventListener("appinstalled",()=>{installEvt=null;const b=$("installBtn");if(b)b.hidden=true;toast("ثُبّت «زاد» على هذا الجهاز.")});
+function installUI(){const b=$("installBtn");if(!b)return;b.onclick=async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;b.hidden=true}}
+
 if(window.claude){const ex=$("exportBtn");if(ex)ex.hidden=true}
 try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)&&document.querySelector('link[rel="manifest"]'))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 
@@ -2043,7 +2132,7 @@ function boot(fromCloud){["rDone","rBlock","rMock","rBand"].forEach(id=>$(id).va
  $("tTrack").value="en";tLeft=tTot=SESSION.en*60;tShow();
  $("storeNote").textContent=memoryOnly?"تنبيه: هذا المتصفح لا يسمح بالحفظ الدائم هنا. استخدم Chrome أو Edge، ونزّل نسخة احتياطية قبل الإغلاق.":"الحفظ الدائم يعمل على هذا المتصفح.";route()}
 boot();
-cloudInit();
+cloudInit();syncUI();installUI();
 
 </script>
 </body>
