@@ -7,6 +7,7 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  if (new URL(e.request.url).pathname.indexOf("/manzuma/") !== -1) return; /* مجلد منظومة أخرى لها عاملها الخاص */
   const isPage = e.request.mode === "navigate";
   if (isPage) {
     /* الصفحة: من الشبكة أولًا لتصل التحديثات، ومن الجهاز عند انقطاع الإنترنت */
