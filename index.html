@@ -407,6 +407,26 @@ button.rec{background:var(--warn,#b3261e);color:#fff;border-color:transparent}
 .tjkey{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:8px}.tjkey>div{display:flex;flex-direction:column}.tjkey .tj{font-family:var(--disp);font-weight:600}
 .tjrdleg{border:1px dashed var(--line);border-radius:12px;padding:8px 12px;margin:10px 0}
 @media (max-width:700px){.tjex{grid-template-columns:1fr}.tjhero{flex-direction:column;text-align:center}.tjletter .qtext{font-size:56px}}
+
+/* ===== بيتنا وكندا ===== */
+.pill-ok{display:inline-block;background:color-mix(in srgb,var(--green) 15%,var(--bg));color:var(--green);border:1px solid color-mix(in srgb,var(--green) 40%,var(--line));border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:600}
+.zbhero{display:flex;gap:18px;align-items:center;padding:18px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,#c8102e 8%,var(--bg)),color-mix(in srgb,var(--rose) 8%,var(--bg)));border:1px solid color-mix(in srgb,#c8102e 25%,var(--line));margin-bottom:18px}
+.zbhero h2{font-size:clamp(20px,2.6vw,28px);margin:0 0 4px}.zbhero ol{margin:6px 0;padding-inline-start:22px}
+a.btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}a.btn.pri{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.zbch{border:2px dashed color-mix(in srgb,var(--gold) 60%,var(--line));background:color-mix(in srgb,var(--gold) 6%,var(--bg));margin-bottom:18px}.zbcht{font-family:var(--disp);font-size:22px;font-weight:700;margin:4px 0;color:color-mix(in srgb,var(--gold) 55%,var(--ink))}
+.zbtasks{list-style:none;padding:0;margin:8px 0}.zbtasks li{padding:10px 0;border-bottom:1px solid var(--line)}.zbtasks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.zbtasks label>span{display:flex;flex-direction:column}
+.zbtasks input{margin-top:5px;width:20px;height:20px;flex:none}.zbtasks li.done b{text-decoration:line-through;opacity:.6}.zbtasks li.late .tiny{color:var(--warn)}
+.zbfix{margin:8px 30px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--amber) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--amber) 35%,var(--line));font-size:14px}
+.zbadd{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.zbadd input:first-child{flex:1;min-width:180px}
+.zbdocs{display:flex;flex-direction:column;gap:6px;margin-top:8px}.zbdoc{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.zbdoc.na{opacity:.55}
+.zbdoc .st4{background:var(--green);border-color:var(--green);color:var(--on)}.zbdoc .st1,.zbdoc .st2,.zbdoc .st3{border-color:var(--amber)}
+.zbpts{font-family:var(--disp);font-size:30px;color:#c8102e}
+.zbbands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.zbbands>div{display:flex;flex-direction:column;gap:4px}.zbbands select{font-size:18px}
+.zbbar{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.zbbar i{display:block;height:100%;background:#c8102e}
+.zbtip{padding:8px 12px;border-radius:10px;background:var(--panel)}
+.zbtopic{display:block;width:100%;text-align:start;margin:6px 0;line-height:1.5}
+.zbmem{padding-inline-start:20px;font-size:14.5px}.zbmem li{margin:4px 0}
+@media (max-width:700px){.zbbands{grid-template-columns:repeat(2,minmax(0,1fr))}.zbhero{flex-direction:column;text-align:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.top .theme,nav.tabs,button,.deposit,.timer{display:none!important}.view{display:none!important}.view.on{display:block!important}}
 </style>
@@ -657,6 +677,10 @@ button.rec{background:var(--warn,#b3261e);color:#fff;border-color:transparent}
    <div id="tjHero"></div>
    <div id="tjNav"></div>
    <div id="tjBody"></div>
+  </div>
+  <div class="view" id="v-f-bayt">
+   <div class="vhead"><h2>بيتنا وكندا</h2><p>جسر بين «زاد» و«بيتنا»: دورك في طريق كندا، ووثائقك، ونقاطك للأسرة من IELTS، وتحدي الأسبوع لكما، وإنجازاتك تصل إلى جرة الذكريات.</p></div>
+   <div id="zbBody"></div>
   </div>
   <div class="view" id="v-f-adhkar">
    <div class="vhead"><h2>الأذكار</h2><p>اضغط الذكر كلما قلته، فيعدّ عنك. يبدأ العدّ من جديد كل يوم. الأحاديث مخرّجة تحت كل ذكر.</p></div>
@@ -2185,7 +2209,7 @@ $("tReset").onclick=()=>{clearInterval(tRun);tRun=null;tLeft=tTot;$("tStart").te
 /* ================= التبويبات ================= */
 const VIEWS=[["mine","ركني الخاص"],["lessons","الدروس"],["cards","البطاقات"],["write","الكتابة والمحادثة"],["de","القيد المزدوج"],["arabic","العربية المهنية"],["test","اختبار المستوى"],["review","المراجعة الأسبوعية"],["profile","الملف المهني"],["plan","خطة 52 أسبوعًا"],["book","كشف الحساب"]];
 $("tabs").innerHTML=VIEWS.map(v=>'<a href="#'+v[0]+'" data-v="'+v[0]+'">'+v[1]+(v[0]==="cards"?'<span class="cnt" id="dueCnt"></span>':'')+'</a>').join("");
-const FVIEWS=[["f-mushaf","المصحف"],["f-tajweed","التجويد"],["f-adhkar","الأذكار"],["f-hadith","الأربعون النووية"],["f-fiqh","فقه المعاملات والأسرة"],["f-kids","ركن الأطفال"],["f-council","مجلس الأسرة"],["f-budget","الميزانية والزكاة"],["f-seasons","مواسم الخير"]];
+const FVIEWS=[["f-mushaf","المصحف"],["f-tajweed","التجويد"],["f-bayt","بيتنا وكندا"],["f-adhkar","الأذكار"],["f-hadith","الأربعون النووية"],["f-fiqh","فقه المعاملات والأسرة"],["f-kids","ركن الأطفال"],["f-council","مجلس الأسرة"],["f-budget","الميزانية والزكاة"],["f-seasons","مواسم الخير"]];
 $("ftabs").innerHTML=FVIEWS.map(v=>'<a href="#'+v[0]+'" data-v="'+v[0]+'">'+v[1]+'</a>').join("");
 document.querySelector(".modes").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;const m=b.getAttribute("data-mode");go(m==="faith"?(S.lastF||"f-mushaf"):(S.lastP||"lessons"));window.scrollTo(0,0)});
 function go(v){location.hash=v}
@@ -2195,7 +2219,7 @@ function route(){const h0=location.hash.slice(1);
  $("proArea").hidden=isF;$("faithArea").hidden=!isF;document.querySelectorAll(".modes [data-mode]").forEach(b=>b.classList.toggle("on",(b.getAttribute("data-mode")==="faith")===isF));
  if(S.mode!==(isF?"faith":"pro")){S.mode=isF?"faith":"pro";save()}
  if(isF){S.lastF=fv;FVIEWS.forEach(x=>$("v-"+x[0]).classList.toggle("on",x[0]===fv));document.querySelectorAll("#ftabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("data-v")===fv));
-  if(fv==="f-adhkar")drawAdhkar();if(fv==="f-tajweed"){if(tjCur)tjOpen(tjCur);else drawTajweed()}if(fv!=="f-tajweed")tjStop();if(fv==="f-fiqh"&&$("fLesView").style.display!=="block")renderFiqhList();
+  try{drawFaithToday()}catch(e){}if(fv==="f-adhkar")drawAdhkar();if(fv==="f-bayt"){drawBayt();zbSync().then(ch=>{if(ch)drawBayt()})}if(fv==="f-tajweed"){if(tjCur)tjOpen(tjCur);else drawTajweed()}if(fv!=="f-tajweed")tjStop();if(fv==="f-fiqh"&&$("fLesView").style.display!=="block")renderFiqhList();
   const vv=$("v-"+fv);if(h0&&(vv.getBoundingClientRect().top>window.innerHeight*0.6||vv.getBoundingClientRect().top<0))vv.scrollIntoView({block:"start"});return}
  const h=h0,v=VIEWS.some(x=>x[0]===h)?h:"lessons";S.lastP=v;
  VIEWS.forEach(x=>$("v-"+x[0]).classList.toggle("on",x[0]===v));document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("data-v")===v));
@@ -2789,6 +2813,7 @@ function drawFaithToday(){const s=curLearn(),z=s?hz(s):{},per=S.hplan.per||5,due
  h+='<div class="fitem"><span class="tag k-quran">المراجعة</span>'+(due.length?'<b>'+due.length+' '+(due.length===1?"سورة مستحقة":"سور مستحقة")+' اليوم</b><span class="kchips">'+due.slice(0,8).map(x=>'<button class="kchip k1" data-open="'+x+'" data-mode="test">'+SN[x]+'</button>').join("")+'</span>':'<b>لا مراجعات مستحقة اليوم</b><span class="tiny">كل سورة تعلّمها «محفوظة» تعود إليك للمراجعة في موعدها.</span>')+'</div>';
  h+='<div class="fitem"><span class="tag k-din">'+ADHKAR[hset].t+'</span><b>'+(hp[0]===hp[1]?"أتممتها اليوم":hp[0]+" من "+hp[1]+" ذكرًا")+'</b><button class="sm" data-fgo="f-adhkar" data-aset="'+hset+'">افتح الأذكار</button></div>';
  h+='<div class="fitem"><span class="tag k-din">حديث الأسبوع</span><b>'+esc(NAWAWI[hdi]||"")+'</b><button class="sm" data-fgo="f-hadith">اقرأه واحفظه</button></div>';
+ {const ct=typeof zbDueSoon==="function"?zbDueSoon():null;if(ct)h+='<div class="fitem"><span class="tag k-family">طريق كندا</span><b>'+esc(ct.t.length>90?ct.t.slice(0,90)+"…":ct.t)+'</b><span class="tiny">'+(ct.d<ymd(today())?"متأخرة منذ ":"موعدها ")+shortDate(new Date(ct.d+"T12:00:00"))+(ct.who==="b"?"، معًا":"")+'</span><button class="sm" data-fgo="f-bayt">افتح بيتنا وكندا</button></div>'}
  if(fri)h+='<div class="fitem"><span class="tag k-family">اليوم الجمعة</span><b>مجلس الأسرة بعد العصر</b><button class="sm" data-fgo="f-council">افتح جدول المجلس</button></div>';
  $("fToday").innerHTML=h;
  const w=weekMinutes2();$("fLedger").innerHTML=Object.keys(FTARGET).map(k=>{const p=Math.min(100,(w[k]||0)/FTARGET[k]*100);return '<div class="row k-'+k+'"><b>'+TRACK[k]+'</b><div class="bar"><i style="width:'+p+'%"></i></div><span class="num small">'+(w[k]||0)+' من '+FTARGET[k]+' د</span></div>'}).join("")}
@@ -2847,7 +2872,7 @@ function badgeSVG(i,on){const hue=[180,200,215,30,15,160,260,38,205,140,190,170,
  return '<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M32 3l7 7h10v10l7 7-7 7v10H39l-7 7-7-7H15V34l-7-7 7-7V10h10z" fill="'+c+'"/><circle cx="32" cy="27" r="13" fill="var(--bg)" opacity="'+(on?1:.6)+'"/><text x="32" y="32" text-anchor="middle" font-family="Readex Pro" font-size="14" font-weight="700" fill="'+c+'">'+(on?(i+1):"؟")+'</text></svg>'}
 let badgeT=null;
 function checkBadges(quiet){const nw=[];BADGES.forEach(b=>{let ok=false;try{ok=b[3]()}catch(e){}if(ok&&!S.badges[b[0]]){S.badges[b[0]]=ymd(today());nw.push(b[1])}});
- if(nw.length){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet)toast("وسام جديد: "+nw.join("، "));drawMineStrip()}}
+ if(nw.length){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet){toast("وسام جديد: "+nw.join("، "));if(typeof zbWin==="function")zbWin("نال في «زاد» وسام «"+nw.join("» و«")+"»")}drawMineStrip()}}
 function queueBadges(){clearTimeout(badgeT);badgeT=setTimeout(()=>{checkBadges(false);drawMineStrip()},400)}
 
 /* ---------- واجهة القسم ---------- */
@@ -2964,7 +2989,7 @@ function runExam(m){const P=examPool(m).sort(()=>Math.random()-.5).slice(0,20),a
  exT=setInterval(()=>{left--;const el=$("exClock");if(!el){clearInterval(exT);return}el.textContent=Math.floor(left/60)+":"+pad(left%60);if(left<=0){clearInterval(exT);grade()}},1000);
  const grade=()=>{clearInterval(exT);let c=0;P.forEach((x,qi)=>{const ok=ans[qi]===x.q[2];if(ok)c++;const fb=$("exfb"+qi);fb.innerHTML=(ok?'<span class="r">صحيح.</span> ':'<span class="w">'+(ans[qi]==null?"لم تُجب.":"خطأ.")+'</span> الصحيح: <b>'+esc(x.q[1][x.q[2]])+'</b>. ')+esc(x.q[3]||"")+' <span class="tiny">(الدرس '+esc(x.l.id)+')</span>';
    $("exq"+qi).querySelectorAll("input").forEach(i=>{i.disabled=true;const v=+i.value;if(v===x.q[2])i.closest("label").classList.add("right");else if(v===ans[qi])i.closest("label").classList.add("wrong")})});
-  const pct=Math.round(100*c/P.length),old=S.mexam[m]||{best:0};S.mexam[m]={best:Math.max(old.best||0,pct),last:pct,date:ymd(today())};save();
+  const pct=Math.round(100*c/P.length),old=S.mexam[m]||{best:0};S.mexam[m]={best:Math.max(old.best||0,pct),last:pct,date:ymd(today())};save();if(pct>=70&&(old.best||0)<70&&typeof zbWin==="function")zbWin("نجح في الاختبار الشهري للمحطة "+(m+1)+" بنسبة "+pct+"%");
   $("exDone").outerHTML='<div class="verdict '+(pct>=70?'ph1':'ph4')+'" style="flex:1"><b>'+c+' من '+P.length+' ('+pct+'%)</b> — '+(pct>=70?"ناجح. ممتاز.":"أقل من 70%. راجع الدروس المذكورة في الأخطاء، ثم أعد الاختبار بعد يومين.")+'</div>';$("exQuit").textContent="عودة إلى الاختبارات";window.scrollTo({top:$("mineBody").offsetTop-60})};
  $("exDone").onclick=()=>{const n=Object.keys(ans).length;if(n<P.length)ask("أجبت عن "+n+" من "+P.length+". هل تسلّم الاختبار الآن؟",grade,"سلّم");else grade()};
  $("exQuit").onclick=()=>{clearInterval(exT);drawExamHome()}}
@@ -3152,7 +3177,7 @@ function tjOpen(id){const l=TJ.find(x=>x.id===id);if(!l)return;tjSub="lessons";t
  h+='<label class="donebox" style="margin-top:14px"><input type="checkbox" id="tjDone"'+(st.done?' checked':'')+'> أتممت هذا الدرس</label>';
  h+='<div class="btns tjpn">'+(i>0?'<button data-tjgo="'+TJ[i-1].id+'">السابق: '+esc(TJ[i-1].t)+'</button>':'')+(i<TJ.length-1?'<button class="pri" data-tjgo="'+TJ[i+1].id+'">التالي: '+esc(TJ[i+1].t)+'</button>':'')+'</div></div>';
  $("tjBody").innerHTML=h;$("tjBody").scrollIntoView({block:"start"});
- $("tjCheck").onclick=()=>{showFb(P,l.qs);const s=scoreQs(P,l.qs);S.tj[l.id]=Object.assign(S.tj[l.id]||{},{score:s.c,date:ymd(today())});if(s.c>=4&&!S.tj[l.id].done){S.tj[l.id].done=ymd(today());$("tjDone").checked=true}save();$("tjScore").textContent=s.c+" من "+s.t+(s.c<4?". راجع الشرح والفيديو ثم أعد المحاولة.":". ممتاز، وسُجّل الدرس منجزًا.")};
+ $("tjCheck").onclick=()=>{showFb(P,l.qs);const s=scoreQs(P,l.qs);S.tj[l.id]=Object.assign(S.tj[l.id]||{},{score:s.c,date:ymd(today())});if(s.c>=4&&!S.tj[l.id].done){S.tj[l.id].done=ymd(today());$("tjDone").checked=true;if(typeof zbWin==="function")zbWin("أتمّ درس «"+l.t+"» في موسوعة التجويد ("+s.c+"/5)")}save();$("tjScore").textContent=s.c+" من "+s.t+(s.c<4?". راجع الشرح والفيديو ثم أعد المحاولة.":". ممتاز، وسُجّل الدرس منجزًا.")};
  if(st.score!=null){showFb(P,l.qs);$("tjScore").textContent="آخر نتيجة: "+st.score+" من 5"}
  $("tjDone").onchange=e=>{S.tj[l.id]=Object.assign(S.tj[l.id]||{},{done:e.target.checked?ymd(today()):false});save()}}
 document.addEventListener("click",e=>{const p=e.target.closest&&e.target.closest(".tjplay");if(p){tjPlay(+p.dataset.tjs,+p.dataset.tja,+p.dataset.rep,p);return}
@@ -3201,6 +3226,123 @@ function tjMushaf(){let h='<div class="vhead"><p>اختر سورة لتقرأه�
  h+='<div class="panel" style="margin-top:16px"><h3 style="font-size:18px">دليل الألوان</h3><div class="tjkey">'+TJ_PRI.filter(k=>k!=="izharM").map(k=>'<div><span class="tj tj-'+k+'">'+TJR[k][0]+'</span><span class="tiny">'+TJR[k][1]+'</span></div>').join("")+'</div><p class="tiny">التلوين آلي من ضبط مصحف قالون، ويعرض أحكام الوصل داخل الآية وأحكام الوقف على رأسها. أحكام الراء والمد الطبيعي غير ملوّنة لكثرتها.</p></div>';
  $("tjBody").innerHTML=h;$("tjAnyGo").onclick=()=>openSurah(+$("tjAny").value,{mode:"tajweed"})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tjsur]");if(b)openSurah(+b.dataset.tjsur,{mode:"tajweed"})});
+
+
+/* ================= جسر «بيتنا»: زاد يقرأ ويكتب في المساحة المشتركة لخالد ومودة =================
+ «بيتنا» على النطاق نفسه (bibokab-byte.github.io/bayt/)، فيقرأ زاد بياناته من الجهاز مباشرة،
+ ويكتب بالصيغة نفسها (سجل لكل عنصر مع وقت التعديل u)، ثم يزامن مع الملف المشترك المشفّر بالبروتوكول نفسه. */
+const ZB_COLS=['agenda','meet','ctask','cdoc','money','save','goal','knote','date','mem','charter','game'];
+const ZB_DST=['لم يبدأ','الأصل عندنا','مُصوّر','مترجم ومعتمد','جاهز ✓'];
+const ZB_DOCS=[['pass','جواز سفر ساري'],['birth','شهادة ميلاد مترجمة'],['photo','صور شخصية بالمقاس'],['deg','الشهادة الجامعية وكشف الدرجات',1],['exp','رسائل الخبرة والعقود'],['eca','تقرير معادلة ECA',1],['ielts','نتيجة IELTS'],['police','شهادة حسن السيرة (عند الدعوة)']];
+S.zb=S.zb||{share:true,bands:{L:6,R:6,W:6,S:6},ch:{},wins:{}};
+function zbCfg(){try{return JSON.parse(localStorage.getItem("bayt-cfg")||"{}")}catch(e){return {}}}
+function zbData(){try{const d=JSON.parse(localStorage.getItem("bayt-data")||"null");if(d&&d.c){ZB_COLS.forEach(k=>{if(!d.c[k])d.c[k]={}});return d}}catch(e){}return null}
+const zbOK=()=>/^https?:/.test(location.protocol)&&!window.claude;
+const zbMe=()=>zbCfg().me||"h",zbNm=k=>{const d=zbData();if(!d)return "";return k==="w"?(d.p.w||"الزوجة"):k==="h"?(d.p.h||"الزوج"):k==="b"?"معًا":"الأسرة"};
+const zbCol=(d,n)=>Object.keys(d.c[n]||{}).map(id=>Object.assign({id},d.c[n][id])).filter(r=>!r.x);
+const zbUid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function zbMerge(L,R){const out=JSON.parse(JSON.stringify(L));let ch=false;ZB_COLS.forEach(c=>{const rc=(R.c||{})[c]||{};out.c[c]=out.c[c]||{};Object.keys(rc).forEach(id=>{const l=out.c[c][id],r=rc[id];if(!l||(r.u||0)>(l.u||0)){if(JSON.stringify(l)!==JSON.stringify(r)){out.c[c][id]=JSON.parse(JSON.stringify(r));ch=true}}})});if(R.p&&(R.p.u||0)>((out.p||{}).u||0)){out.p=JSON.parse(JSON.stringify(R.p));ch=true}return {s:out,changed:ch}}
+async function zbKey(raw){return crypto.subtle.importKey("raw",ub64(raw),"AES-GCM",false,["encrypt","decrypt"])}
+let zbBusy=false,zbMsg="";
+async function zbSync(){const C=zbCfg();if(!C.tok||!C.gid||!C.key||zbBusy||navigator.onLine===false)return false;zbBusy=true;zbMsg="جارٍ المزامنة مع «بيتنا»…";zbStatus();
+ try{const H={"Authorization":"Bearer "+C.tok,"Accept":"application/vnd.github+json"};
+  const g=await fetch("https://api.github.com/gists/"+C.gid,{headers:H,cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+  const f=g.files&&g.files["bayt.json"];let txt=f.truncated?await fetch(f.raw_url,{cache:"no-store"}).then(r=>r.text()):f.content;const o=JSON.parse(txt);
+  let L=zbData();let changedHere=false;
+  if(o.ct){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(o.iv)},await zbKey(C.key),ub64(o.ct));const R=JSON.parse(new TextDecoder().decode(pt));
+   const m=zbMerge(L,R);if(m.changed){L=m.s;changedHere=true;localStorage.setItem("bayt-data",JSON.stringify(L))}if(!zbMerge(R,L).changed){zbBusy=false;zbMsg="متزامن مع «بيتنا»";zbStatus();return changedHere}}
+  const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await zbKey(C.key),new TextEncoder().encode(JSON.stringify(L)));
+  await fetch("https://api.github.com/gists/"+C.gid,{method:"PATCH",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify({files:{"bayt.json":{content:JSON.stringify({bayt:1,salt:C.salt,iv:b64(iv),ct:b64(ct)})}}})}).then(r=>{if(!r.ok)throw r.status});
+  zbMsg="متزامن مع «بيتنا»";zbBusy=false;zbStatus();return changedHere}
+ catch(e){zbBusy=false;zbMsg=e===401?"رمز «بيتنا» لم يعد صالحًا: جدّده من إعدادات «بيتنا».":"تعذّرت المزامنة الآن، والتعديل محفوظ على جهازك ويُرسل لاحقًا.";zbStatus();return false}}
+function zbStatus(){const e=$("zbSync");if(e)e.textContent=zbMsg}
+/* كتابة سجل بصيغة «بيتنا»: put وpatch */
+function zbWrite(fn){const d=zbData();if(!d)return false;fn(d);localStorage.setItem("bayt-data",JSON.stringify(d));zbSync().then(ch=>{if(ch&&curFView()==="f-bayt")drawBayt()});return true}
+function zbPut(n,rec){return zbWrite(d=>{d.c[n][zbUid()]=Object.assign({},rec,{u:Date.now(),by:zbMe()})})}
+function zbPatch(n,id,f){return zbWrite(d=>{const r=d.c[n][id]||{};Object.assign(r,f,{u:Date.now()});if(n!=="ctask")r.by=zbMe();d.c[n][id]=r})}
+const curFView=()=>(location.hash||"").slice(1);
+/* إنجازات خالد تصل إلى «جرة الذكريات» عند مودة (حد أقصى 3 في اليوم) */
+function zbWin(text){if(!S.zb.share||!zbOK()||!zbData())return;const t=ymd(today());S.zb.wins[t]=(S.zb.wins[t]||0)+1;if(S.zb.wins[t]>3)return;
+ Object.keys(S.zb.wins).forEach(k=>{if(k<ymd(addDays(today(),-14)))delete S.zb.wins[k]});zbPut("mem",{t:"🌟 "+zbNm("h")+" "+text,who:"h",kind:2,d:t})}
+
+/* ---------- نقاط خالد للأسرة في Express Entry ---------- */
+/* من موقع IRCC الرسمي (تحقق 8 ديسمبر 2026): IELTS General Training إلى CLB، ونقاط لغة الزوج المرافق لكل مهارة */
+const ZB_CLB={L:[[8.5,10],[8,9],[7.5,8],[6,7],[5.5,6],[5,5]],R:[[8,10],[7,9],[6.5,8],[6,7],[5,6],[4,5]],W:[[7.5,10],[7,9],[6.5,8],[6,7],[5.5,6],[5,5]],S:[[7.5,10],[7,9],[6.5,8],[6,7],[5.5,6],[5,5]]};
+const zbClb=(k,b)=>{for(const [m,c] of ZB_CLB[k])if(b>=m)return c;return 4};
+const zbPts=c=>c>=9?5:c>=7?3:c>=5?1:0;
+const ZB_SK={L:"الاستماع",R:"القراءة",W:"الكتابة",S:"المحادثة"};
+function zbNeed(k,b){const c=zbClb(k,b),p=zbPts(c);if(p===5)return "";const tgt=p===3?9:p===1?7:5;const row=ZB_CLB[k].find(x=>x[1]===tgt);return row?row[0].toFixed(1):""}
+
+/* ---------- تحدي الأسبوع للزوجين ---------- */
+const ZB_CH=[
+ ["مبارزة الكلمات","كل منكما يختار 10 كلمات إنجليزية من مجاله (المصرف والعيادة) ويختبر الآخر فيها يوم الجمعة. الفائز يختار عشاء السبت."],
+ ["عرض الدقيقتين","كل منكما يتحدث بالإنجليزية دقيقتين عن مدينة كندية (تورونتو، كالغاري، هاليفاكس، أوتاوا)، والآخر يقيّم الطلاقة من 10."],
+ ["سورة ملوّنة","اقرآ معًا سورة من جزء عمّ في وضع «ملوّن بالتجويد» في «زاد»، وكل منكما يصحّح للآخر حكمًا واحدًا على الأقل."],
+ ["صندوق كندا","احسبا معًا ما ادّخرتماه هذا الشهر، وحدّدا مبلغ الشهر القادم وسجّلاه في «بيتنا»."],
+ ["رسالة شكر بالإنجليزية","كل منكما يكتب للآخر خمسة أسطر بالإنجليزية عمّا تعلّمه منه هذا الأسبوع، ثم تصحّحانها معًا."],
+ ["ليلة الاستماع","استمعا معًا إلى حلقة قصيرة بالإنجليزية (15 دقيقة) دون ترجمة، ثم يلخّصها كل منكما في ثلاث جمل."],
+ ["المقابلة التجريبية","مودة تحاور خالد في «مقابلة عمل في مصرف خليجي» من محادثات المصرف في «زاد»، ثم تتبادلان الأدوار في مقابلة طبيبة أسنان."],
+ ["سباق الوثائق","كل منكما ينقل وثيقتين خطوة إلى الأمام في قسم الوثائق، والأسرع يختار نزهة نهاية الأسبوع."],
+ ["حفظ مشترك","احفظا معًا خمس آيات، وسمّعاها لبعضكما بعد فجر الجمعة."],
+ ["مسابقة الصغار","جهّزا معًا خمسة أسئلة سهلة لسند وأنس بالعربية والإنجليزية لليلة العائلة."],
+ ["اعرف كندا","كل منكما يكتشف معلومة من موقع رسمي كندي (الشتاء، المدارس، الرعاية الصحية) ويشرحها للآخر بالإنجليزية في دقيقة."],
+ ["ساعة الإنجليزية","ساعة واحدة في البيت بالإنجليزية فقط. من يتكلم العربية يضع عملة في حصالة كندا."],
+ ["سؤال الجمعة","كل منكما يكتب سؤالًا يقلقه عن الهجرة، وتبحثان عن جوابه معًا في موقع IRCC الرسمي."],
+ ["زكاة المعرفة","علّم كلٌّ منكما الآخر شيئًا من مجاله في عشر دقائق: هو عن الامتثال والمرابحة، وهي عن صحة أسنان الأطفال."]];
+function zbWeekKey(){const t=today();return ymd(addDays(t,-t.getDay()))}
+function zbChallenge(){const n=Math.floor((today()-new Date(2026,11,6))/(7*864e5));return ZB_CH[((n%ZB_CH.length)+ZB_CH.length)%ZB_CH.length]}
+
+/* ---------- مواضيع يقترحها خالد للتشاور ---------- */
+const ZB_TOPICS=["أي اختبار IELTS أقدّم: الأكاديمي (للخليج) أم العام General Training (المطلوب لكندا)؟","من المتقدم الرئيسي في Express Entry، وكيف تخدم درجتي في IELTS ملف الأسرة؟","كم ندّخر شهريًا لصندوق كندا من الآن؟","هل أبدأ التعرف على وظائف الامتثال ومكافحة غسل الأموال في كندا بعد CAMS؟"];
+
+/* ---------- الواجهة ---------- */
+function drawBayt(){const el=$("zbBody");if(!el)return;
+ if(!zbOK()){el.innerHTML='<div class="panel"><h3>الجسر يعمل من التطبيق</h3><p>«بيتنا» و«زاد» يتشاركان البيانات عندما تفتح «زاد» من الهاتف أو من أيقونة الكمبيوتر (الرابط bibokab-byte.github.io). أما ملف الكمبيوتر ونسخة claude.ai فلا يصلان إلى «بيتنا».</p><p><a href="https://bibokab-byte.github.io/mansoomati/#f-bayt" target="_blank" rel="noopener">افتح «زاد» من الرابط</a></p></div>';return}
+ const d=zbData(),C=zbCfg();
+ if(!d){el.innerHTML='<div class="zbhero"><div><h2>بيتنا: خالد ومودة</h2><p>مودة أنشأت لكما «بيتنا»: مساحة مشتركة للتشاور وطريق كندا والميزانية وأهداف الأسرة وليلة العائلة. انضم إليها مرة واحدة من هذا الجهاز، فيظهر هنا دورك في خطة كندا، وتصل إنجازاتك في «زاد» إلى جرة الذكريات عندها.</p>'+
+  '<ol class="small"><li>اطلب من مودة «رابط الدعوة» وعبارة السر، أو افتح «بيتنا» من الزر أدناه.</li><li>اختر «الزوج» عند الانضمام.</li><li>عُد إلى هذا التبويب.</li></ol><div class="btns"><a class="btn pri" href="bayt/" target="_blank" rel="noopener">افتح «بيتنا»</a><button id="zbRe">انضممت، حدّث</button></div></div></div>';
+  $("zbRe").onclick=drawBayt;return}
+ const me=zbMe(),T=zbCol(d,"ctask").sort((a,b)=>a.d<b.d?-1:1),mine=T.filter(t=>t.who===me||t.who==="b"),done=T.filter(t=>t.done).length,td=ymd(today());
+ const ch=zbChallenge(),wk=zbWeekKey(),chDone=S.zb.ch[wk];
+ const B=S.zb.bands,cl={},pt={};let tot=0;["L","R","W","S"].forEach(k=>{cl[k]=zbClb(k,B[k]);pt[k]=zbPts(cl[k]);tot+=pt[k]});
+ let h='<div class="zbhero"><svg viewBox="0 0 64 64" width="78" height="78" aria-hidden="true"><path d="M32 6l5 11 9-5-2 12 10-2-5 9 9 5-13 4 2 8-15-5v13h-2V43l-15 5 2-8-13-4 9-5-5-9 10 2-2-12 9 5z" fill="#c8102e"/></svg><div><h2>'+esc(zbNm("w"))+' و'+esc(zbNm("h"))+': طريقنا إلى كندا</h2>'+
+  '<p class="small">مهام كندا المشتركة: <b class="num">'+done+' من '+T.length+'</b> منجزة. '+(me==="w"?'<b style="color:var(--warn)">تنبيه: «بيتنا» على هذا الجهاز مسجّل باسم '+esc(zbNm("w"))+'، فما تكتبه هنا سيُنسب إليها.</b>':'ما تفعله هنا يظهر عند '+esc(zbNm("w"))+' في «بيتنا».')+'</p>'+
+  '<div class="btns"><a class="btn pri" href="bayt/" target="_blank" rel="noopener">افتح «بيتنا»</a><button id="zbSyncBtn"'+(C.tok?'':' disabled')+'>زامن الآن</button><span class="tiny" id="zbSync">'+(C.tok?esc(zbMsg||"«بيتنا» مرتبط بالملف المشترك."):"«بيتنا» على هذا الجهاز فقط حتى تربطه من إعداداته.")+'</span></div></div></div>';
+ /* تحدي الأسبوع */
+ h+='<div class="panel zbch"><div class="rhead"><h3>تحدي الأسبوع لكما</h3><span class="tiny">يتجدد كل أحد</span></div><p class="zbcht">'+esc(ch[0])+'</p><p>'+esc(ch[1])+'</p><div class="btns">'+(chDone?'<span class="pill-ok">أنجزتماه هذا الأسبوع</span>':'<button class="pri" id="zbChDone">أنجزناه</button>')+'<button id="zbChTalk">اقترحه لجلسة الجمعة</button></div></div>';
+ /* مهامي */
+ h+='<div class="two"><div class="panel"><h3>دوري في طريق كندا</h3><ul class="zbtasks">'+mine.map(t=>{const late=!t.done&&t.d<td,bad=t.id==="s4"&&/كشف الدرجات/.test(t.t)&&me==="h";
+  return '<li class="'+(t.done?'done':'')+(late?' late':'')+'"><label><input type="checkbox" data-zbt="'+t.id+'"'+(t.done?' checked':'')+'><span><b>'+esc(t.t)+'</b><span class="tiny">'+esc(t.cat||"")+' · '+(t.who==="b"?"معًا":"أنا")+' · '+shortDate(new Date(t.d+"T12:00:00"))+(late?' · متأخرة':'')+(t.done?' · أُنجزت':'')+'</span></span></label>'+
+  (bad?'<div class="zbfix"><b>هذه المهمة لا تنطبق كما هي:</b> ليس لديك شهادة جامعية، فلا كشف درجات جامعي ولا معادلة ECA لها. <button class="sm" data-zbfix="s4">عدّلها في «بيتنا»</button></div>':'')+
+  (t.id==="s7"&&!t.done?'<div class="zbfix"><a href="#test">ابدأ اختبار تحديد المستوى في «زاد»</a></div>':'')+'</li>'}).join("")+'</ul>'+
+  '<div class="zbadd"><input id="zbNt" placeholder="مهمة جديدة لي، مثل: ترجمة شهادة CAMS"><input id="zbNd" type="date" value="'+ymd(addDays(today(),30))+'"><button class="sm" id="zbNewTask">أضف</button></div></div>';
+ /* وثائقي */
+ h+='<div class="panel"><h3>وثائقي</h3><p class="tiny">اضغط الحالة لتتقدم خطوة: '+ZB_DST.join(" ← ")+'</p><div class="zbdocs">'+ZB_DOCS.map(x=>{const id=x[0]+"_"+me,s=((d.c.cdoc[id]||{}).s)||0;
+  return '<div class="zbdoc'+(x[2]?' na':'')+'"><span>'+esc(x[1])+(x[2]?' <span class="tiny">(لا تنطبق عليك: لا شهادة جامعية)</span>':'')+'</span>'+(x[2]?'':'<button class="sm st'+s+'" data-zbd="'+id+'">'+ZB_DST[s]+'</button>')+'</div>'}).join("")+'</div></div></div>';
+ /* النقاط */
+ h+='<div class="panel"><div class="rhead"><h3>نقاطك للأسرة في Express Entry</h3><b class="num zbpts">'+tot+' / 20</b></div>'+
+  '<p class="small">إذا كانت مودة المتقدمة الرئيسية، فدرجتك في IELTS تضيف لملف الأسرة حتى <b>20 نقطة</b> (5 لكل مهارة عند CLB 9 فأعلى). اكتب درجاتك المتوقعة أو الفعلية، وانظر أين تكسب النقاط. الاختبار المطلوب لكندا هو <b>IELTS General Training</b>.</p><div class="zbbands">'+
+  ["L","R","W","S"].map(k=>'<div><label>'+ZB_SK[k]+'</label><select data-zbb="'+k+'">'+[4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9].map(v=>'<option'+(v===B[k]?' selected':'')+'>'+v.toFixed(1)+'</option>').join("")+'</select><span class="tiny">CLB '+cl[k]+' · <b>'+pt[k]+' نقاط</b>'+(zbNeed(k,B[k])?' · للمرحلة التالية: '+zbNeed(k,B[k]):' · الحد الأعلى')+'</span><i class="zbbar"><i style="width:'+(pt[k]/5*100)+'%"></i></i></div>').join("")+'</div>'+
+  '<p class="small zbtip">'+(B.L<8&&B.R>=7&&B.W>=7&&B.S>=7?'<b>انتبه:</b> درجة 7 في الاستماع لا تكفي لـ CLB 9؛ الاستماع يحتاج 8.0. هدفك «IELTS 7» يصبح لكندا: 8 في الاستماع و7 في الباقي = 20 نقطة.':'هدف الـ 20 نقطة: الاستماع 8.0، والقراءة والكتابة والمحادثة 7.0.')+'</p>'+
+  '<div class="btns"><button id="zbSendPts">أرسل نقاطي إلى جرة الذكريات</button></div><p class="tiny">المصدر: جداول IRCC الرسمية لمعادلة IELTS General Training بمستويات CLB، ونقاط الزوج المرافق في نظام CRS (تحقّقنا منها في 8 ديسمبر 2026). القواعد قد تتغير، فراجع canada.ca قبل التقديم.</p></div>';
+ /* التشاور والمشاركة */
+ h+='<div class="two"><div class="panel"><h3>اقترح على '+esc(zbNm("w"))+' موضوعًا للتشاور</h3>'+ZB_TOPICS.map((t,i)=>{const ex=zbCol(d,"agenda").some(a=>a.t===t);return '<button class="zbtopic" data-zbtp="'+i+'"'+(ex?' disabled':'')+'>'+(ex?'أُضيف: ':'')+esc(t)+'</button>'}).join("")+'</div>'+
+  '<div class="panel"><h3>شارك إنجازاتك</h3><label class="donebox"><input type="checkbox" id="zbShare"'+(S.zb.share?' checked':'')+'> أرسل إنجازاتي في «زاد» إلى جرة الذكريات في «بيتنا»</label><p class="tiny">الأوسمة الجديدة، وإتمام دروس التجويد، ونجاح الاختبار الشهري، وشهادات المحطات. ثلاث رسائل في اليوم على الأكثر.</p>'+
+  '<h4 style="margin-top:12px">آخر ما في الجرة</h4><ul class="zbmem">'+zbCol(d,"mem").sort((a,b)=>(b.u||0)-(a.u||0)).slice(0,5).map(m=>'<li>'+esc(m.t)+' <span class="tiny">· '+esc(zbNm(m.who))+'</span></li>').join("")+'</ul></div></div>';
+ el.innerHTML=h;
+ $("zbSyncBtn").onclick=()=>zbSync().then(()=>drawBayt());
+ el.querySelectorAll("[data-zbt]").forEach(c=>c.onchange=()=>{zbPatch("ctask",c.dataset.zbt,{done:c.checked?td:""});if(c.checked){toast("أحسنت، وصلت إلى «بيتنا»");beep()}setTimeout(drawBayt,200)});
+ el.querySelectorAll("[data-zbd]").forEach(b=>b.onclick=()=>{const id=b.dataset.zbd,s=((zbData().c.cdoc[id]||{}).s)||0;const ns=(s+1)%5;zbWrite(dd=>{dd.c.cdoc[id]={s:ns,u:Date.now(),by:zbMe()}});if(ns===4)toast("وثيقة جاهزة");drawBayt()});
+ el.querySelectorAll("[data-zbfix]").forEach(b=>b.onclick=()=>ask("سيتغير نص المهمة في «بيتنا» عندكما معًا إلى: جمع شهادة الثانوية وشهادات الدورات والتدريب مترجمة. هل تتابع؟",()=>{zbPatch("ctask","s4",{t:"جمع شهادة الثانوية وشهادات الدورات والتدريب للزوج (الامتثال ومكافحة غسل الأموال، والمحاسبة، والإنجليزية) وترجمتها. لا شهادة جامعية للزوج، فلا معادلة ECA لها.",n:"عدّلها خالد من «زاد»"});toast("عُدّلت المهمة");setTimeout(drawBayt,200)},"عدّل"));
+ el.querySelectorAll("[data-zbb]").forEach(s=>s.onchange=()=>{S.zb.bands[s.dataset.zbb]=+s.value;save();drawBayt()});
+ $("zbSendPts").onclick=()=>{zbPut("mem",{t:"🎯 "+zbNm("h")+": نقاطي المتوقعة للأسرة من IELTS الآن "+tot+" من 20. الهدف: 20!",who:"h",kind:2,d:td});toast("وصلت إلى جرة الذكريات");setTimeout(drawBayt,200)};
+ el.querySelectorAll("[data-zbtp]").forEach(b=>b.onclick=()=>{zbPut("agenda",{t:ZB_TOPICS[+b.dataset.zbtp],cat:"كندا",pr:2,st:"new"});toast("أُضيف إلى «نتشاور»");setTimeout(drawBayt,200)});
+ $("zbShare").onchange=e=>{S.zb.share=e.target.checked;save()};
+ if($("zbChDone"))$("zbChDone").onclick=()=>{S.zb.ch[wk]=td;save();zbPut("mem",{t:"🏅 تحدي الأسبوع «"+ch[0]+"»: أنجزناه معًا!",who:"b",kind:2,d:td});toast("مبارك! وصل إلى جرة الذكريات");beep();setTimeout(drawBayt,200)};
+ $("zbChTalk").onclick=()=>{zbPut("agenda",{t:"تحدي الأسبوع: "+ch[0]+" — "+ch[1],cat:"علاقتنا",pr:1,st:"new"});toast("أُضيف إلى «نتشاور» لجلسة الجمعة")};
+ $("zbNewTask").onclick=()=>{const t=($("zbNt").value||"").trim();if(!t){toast("اكتب المهمة أولًا");return}zbPut("ctask",{t,d:$("zbNd").value||ymd(addDays(today(),30)),who:"h",cat:"من زاد"});toast("أُضيفت إلى طريق كندا في «بيتنا»");setTimeout(drawBayt,200)}}
+/* مهمة كندا القريبة في «خطة اليوم» الإيمانية والعائلية */
+function zbDueSoon(){if(!zbOK())return null;const d=zbData();if(!d)return null;const me=zbMe(),lim=ymd(addDays(today(),14));return zbCol(d,"ctask").filter(t=>!t.done&&(t.who===me||t.who==="b")&&t.d<=lim).sort((a,b)=>a.d<b.d?-1:1)[0]||null}
 
 /* ================= التشغيل ================= */
 function boot(fromCloud){["rDone","rBlock","rMock","rBand"].forEach(id=>$(id).value=S.rev[id]||"");$("weakList").value=S.weak;
