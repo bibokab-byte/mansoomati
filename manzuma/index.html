@@ -247,6 +247,10 @@ nav#tabs button{font-size:.68rem}
 .labinfo{margin-top:.4rem}.labstage svg{display:block;width:100%;height:auto;border-radius:12px}
 .sheetgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.3rem 1.2rem;font-size:.86rem;line-height:1.5}
 .sheetgrid h4{margin:.5rem 0 .2rem}.sheetgrid ul,.sheetgrid ol{margin:.1rem 0;padding-left:1.1rem}
+.spbadges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.5rem;margin-top:.6rem}.spb{border:1px solid var(--line);border-radius:14px;padding:.55rem;text-align:center;opacity:.55;display:flex;flex-direction:column;gap:.15rem}.spb.on{opacity:1;border-color:#d8b45a;background:rgba(242,177,52,.08)}.spb .e{font-size:1.8rem}.spb span{font-size:.75rem;color:var(--muted)}
+.cert{position:relative;max-width:800px;margin:1rem auto;min-height:300px;background:#fffdf6;color:#1f2d2e;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.12)}.certframe{position:absolute;inset:0;width:100%;height:100%}.cert .ci{position:relative;padding:2.4rem 2rem 3rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.25rem}.cert .k{color:#b08d3c;font-weight:700;letter-spacing:.05em}.cert h2{margin:.2rem 0;color:#2b6f73;font-size:clamp(1.1rem,3.4vw,1.9rem)}.cert .nm{font-size:clamp(1.3rem,4.5vw,2.4rem);font-weight:900;border-bottom:2px solid #b08d3c;padding:0 1rem}.cert p{margin:.2rem 0}.cert .cg{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin:.4rem 0}.cert .cg div{display:flex;flex-direction:column;align-items:center;font-size:.85rem}.cert .seal{position:absolute;bottom:4%;left:5%;font-size:2.4rem}
+.splegend div{display:grid;grid-template-columns:1.6rem 1fr 30% 2.6rem;gap:.4rem;align-items:center;font-size:.85rem;margin:.2rem 0}.splegend span{color:var(--acc);font-weight:800}.splegend i{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.splegend em{display:block;height:100%;background:var(--acc)}.sprow .bopts{display:flex;flex-wrap:wrap;gap:.35rem}.sphub .tbgrid{grid-template-columns:1fr 1fr!important}.sprow{display:flex;flex-direction:column;gap:.3rem;padding:.55rem 0;border-bottom:1px solid var(--line)}.chat.pt{border-left:4px solid #9a8cff}.chat.dr{border-left:4px solid var(--ok);margin-left:1.2rem}.chat p{margin:.2rem 0}
+@media print{.cert{box-shadow:none;margin:0 auto;width:100%;page-break-inside:avoid}}
 @media print{.sheet{break-after:page;border:0}.sheetgrid{font-size:10.5pt}#lesson .wrap{max-width:none;padding:0}}
 @media print{header,nav#tabs,#lesson .top,.noprint{display:none!important}body{padding:0}#lesson{position:static}.card{box-shadow:none;break-inside:avoid}}
 </style>
@@ -2853,6 +2857,204 @@ quiz:[['آية ال والرحمة في سورة:',['الروم','النساء',
 ]}
 ];
 
+// ===== الأسبوع 3 (13 إلى 17 ديسمبر 2026) للإنجليزية والقرآن والعلوم الشرعية =====
+ENGLISH_W.push({title:'الأسبوع 3: زيارة المريض السابقة (الماضي البسيط)', lessons:[
+{t:'القواعد: الماضي البسيط Past Simple', g:'تتحدثين عما حدث للمريض في الماضي بالأفعال المنتظمة والشاذة، وتسألين بـ did.',
+body:`<p>الماضي البسيط لحدث انتهى في وقت محدد: <i>yesterday, last week, two days ago, in 2020</i>.</p>
+<table><tr><th></th><th>القاعدة</th><th>مثال</th></tr>
+<tr><td>إثبات (منتظم)</td><td>الفعل + ed</td><td>The pain <b>started</b> yesterday.</td></tr>
+<tr><td>إثبات (شاذ)</td><td>صيغة خاصة تُحفظ</td><td>I <b>took</b> a painkiller. He <b>had</b> a filling.</td></tr>
+<tr><td>نفي</td><td>didn't + الفعل الأصلي</td><td>It <b>didn't help</b>.</td></tr>
+<tr><td>سؤال</td><td>Did + فاعل + الفعل الأصلي</td><td><b>Did</b> you <b>take</b> anything?</td></tr></table>
+<p class="tip">خطأ شائع: <s>Did you took</s> ← الصحيح <b>Did you take</b>. بعد did يعود الفعل لأصله.</p>
+<p><b>أفعال شاذة تحتاجينها في العيادة:</b> have → had، take → took، go → went، feel → felt، break → broke، bite → bit، eat → ate، come → came، see → saw، tell → told.</p>`,
+ex:`<ul><li><span class="say">When did the swelling start?</span> متى بدأ التورم؟</li>
+<li><span class="say">I broke my tooth last night.</span> كسرت سني البارحة.</li>
+<li><span class="say">Did you have any problems with anaesthetic before?</span> هل واجهت مشاكل مع التخدير سابقًا؟</li>
+<li><span class="say">The filling fell out two weeks ago.</span> سقطت الحشوة قبل أسبوعين.</li>
+<li><span class="say">I didn't sleep well because of the pain.</span> لم أنم جيدًا بسبب الألم.</li></ul>`,
+act:'اكتبي 8 جمل عن أمس (ماذا فعلتِ مع الطفلين وفي البيت)، 4 منها بأفعال شاذة، وجملتين منفيتين.',
+vocab:[['yesterday','أمس'],['ago','منذ/قبل'],['fell out','سقطت (الحشوة)'],['broke','كسر'],['swelling','تورم'],['anaesthetic','مخدر'],['bit','عضّ']],
+quiz:[['The pain ___ three days ago.',['start','started','starts'],1,''],
+['___ you take any painkillers?',['Do','Did','Were'],1,'سؤال عن الماضي.'],
+['الصحيح:',['Did she went?','Did she go?','Did she goes?'],1,'بعد did الفعل الأصلي.'],
+['take في الماضي:',['taked','took','taken'],1,''],
+['It ___ help. (لم يساعد)',['didn\'t','doesn\'t','wasn\'t'],0,'']]},
+
+{t:'القراءة: «قصة سن مكسور»', g:'تقرئين قصة مريض قصيرة بالماضي وتستخرجين التسلسل الزمني.',
+body:`<div class="en-box"><p><span class="say">Last Friday, Omar was at a family picnic. He played football with his cousins. He fell and hit his mouth on the ground. His upper front tooth broke, and his lip bled a lot. His mother found the broken piece of tooth on the grass. She put it in a cup of milk and called the dentist. They arrived at the clinic one hour later. The dentist examined Omar, took an X-ray and bonded the piece back onto the tooth. Omar smiled again before dinner.</span></p></div>
+<p>اقرئي مرة للفكرة العامة، ثم مرة ثانية وضعي خطًا تحت كل فعل ماضٍ. كم فعلًا وجدتِ؟</p>`,
+ex:`<p class="tip">ربط سريري رائع: الأم تصرفت صحيحًا. القطعة المكسورة تُحفظ رطبة (حليب أو ماء) ويمكن لصقها. وإن خرج السن كاملًا من مكانه، يُحفظ في الحليب ويُعاد زرعه بسرعة. ستدرسين رضوض الأسنان لاحقًا بالتفصيل.</p>`,
+act:'أعيدي ترتيب الأحداث في 6 جمل قصيرة من ذاكرتك، ثم احكي القصة بصوت عالٍ دون النظر.',
+vocab:[['fell','سقط'],['hit','ضرب/ارتطم'],['bled','نزف'],['found','وجد'],['piece','قطعة'],['examined','فحص'],['bonded','لصق']],
+quiz:[['أين كان عمر؟',['في المدرسة','في نزهة عائلية','في السوق'],1,''],
+['أين وضعت الأم القطعة؟',['في منديل جاف','في كوب حليب','في الثلاجة'],1,''],
+['متى وصلوا العيادة؟',['بعد يوم','بعد ساعة','بعد أسبوع'],1,''],
+['ماضي bleed:',['bleeded','bled','blood'],1,'']]},
+
+{t:'التحدث: احكي لي ما حدث', g:'تحكين قصة قصيرة بالماضي لمدة دقيقة بترتيب واضح.',
+body:`<p>استعملي كلمات الترتيب لتبدو قصتك طبيعية:</p>
+<div class="en-box"><p><span class="say">First, ... Then, ... After that, ... Finally, ...</span></p></div>
+<p>نموذج (اضغطي واسمعي ثم كرري):</p>
+<div class="en-box"><p><span class="say">Last month, my son had a toothache. First, he didn't tell me. Then, he stopped eating on one side. After that, I looked in his mouth and I saw a dark spot on his molar. Finally, we went to the dentist and she put a small filling. Now he brushes every night.</span></p></div>`,
+ex:`<p>جملتان تنفعانك مع المرضى: <span class="say">Tell me what happened.</span> و <span class="say">What happened next?</span></p>`,
+act:'سجّلي نفسك دقيقة كاملة تحكين قصة حقيقية حدثت لك أو لطفل من طفليك. استمعي واكتبي خطأين لتصلحيهما غدًا.',
+vocab:[['first','أولًا'],['then','ثم'],['after that','بعد ذلك'],['finally','أخيرًا'],['toothache','ألم أسنان'],['dark spot','بقعة داكنة']],
+quiz:[['كلمة تأتي في آخر القصة:',['First','Then','Finally'],2,''],
+['"What happened next?" تعني:',['ماذا حدث بعد ذلك؟','ماذا يحدث الآن؟','متى حدث؟'],0,''],
+['He ___ me about the pain. (لم يخبرني)',['didn\'t tell','didn\'t told','not told'],0,'']]},
+
+{t:'الاستماع: التاريخ السني (Dental history)', g:'تفهمين حوارًا عن زيارات المريض وعلاجاته السابقة.',
+body:`<div class="en-box dialog">
+<p><b>Dentist:</b> <span class="say">When did you last see a dentist?</span></p>
+<p><b>Patient:</b> <span class="say">About two years ago.</span></p>
+<p><b>Dentist:</b> <span class="say">What did you have done?</span></p>
+<p><b>Patient:</b> <span class="say">I had a cleaning and a filling on the right side.</span></p>
+<p><b>Dentist:</b> <span class="say">Did you ever have a root canal treatment or an extraction?</span></p>
+<p><b>Patient:</b> <span class="say">Yes, I had a wisdom tooth out when I was twenty. My face swelled for a week.</span></p>
+<p><b>Dentist:</b> <span class="say">Did you have any problems with the injection?</span></p>
+<p><b>Patient:</b> <span class="say">No, but I felt very anxious.</span></p></div>`,
+ex:`<p class="tip">لاحظي العبارة الطبيعية <b>have something done</b>: <i>What did you have done?</i> = ماذا عملتَ (عند الطبيب)؟ و <b>had a tooth out</b> = خلعت سنًا.</p>`,
+act:'اكتبي الأسئلة الأربعة للطبيبة، ثم أجيبي عنها أنتِ عن تاريخك السني الحقيقي.',
+vocab:[['last','آخر مرة'],['cleaning','تنظيف'],['extraction','خلع'],['wisdom tooth','ضرس العقل'],['swelled','تورّم'],['anxious','قلق']],
+quiz:[['متى آخر زيارة؟',['قبل سنة','قبل سنتين','لم يزر أبدًا'],1,''],
+['ماذا خلع؟',['ضرس العقل','سنًا أماميًا','لم يخلع'],0,''],
+['كيف شعر مع الإبرة؟',['بألم شديد','بقلق','بالراحة'],1,''],
+['"had a tooth out" تعني:',['ركّب سنًا','خلع سنًا','نظّف سنًا'],1,'']]},
+
+{t:'الكتابة والمراجعة: رسالة إحالة قصيرة', g:'تكتبين رسالة إحالة لزميل من 5 جمل بالماضي والمضارع.',
+body:`<p>نموذج <b>Referral letter</b>:</p>
+<div class="en-box"><p><span class="say">Dear Dr Ali,</span></p><p><span class="say">Thank you for seeing Mrs Huda, aged 41. She attended my clinic yesterday with pain in her lower right molar. The pain started a week ago and it wakes her up at night. I took a periapical radiograph, which showed a large lesion at the apex. I placed a dressing and prescribed ibuprofen. I would be grateful if you could assess her for root canal treatment.</span></p><p><span class="say">Kind regards, Dr ... (your name)</span></p></div>`,
+ex:`<p>عبارات مهنية جاهزة: <i>Thank you for seeing...</i> / <i>She attended my clinic...</i> / <i>I would be grateful if you could...</i> / <i>Kind regards</i>.</p>`,
+act:'اكتبي رسالة إحالة لمريض خيالي كسر سنه (استعملي قصة عمر). صوّريها للمراجعة الأسبوعية. ثم راجعي بطاقات الأسبوع.',
+vocab:[['referral','إحالة'],['attended','حضر'],['prescribed','وصف (دواء)'],['dressing','حشوة مؤقتة'],['I would be grateful','سأكون ممتنة'],['assess','يقيّم']],
+quiz:[['بداية رسالة رسمية لزميل:',['Hi Ali!','Dear Dr Ali,','Hey doctor'],1,''],
+['She ___ my clinic yesterday.',['attends','attended','attending'],1,''],
+['خاتمة مناسبة:',['Kind regards','Bye bye','See you'],0,'']]}
+]});
+
+QURAN_W.push({title:'الأسبوع 3: أحكام النون الساكنة والتنوين + الهمزة إلى القارعة', lessons:[
+{t:'النون الساكنة والتنوين (1): الإظهار الحلقي + حفظ: الهمزة', g:'تعرفين أحكام النون الساكنة والتنوين الأربعة، وتتقنين الإظهار عند حروف الحلق.',
+hifz:'سورة الهمزة كاملة',
+body:`<p>للنون الساكنة والتنوين <b>أربعة أحكام</b> بحسب الحرف الذي بعدهما: الإظهار، الإدغام، الإقلاب، الإخفاء.</p>
+<h4>الإظهار الحلقي</h4><p>إذا جاء بعد النون الساكنة أو التنوين حرف من <b>حروف الحلق الستة</b> (ء هـ ع ح غ خ) نطقنا النون واضحة من مخرجها بلا غنة زائدة.</p>
+<p class="tip">سبب الإظهار: بُعد مخرج النون (طرف اللسان) عن مخرج حروف الحلق. وأنتِ تعرفين حروف الحلق من الأسبوع الأول.</p>
+<p>تدريب بالحروف: «مَنْ + ع = مَنْ عَ» تُنطق النون صريحة ثم العين مباشرة بلا سكت.</p>`,
+ex:`<p class="tip">ابحثي في سورة الهمزة من تبويب «المصحف» عن موضع فيه تنوين بعده حرف حلقي، واستمعي كيف ينطقه القارئ.</p>`,
+act:'احفظي الهمزة: 10 مرات نظرًا ثم 5 غيبًا. ثم اكتبي حروف الحلق الستة وسمّي حكم النون قبل كل منها.',
+quiz:[['عدد أحكام النون الساكنة والتنوين:',['2','3','4'],2,''],
+['حروف الإظهار الحلقي عددها:',['4','6','15'],1,'ء هـ ع ح غ خ.'],
+['سبب الإظهار:',['قرب المخرج','بعد المخرج','التشابه'],1,'']]},
+
+{t:'النون الساكنة والتنوين (2): الإدغام + حفظ: العصر', g:'تميزين الإدغام بغنة والإدغام بغير غنة، وتعرفين حروف «يرملون».',
+hifz:'سورة العصر كاملة',
+body:`<p><b>الإدغام:</b> إدخال حرف ساكن في متحرك بحيث يصيران حرفًا واحدًا مشددًا. حروفه ستة مجموعة في كلمة <b>«يَرْمَلُونَ»</b>.</p>
+<ul><li><b>إدغام بغنة:</b> في أربعة حروف مجموعة في <b>«يَنْمُو»</b> (ي ن م و)، مع غنة بمقدار حركتين.</li>
+<li><b>إدغام بغير غنة:</b> في اللام والراء، فتذهب النون كليًا.</li></ul>
+<p class="tip"><b>شرطه:</b> أن تكون النون الساكنة في آخر كلمة والحرف المدغم فيه في أول الكلمة التالية. فإن اجتمعا في كلمة واحدة وجب الإظهار (الإظهار المطلق)، وأمثلته أربع كلمات في القرآن تجدينها في كتب التجويد.</p>`,
+ex:`<p>تطبيق ذهني: «مَنْ + ي» تصير ياءً مشددة بغنة، و«مَنْ + ر» تصير راءً مشددة بلا غنة.</p>`,
+act:'بعد حفظ العصر، اقرئي من العصر إلى الناس غيبًا. وارسمي جدولًا صغيرًا: يرملون، ينمو، لام وراء.',
+quiz:[['حروف الإدغام مجموعة في:',['يرملون','أخي هاك','قطب جد'],0,''],
+['الإدغام بغير غنة في:',['الياء والواو','اللام والراء','الميم والنون'],1,''],
+['إذا اجتمعت النون وحرف «ينمو» في كلمة واحدة:',['يُدغم','يُظهر','يُخفى'],1,'إظهار مطلق.']]},
+
+{t:'النون الساكنة والتنوين (3): الإقلاب + حفظ: التكاثر', g:'تقلبين النون الساكنة والتنوين ميمًا مخفاة بغنة عند الباء.',
+hifz:'سورة التكاثر كاملة',
+body:`<p><b>الإقلاب:</b> إذا جاء بعد النون الساكنة أو التنوين حرف <b>الباء</b>، تُقلب النون ميمًا مخفاة مع الغنة بمقدار حركتين.</p>
+<p>في المصحف تجدين علامة <b>ميم صغيرة</b> فوق النون أو بدل التنوين الثاني، تذكّرك بالإقلاب.</p>
+<p class="tip">ملاحظة لطبيبة أسنان: عند الإقلاب تنطبق الشفتان انطباقًا خفيفًا دون ضغط، فلا تكزّي الشفتين.</p>`,
+ex:`<p>ابحثي في المصحف (تبويب «المصحف») عن الميم الصغيرة فوق النون في السور التي حفظتِها، واستمعي للقارئ عندها.</p>`,
+act:'احفظي التكاثر، ثم سمّعي الهمزة والعصر والتكاثر متصلة.',
+quiz:[['حرف الإقلاب:',['الميم','الباء','الفاء'],1,''],
+['علامة الإقلاب في المصحف:',['ميم صغيرة','نون صغيرة','دائرة'],0,''],
+['مقدار الغنة في الإقلاب:',['حركة','حركتان','أربع'],1,'']]},
+
+{t:'النون الساكنة والتنوين (4): الإخفاء الحقيقي + حفظ: القارعة', g:'تنطقين الإخفاء بين الإظهار والإدغام مع الغنة، وتعرفين حروفه الخمسة عشر.',
+hifz:'سورة القارعة كاملة',
+body:`<p><b>الإخفاء:</b> نطق النون بصفة بين الإظهار والإدغام، خالية من التشديد، مع بقاء الغنة بمقدار حركتين. حروفه <b>الخمسة عشر الباقية</b> من حروف الهجاء، وهي في أوائل كلمات البيت المشهور: «صِفْ ذا ثنا كم جاد شخص قد سما، دُمْ طيبًا زد في تقى ضع ظالما».</p>
+<p class="tip">سر النطق الصحيح: هيّئي لسانك لمخرج الحرف التالي وأنتِ تنطقين الغنة. فالإخفاء قبل الكاف والقاف أغلظ قليلًا منه قبل التاء والسين.</p>
+<div class="tablewrap"><table><tr><th>الحكم</th><th>الحروف</th><th>الغنة</th></tr><tr><td>إظهار</td><td>6 (الحلق)</td><td>لا</td></tr><tr><td>إدغام بغنة</td><td>ي ن م و</td><td>نعم</td></tr><tr><td>إدغام بغير غنة</td><td>ل ر</td><td>لا</td></tr><tr><td>إقلاب</td><td>ب</td><td>نعم</td></tr><tr><td>إخفاء</td><td>15 الباقية</td><td>نعم</td></tr></table></div>`,
+ex:`<p>تجمّع الحروف: 6 + 6 + 1 + 15 = 28 حرفًا، أي كل حروف الهجاء عدا الألف.</p>`,
+act:'احفظي القارعة. ثم اكتبي الجدول من ذاكرتك على ورقة وعلّقيها قرب مكان قراءتك أسبوعًا.',
+quiz:[['عدد حروف الإخفاء:',['6','13','15'],2,''],
+['الإخفاء حالة بين:',['الإظهار والإدغام','الإدغام والإقلاب','الإقلاب والإظهار'],0,''],
+['هل في الإخفاء تشديد؟',['نعم','لا'],1,'']]},
+
+{t:'تسميع الأسبوع + مراجعة الأحكام الأربعة', g:'تسمّعين من القارعة إلى الناس، وتحددين حكم النون الساكنة والتنوين في أي موضع.',
+hifz:'تسميع: من القارعة إلى الناس (15 سورة)',
+body:`<p>اقرئي غيبًا من القارعة إلى الناس متصلًا، وسجّلي القراءة. ثم استمعي لتسجيلك مع المصحف، وضعي علامة عند كل نون ساكنة أو تنوين: هل أعطيتِه حكمه؟</p>
+<p><b>المعيار:</b> 3 أخطاء فأقل في الحفظ، وخطآن فأقل في أحكام النون.</p>`,
+ex:`<p>يوم الجمعة: سورة الكهف + مراجعة بعيدة لسور الأسبوعين الأولين. السبت: راحة أو مراجعة خفيفة 10 دقائق إن رغبتِ.</p>`,
+act:'علّمي أحد طفليك حكمًا واحدًا (الإقلاب أسهلها: الميم الصغيرة). التعليم يثبّت العلم.',
+quiz:[['النون الساكنة قبل الباء:',['إظهار','إقلاب','إخفاء'],1,''],
+['النون الساكنة قبل الراء في كلمتين:',['إدغام بغير غنة','إدغام بغنة','إظهار'],0,''],
+['التنوين قبل الحاء:',['إظهار','إخفاء','إدغام'],0,''],
+['النون الساكنة قبل التاء:',['إظهار','إخفاء','إقلاب'],1,'']]}
+]});
+
+SHAR_W.push({title:'الأسبوع 3: الطهارة والحصانة', lessons:[
+{s:'fiqh', t:'الفقه: نواقض الوضوء (مالكي)', g:'تعرفين نواقض الوضوء عند المالكية: الأحداث والأسباب، وحكم الشك.',
+body:`<p>نواقض الوضوء عند المالكية نوعان: <b>أحداث</b> و<b>أسباب</b> (متن الأخضري وشروحه).</p>
+<h4>الأحداث (ما يخرج من السبيلين معتادًا)</h4><ul><li>البول، والغائط، والريح، والمذي، والودي.</li><li><b>السلس</b>: إن لازم أكثر الوقت لا ينقض عند المالكية، ويُستحب الوضوء منه.</li></ul>
+<h4>الأسباب (ما يؤدي إلى الحدث)</h4><ul><li><b>زوال العقل</b>: بالنوم الثقيل، والإغماء، والسكر، والجنون. والنوم الخفيف لا ينقض.</li><li><b>اللمس بلذة</b>: إن قصدها أو وجدها.</li><li><b>مس الذكر</b> بباطن الكف أو باطن الأصابع أو جنبها.</li></ul>
+<h4>ومن النواقض أيضًا</h4><ul><li>الردة.</li><li><b>الشك في الحدث</b> بعد تيقن الطهارة: ينقض عند المالكية (لغير المستنكح، أي من لا يكثر عليه الشك).</li></ul>
+<p class="tip">من يكثر عليه الشك (الموسوس) لا يلتفت إليه. وهذا رحمة.</p>`,
+ex:`<p><b>تطبيق للأم:</b> تغيير الحفاض ولمس الطفل لا ينقض الوضوء، لأن اللمس الناقض ما كان بلذة. وغسل الطفل كذلك.</p>`,
+act:'اكتبي النواقض في جدولين (أحداث / أسباب) من الذاكرة، وراجعي مسألة الشك.',
+quiz:[['النوم الخفيف:',['ينقض','لا ينقض'],1,''],
+['لمس الطفل عند تغيير الحفاض:',['ينقض','لا ينقض'],1,'ليس بلذة.'],
+['الشك في الحدث بعد تيقن الطهارة عند المالكية:',['لا ينقض','ينقض (لغير الموسوس)'],1,''],
+['السلس الملازم أكثر الوقت:',['ينقض','لا ينقض ويُستحب الوضوء'],1,'']]},
+
+{s:'tafsir', t:'التفسير: المعوذتان (الفلق والناس)', g:'تفهمين معاني المعوذتين على طريقة السعدي، وتعرفين ممَّ تستعيذين في كل منهما.',
+body:`<p>افتحي سورتي الفلق والناس في تبويب «المصحف» واقرئي الآيات مع التفسير الميسر هناك، ثم اقرئي هذا الملخص:</p>
+<h4>سورة الفلق</h4><ul><li><b>الفلق</b>: الصبح، وقيل كل ما يُفلق من الخلق. نستعيذ برب الفلق القادر على فلق الظلمة.</li>
+<li>الاستعاذة <b>من شر كل ما خلق</b>، ثم تخصيص ثلاثة شرور: شر <b>الليل إذا أظلم</b> لأنه وقت انتشار الشرور، وشر <b>السواحر</b> اللاتي ينفثن في العقد، وشر <b>الحاسد</b> إذا حسد.</li></ul>
+<h4>سورة الناس</h4><ul><li>استعاذة بثلاث صفات لله: <b>الربوبية</b> و<b>الملك</b> و<b>الألوهية</b>.</li>
+<li>من شر <b>الوسواس الخناس</b>: الذي يوسوس فإذا ذُكر الله خنس (تأخر وانقبض)، وهو من الجن والإنس.</li></ul>
+<p class="tip">قال السعدي ما معناه: هذه السورة مشتملة على الاستعاذة برب الناس من الشر الذي هو أصل الشرور كلها، وهو الوسواس.</p>`,
+ex:`<p><b>في حياتك:</b> الوسواس يتراجع بالذكر. كلما جاءتك فكرة «لن أستطيع العودة للطب» أو «لن أحفظ»، فاذكري الله وأكملي جلستك.</p>`,
+act:'اقرئي المعوذتين ثلاثًا قبل النوم بتدبر، واقرئيهما على طفليك.',
+quiz:[['الفلق في قول أكثر المفسرين:',['الليل','الصبح','البحر'],1,''],
+['الصفات الثلاث في سورة الناس:',['الربوبية والملك والألوهية','العلم والقدرة والحياة','الرحمة والمغفرة والعفو'],0,''],
+['الخناس:',['الذي يتأخر ويختفي عند ذكر الله','الذي يحسد','الذي يسحر'],0,'']]},
+
+{s:'seerah', t:'السيرة: الشباب، رعي الغنم، حلف الفضول، ولقب الأمين', g:'تعرفين شباب النبي ﷺ قبل البعثة وتستخرجين صفات الأمانة والعمل.',
+body:`<ul><li><b>رعي الغنم:</b> رعى ﷺ الغنم لأهل مكة على قراريط، وأخبر أن ما من نبي إلا رعى الغنم (صحيح البخاري، كتاب الإجارة، 2262). رعي الغنم يعلّم الصبر والرحمة والمسؤولية.</li>
+<li><b>رحلة الشام الأولى مع عمه أبي طالب</b> وقصة الراهب بحيرى: رواها الترمذي، وفي بعض ألفاظها كلام عند المحدثين، فلا نتوسع في تفاصيلها.</li>
+<li><b>حرب الفجار</b>: شهدها شابًا، وكان يجهز النبل لأعمامه كما ذكر أهل السير.</li>
+<li><b>حلف الفضول</b>: تحالفت فيه قبائل من قريش في دار عبد الله بن جدعان على نصرة المظلوم، وشهده ﷺ وأثنى عليه بعد البعثة.</li>
+<li><b>الصادق الأمين</b>: لقبته قريش بذلك قبل النبوة، وظهر في قصة وضع الحجر الأسود حين حكّموه فبسط رداءه وجعل كل قبيلة تمسك بطرف.</li></ul>`,
+ex:`<p><b>دروس:</b> 1) العمل الشريف ليس عيبًا، وكل عمل تتقنينه في البيت تربية. 2) نصرة المظلوم قيمة إنسانية قبل أن تكون دينية. 3) قصة الحجر الأسود: حل الخلاف بحكمة يرضي الجميع، ويمكنك تطبيقه بين طفليك!</p>`,
+act:'احكي للطفلين قصة الحجر الأسود والرداء، ثم اطلبي منهما حل خلاف صغير بينهما بنفس الطريقة.',
+quiz:[['أثنى ﷺ بعد البعثة على:',['حرب الفجار','حلف الفضول','سوق عكاظ'],1,''],
+['لقبه ﷺ قبل البعثة:',['الصادق الأمين','الفاروق','ذو النورين'],0,''],
+['حل خلاف وضع الحجر الأسود:',['بالقرعة','ببسط الرداء ومشاركة القبائل','بالقتال'],1,'']]},
+
+{s:'hadith', t:'الحديث: «بُني الإسلام على خمس» (الأربعون النووية 3)', g:'تحفظين الحديث الثالث وتفهمين معنى البناء وأركانه.',
+body:`<p>افتحي تبويب «المصحف» ← «الأربعون النووية» ← <b>الحديث 3</b>، واقرئي نصه هناك واحفظيه. رواه البخاري (8) ومسلم (16) عن عبد الله بن عمر رضي الله عنهما.</p>
+<h4>معاني الحديث</h4><ul><li>شبّه النبي ﷺ الإسلام <b>ببناء</b> قائم على خمسة أعمدة: الشهادتان، والصلاة، والزكاة، والحج، وصوم رمضان.</li>
+<li>الشهادتان <b>الأساس</b>: لا يصح البناء بدونهما.</li>
+<li>من ترك ركنًا اختل بناؤه، والبناء يحتاج إلى <b>صيانة</b> مستمرة، كما تحتاج الأسنان إلى رعاية يومية.</li>
+<li>بقية شرائع الإسلام مكمّلات للبناء، كالجدران والسقف.</li></ul>`,
+ex:`<p class="tip">ربطه بالحديث الثاني (جبريل): هناك ذُكرت أركان الإسلام في تعريفه، وهنا تُشبَّه بالبناء. احفظي الحديثين معًا.</p>`,
+act:'احفظي الحديث من الكتاب في التطبيق، ثم ارسمي مع طفليك بيتًا بخمسة أعمدة واكتبوا على كل عمود ركنًا.',
+quiz:[['راوي الحديث:',['عمر بن الخطاب','عبد الله بن عمر','أبو هريرة'],1,''],
+['شُبّه الإسلام في الحديث بـ:',['شجرة','بناء','نهر'],1,''],
+['أساس البناء:',['الصلاة','الشهادتان','الحج'],1,'']]},
+
+{s:'ummahat', t:'أم المؤمنين خديجة (2): الشِّعب، عام الحزن، والوفاء بعد الموت', g:'تعرفين خاتمة حياة خديجة رضي الله عنها ووفاء النبي ﷺ لها.',
+body:`<ul><li><b>الحصار في شعب أبي طالب</b>: ثلاث سنوات قاطعت فيها قريش بني هاشم وبني المطلب، فصبرت خديجة معه ﷺ وأنفقت مالها وهي في الستينات من عمرها.</li>
+<li>توفيت قبل الهجرة بثلاث سنين على المشهور، في العام الذي توفي فيه أبو طالب، فسمّاه أهل السير <b>عام الحزن</b>.</li>
+<li>بشّرها النبي ﷺ ببيت في الجنة من قصب، لا صخب فيه ولا نصب (البخاري 3820، مسلم 2432).</li>
+<li><b>الوفاء:</b> كان ﷺ يذكرها كثيرًا، ويذبح الشاة فيهديها لصديقاتها، حتى قالت عائشة إنها ما غارت من امرأة ما غارت من خديجة لكثرة ذكره لها (البخاري 3818).</li></ul>`,
+ex:`<p><b>صفة الأسبوع: الوفاء.</b> الوفاء لأهل الفضل في حياتك: أمك، ومعلمة علمتك، وصديقة وقفت معك. البيت الذي «لا صخب فيه ولا نصب» جزاء لمن صبرت وتعبت.</p>`,
+act:'تواصلي هذا الأسبوع مع شخص قديم له فضل عليك (رسالة أو هدية صغيرة)، على طريقة النبي ﷺ مع صديقات خديجة.',
+quiz:[['مدة الحصار في الشعب:',['سنة','ثلاث سنوات','خمس سنوات'],1,''],
+['بُشّرت خديجة ببيت في الجنة من:',['ذهب','قصب','لؤلؤ أبيض فقط'],1,'البخاري ومسلم.'],
+['عام الحزن هو عام وفاة:',['خديجة وأبي طالب','حمزة وعلي','عبد المطلب'],0,'']]}
+]});
+
 
 </script>
 <script>
@@ -3512,6 +3714,181 @@ function importMerge(d){var m=mergeState(S,d);if(m.changed){adoptState(m.s);syLa
 go(S.set.tab&&S.set.tab!=='lesson'?S.set.tab:'today');
 (function(){var m=/[?&]open=(\w+)\.(\d+)\.(\d+)/.exec(location.search);if(m)openLesson(m[1],+m[2],+m[3]);var t=/[?&]tab=(\w+)/.exec(location.search);if(t&&!m)go(t[1]);var b=/[?&]tb=(\w+)/.exec(location.search);if(b&&typeof openToolbox==='function')openToolbox(b[1])})();
 SNAP=entries(S);
+
+// ================= ✨ لمسات خاصة (8 ديسمبر 2026): رحلتي، الأوسمة، الشهادات، الجاهزية للعيادة، محادثات العيادة، ركن الأسرة =================
+function spOpen(title,html,after,ltr){var LVx=document.getElementById('lesson');
+ LVx.innerHTML='<div class="top"><button class="btn sm ghost" id="spClose">→ رجوع</button><span class="tl">'+title+'</span></div><div class="wrap"'+(ltr?' dir="ltr" lang="en"':'')+'>'+html+'</div>';
+ LVx.classList.add('on');LVx.scrollTop=0;document.body.style.overflow='hidden';
+ document.getElementById('spClose').onclick=function(){if(window.speechSynthesis)speechSynthesis.cancel();spStopBrush();LVx.classList.remove('on');document.body.style.overflow='';if(cur==='today')rToday()};
+ if(after)after(LVx)}
+S.ready=S.ready||{};S.readyHist=S.readyHist||[];S.badges=S.badges||{};S.brush=S.brush||{};S.clinTalk=S.clinTalk||{};
+
+// ---------- الأشهر والتقدم ----------
+var SP_MONTHS=['ديسمبر','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر'];
+function spMonthStat(m){var d=0,n=0,per={};ORDER.forEach(function(k){per[k]=[0,0];for(var K=m*20;K<m*20+20;K++){var a=at(k,K);if(!a)continue;n++;per[k][1]++;if(isDone(a.id)){d++;per[k][0]++}}});
+ return {d:d,n:n,p:n?Math.round(d/n*100):0,per:per,from:studyDate(m*20),to:studyDate(m*20+19)}}
+function spExamBest(){try{return JSON.parse(localStorage.getItem('manzuma-clin-exam')||'{}')}catch(e){return {}}}
+function spQuizAvg(units){var s=0,n=0;units.forEach(function(u){for(var i=0;i<6;i++){var q=S.quiz['clin.'+u+'.'+i];if(q&&q.n){s+=q.s;n+=q.n}}});return n?s/n:null}
+function spTotalDone(){var t=0;ORDER.forEach(function(k){t+=countDone(k)});return t}
+
+// ---------- الأوسمة ----------
+var SP_BADGES=[
+ ['first','🌱','البذرة الأولى','أول درس منجز',function(){return spTotalDone()>=1}],
+ ['day4','☀️','يوم كامل','أنهيتِ دروس المسارات الأربعة في يوم واحد',function(){var c={};Object.keys(S.done).forEach(function(k){var d=S.done[k].d;c[d]=c[d]||{};c[d][k.split('.')[0]]=1});return Object.keys(c).some(function(d){return Object.keys(c[d]).length>=4})}],
+ ['s5','🔥','أسبوع ثابت','5 أيام دراسة متتالية',function(){return streak()>=5}],
+ ['s20','🏔️','شهر من الثبات','20 يوم دراسة متتاليًا',function(){return streak()>=20}],
+ ['l25','📚','25 درسًا','ربع المئة الأولى',function(){return spTotalDone()>=25}],
+ ['l100','💯','مئة درس','100 درس منجز',function(){return spTotalDone()>=100}],
+ ['perfect','🎯','العلامة الكاملة','5 اختبارات دروس بلا خطأ',function(){return Object.keys(S.quiz).filter(function(k){var q=S.quiz[k];return q.n&&q.s===q.n}).length>=5}],
+ ['unit1','🦷','أول وحدة سريرية','أنهيتِ وحدة كاملة في طب الأسنان',function(){return DENTAL_ADV.some(function(u,ui){return u.lessons.every(function(l,li){return isDone('clin.'+ui+'.'+li)})})}],
+ ['exam','🎓','نجاح الاختبار الشهري','70% فأكثر في اختبار شهري لطب الأسنان',function(){var b=spExamBest();return Object.keys(b).some(function(k){return b[k]>=70})}],
+ ['quran','📖','حافظة جزء عمّ (البداية)','15 درس قرآن منجزًا',function(){return countDone('quran')>=15}],
+ ['cards','🗂️','ذاكرة قوية','30 بطاقة في الصندوق الثالث أو أعلى',function(){return Object.keys(S.cards).filter(function(k){return S.cards[k].b>=3}).length>=30}],
+ ['talk','🗣️','طبيبة تتحدث','أنهيتِ 3 محادثات عيادة بالإنجليزية',function(){return Object.keys(S.clinTalk).length>=3}],
+ ['ready','🩺','أعرف أين أقف','أول تقييم للجاهزية للعيادة',function(){return S.readyHist.length>=1}],
+ ['brush','⭐','بطلا التفريش','14 نجمة تفريش للطفلين',function(){var n=0;Object.keys(S.brush).forEach(function(d){n+=Object.keys(S.brush[d]).length});return n>=14}],
+ ['month','🏅','الشهر الأول','أتممتِ 70% من دروس شهر كامل',function(){for(var m=0;m<12;m++)if(spMonthStat(m).p>=70)return true;return false}]];
+function spCheckBadges(){var nw=[];SP_BADGES.forEach(function(b){var ok=false;try{ok=b[4]()}catch(e){}if(ok&&!S.badges[b[0]]){S.badges[b[0]]=TODAY;nw.push(b)}});if(nw.length){save();toast('🏅 وسام جديد: '+nw.map(function(b){return b[2]}).join('، '))}}
+
+// ---------- رحلتي ----------
+function spJourney(){var h='<div class="card hero"><div style="font-size:1.2rem;font-weight:800">🗺️ رحلتي في سنة التطوير</div><div class="muted">12 محطة شهرية. كل محطة تكتمل تفتح لكِ شهادة تطبعينها.</div></div>';
+ var W=640,H=560,pts=[];for(var m=0;m<12;m++){var row=Math.floor(m/4),c=m%4,x=row%2?560-c*160:80+c*160;pts.push([x,90+row*180])}
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" class="fig" style="background:var(--card);border-radius:16px">';
+ var p='M'+pts[0][0]+','+pts[0][1];for(var i=1;i<12;i++){var a=pts[i-1],b=pts[i];p+=(a[1]===b[1]?' L':' C'+(a[0]+(a[0]>320?70:-70))+','+a[1]+' '+(b[0]+(b[0]>320?70:-70))+','+b[1]+' ')+b[0]+','+b[1]}
+ svg+='<path d="'+p+'" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"/>';
+ var nowM=Math.floor(Math.max(0,studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY)))/20);
+ pts.forEach(function(q,m){var st=spMonthStat(m),r=34,C=2*Math.PI*r,col=st.p>=70?'#6cc08e':m===nowM?'#f2b134':'#9bb';
+  svg+='<g data-m="'+m+'" style="cursor:pointer"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(r+8)+'" fill="'+(m===nowM?'rgba(242,177,52,.18)':'transparent')+'"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="var(--bg)" stroke="var(--line)" stroke-width="7"/>'+
+  '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(C*st.p/100)+' '+C+'" transform="rotate(-90 '+q[0]+' '+q[1]+')"/>'+
+  '<text x="'+q[0]+'" y="'+(q[1]+6)+'" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">'+(st.p>=70?'🏅':st.p+'%')+'</text><text x="'+q[0]+'" y="'+(q[1]+r+26)+'" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)">'+SP_MONTHS[m]+'</text></g>'});
+ svg+='</svg>';h+='<div class="card">'+svg+'<p class="small muted">اضغطي على أي محطة لتفاصيلها. المحطة الذهبية هي شهرك الحالي، والخضراء مكتملة.</p><div id="spMonth"></div></div>';
+ h+='<div class="card"><b>🏅 أوسمتي</b><div class="spbadges">'+SP_BADGES.map(function(b){var on=!!S.badges[b[0]];return '<div class="spb'+(on?' on':'')+'"><div class="e">'+(on?b[1]:'🔒')+'</div><b>'+b[2]+'</b><span>'+b[3]+'</span></div>'}).join('')+'</div></div>';
+ spOpen('رحلتي',h,function(LVx){function show(m){var st=spMonthStat(m),eb=spExamBest()[m];var x='<h3 style="margin:.6rem 0 .3rem">محطة '+(m+1)+': '+SP_MONTHS[m]+'</h3><p class="small muted">من '+shortDate(st.from)+' إلى '+shortDate(st.to)+' · طب الأسنان: '+DENTAL_MONTHS[m]+'</p>';
+   ORDER.forEach(function(k){var t=TR[k],pp=st.per[k];x+='<div style="--tc:'+t.color+';margin:.35rem 0"><div class="row" style="justify-content:space-between"><span>'+t.icon+' '+t.name+'</span><span class="small muted">'+pp[0]+' من '+pp[1]+'</span></div><div class="bar"><i style="width:'+(pp[1]?pp[0]/pp[1]*100:0)+'%"></i></div></div>'});
+   if(eb!=null)x+='<p>🎓 أفضل نتيجة في الاختبار الشهري: <b>'+eb+'%</b></p>';
+   x+=st.p>=70?'<button class="btn" id="spCert">🖨 شهادة إتمام الشهر</button>':'<p class="small">الشهادة تُفتح عند إنجاز 70% من دروس الشهر ('+Math.ceil(st.n*.7)+' درسًا). أنجزتِ '+st.d+'.</p><button class="btn ghost sm" id="spCert">معاينة الشهادة</button>';
+   $('#spMonth',LVx).innerHTML=x;$('#spCert',LVx).onclick=function(){spCert(m)}}
+  $$('[data-m]',LVx).forEach(function(g){g.onclick=function(){show(+g.dataset.m)}});show(Math.min(nowM,11))})}
+function spCert(m){var st=spMonthStat(m),eb=spExamBest()[m],nm=S.set.cname!=null?S.set.cname:'د. ';
+ var h='<div class="card noprint"><label>الاسم على الشهادة <input id="spName" value="'+esc(nm)+'"></label><div class="row" style="margin-top:.5rem"><button class="btn" id="spPrint">🖨 اطبعي أو احفظي PDF</button></div></div>';
+ h+='<div class="cert"><svg class="certframe" viewBox="0 0 800 560" preserveAspectRatio="none"><rect x="12" y="12" width="776" height="536" rx="18" fill="none" stroke="#b08d3c" stroke-width="3"/><rect x="26" y="26" width="748" height="508" rx="12" fill="none" stroke="#2b6f73" stroke-width="1.5"/>'+[[40,40],[760,40],[40,520],[760,520]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#b08d3c"/>'}).join('')+'</svg>'+
+  '<div class="ci"><div class="k">منظومتي للتطوير الذاتي</div><h2>شهادة إتمام المحطة '+(m+1)+'</h2><p>تشهد المنظومة بأن</p><div class="nm" id="spNm">'+esc(nm)+'</div><p>أتمّت دروس شهر <b>'+SP_MONTHS[m]+'</b> بنسبة <b>'+st.p+'%</b>'+(st.p<70?' (معاينة، لم تكتمل بعد)':'')+'</p>'+
+  '<div class="cg">'+ORDER.map(function(k){var t=TR[k],pp=st.per[k];return '<div><span>'+t.icon+'</span><b>'+pp[0]+'/'+pp[1]+'</b><small>'+t.name+'</small></div>'}).join('')+'</div>'+
+  '<p class="small">طب الأسنان السريري: <span dir="ltr">'+DENTAL_MONTHS[m]+'</span>'+(eb!=null?' · الاختبار الشهري '+eb+'%':'')+'</p><p class="small muted">'+fmtDate(TODAY)+' · '+hijri(TODAY)+'</p><div class="seal">🏅</div></div></div>';
+ spOpen('الشهادة',h,function(LVx){$('#spName',LVx).oninput=function(){S.set.cname=this.value;$('#spNm',LVx).textContent=this.value;save()};$('#spPrint',LVx).onclick=function(){window.print()}})}
+
+// ---------- مقياس الجاهزية للعيادة ----------
+var SP_DOM=[['Diagnosis & medical safety',[0,1,2,3]],['Radiology & planning',[4,5]],['Caries & adhesion',[6,7]],['Direct restorations',[8,9,10,11]],['Endodontics',[12,13,14,15,16,17,18,19]],['Periodontics',[20,21,22,23]],['Oral surgery',[24,25,26,27]],['Fixed prosthodontics',[28,29,30,31]],['Occlusion & removable',[32,33,34,35]],['Paediatrics & trauma',[36,37,38,39]],['Oral medicine & aesthetics',[40,41,42,43]],['Implants & digital',[44,45,46,47]],['Clinical English',null]];
+var SP_LV=['Not yet','With supervision','Mostly','Confident'];
+function spReadyCalc(){return SP_DOM.map(function(d,i){var k=d[1]?spQuizAvg(d[1]):(countDone('english')?Math.min(1,countDone('english')/120+Object.keys(S.clinTalk).length*.03):null),r=S.ready[i];var c=r?(r-1)/3:null;var v=k==null&&c==null?0:k==null?c*.6:c==null?k*.6:(k+c)/2;return {k:k,c:c,v:Math.round(v*100)}})}
+function spRadar(vals,prev){var N=vals.length,cx=320,cy=250,R=180,svg='<svg viewBox="0 0 640 500" class="fig" dir="ltr">';
+ [.25,.5,.75,1].forEach(function(f){svg+='<polygon points="'+vals.map(function(_,i){var a=-Math.PI/2+i*2*Math.PI/N;return (cx+R*f*Math.cos(a))+','+(cy+R*f*Math.sin(a))}).join(' ')+'" fill="none" stroke="var(--line)"/>'});
+ function poly(v,f,s,cls){return '<polygon class="'+(cls||'')+'" points="'+v.map(function(x,i){var a=-Math.PI/2+i*2*Math.PI/N,r=R*Math.max(.03,x/100);return (cx+r*Math.cos(a))+','+(cy+r*Math.sin(a))}).join(' ')+'" fill="'+f+'" stroke="'+s+'" stroke-width="3"/>'}
+ if(prev)svg+=poly(prev,'none','#9bb');svg+=poly(vals,'rgba(43,111,115,.25)','#2b6f73');
+ SP_DOM.forEach(function(d,i){var a=-Math.PI/2+i*2*Math.PI/N,x=cx+(R+30)*Math.cos(a),y=cy+(R+30)*Math.sin(a)+9;svg+='<text x="'+x+'" y="'+y+'" font-size="26" font-weight="800" fill="var(--acc)" text-anchor="middle">'+(i+1)+'</text>'});
+ svg+='</svg><div dir="ltr" class="splegend">'+SP_DOM.map(function(d,i){return '<div><span>'+(i+1)+'</span><b>'+d[0]+'</b><i><em style="width:'+vals[i]+'%"></em></i><small>'+vals[i]+'%</small></div>'}).join('')+'</div>';return svg}
+function spReady(){var R=spReadyCalc(),vals=R.map(function(x){return x.v}),tot=Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length),prev=S.readyHist.length>1?S.readyHist[S.readyHist.length-2].v:null;
+ var h='<div class="card hero"><div style="font-size:1.2rem;font-weight:800">🩺 مقياس الجاهزية للعودة إلى العيادة</div><div style="font-size:2.4rem;font-weight:900">'+tot+'%</div><div class="muted">يجمع شيئين بالتساوي: معرفتك المقيسة (نتائج اختبارات دروس طب الأسنان) وثقتك العملية كما تقيّمينها أنتِ. أعيدي التقييم آخر كل شهر وراقبي الشكل يكبر.</div></div>';
+ h+='<div class="card">'+spRadar(vals,S.readyHist.length?S.readyHist[S.readyHist.length-1].vals:null)+'<p class="small muted">الخط الرمادي: تقييمك السابق. الأخضر: الآن.</p></div>';
+ var weak=R.map(function(x,i){return [x.v,i]}).filter(function(x){return SP_DOM[x[1]][1]&&SP_DOM[x[1]][1][0]<=Math.floor(Math.max(0,studyIdx(nextStudy(TODAY)))/5)}).sort(function(a,b){return a[0]-b[0]}).slice(0,2);
+ if(weak.length)h+='<div class="card"><b>🎯 ركّزي هذا الشهر على:</b><ul>'+weak.map(function(w){return '<li><span dir="ltr">'+SP_DOM[w[1]][0]+'</span> ('+w[0]+'%): أعيدي اختبارات دروسها وراجعي ملخصها المطبوع.</li>'}).join('')+'</ul></div>';
+ h+='<div class="card"><b>قيّمي ثقتك: لو جاءك مريض غدًا في هذا المجال، كيف ستشعرين؟</b><div dir="ltr">'+SP_DOM.map(function(d,i){var r=S.ready[i]||0,k=R[i].k;return '<div class="sprow"><div><b>'+d[0]+'</b><span class="small muted"> · knowledge '+(k==null?'not studied yet':Math.round(k*100)+'%')+'</span></div><div class="bopts">'+SP_LV.map(function(l,j){return '<button class="btn sm '+(r===j+1?'':'ghost')+'" data-d="'+i+'" data-r="'+(j+1)+'">'+l+'</button>'}).join('')+'</div></div>'}).join('')+'</div><button class="btn" id="spSaveR" style="margin-top:.6rem">احفظي تقييم اليوم</button></div>';
+ if(S.readyHist.length)h+='<div class="card"><b>سجل الجاهزية</b><p>'+S.readyHist.map(function(x){return shortDate(x.d)+': <b>'+x.v+'%</b>'}).join(' · ')+'</p></div>';
+ spOpen('الجاهزية للعيادة',h,function(LVx){$$('[data-d]',LVx).forEach(function(b){b.onclick=function(){S.ready[+b.dataset.d]=+b.dataset.r;save();spReady()}});
+  $('#spSaveR',LVx).onclick=function(){var R2=spReadyCalc(),v2=R2.map(function(x){return x.v}),t2=Math.round(v2.reduce(function(a,b){return a+b},0)/v2.length);S.readyHist=S.readyHist.filter(function(x){return x.d!==TODAY});S.readyHist.push({d:TODAY,v:t2,vals:v2});save();spCheckBadges();toast('حُفظ تقييم اليوم: '+t2+'%');spReady()}})}
+
+// ---------- محادثات العيادة بالإنجليزية ----------
+var SP_TALK=[
+{t:'First meeting and the complaint',ar:'أول لقاء وسبب الزيارة',steps:[
+ ['Good morning, doctor. I\'m a bit nervous.',[['Good morning. Please have a seat. There\'s nothing to worry about. What brings you here today?',1,'Warm, calm, and an open question.'],['Sit down. Open your mouth.',0,'Too abrupt: start with rapport.'],['Why are you nervous?',0,'Acknowledge first, then ask about the problem.']]],
+ ['I have a pain on the lower left side.',[['I\'m sorry to hear that. When did it start?',1,'Empathy + SOCRATES: onset.'],['Which tooth is it? Show me.',0,'Patients often cannot localise pain.'],['Take some painkillers.',0,'Diagnose first.']]],
+ ['About four days ago. It keeps me awake at night.',[['Does anything make it worse, like hot or cold drinks?',1,'Aggravating factors.'],['That\'s normal.',0,'Night pain is a significant symptom.'],['OK, we will take it out.',0,'Never decide before examining.']]],
+ ['Yes, cold water makes it really bad, and the pain stays for a long time.',[['Thank you, that\'s very helpful. I\'d like to examine you and take an X-ray now. Is that alright?',1,'Explain and ask permission.'],['Fine.',0,'Explain your next step and ask consent.']]]]},
+{t:'Explaining the diagnosis',ar:'شرح التشخيص للمريض',steps:[
+ ['So, what is wrong with my tooth?',[['The nerve inside your tooth is badly inflamed because of a deep cavity. It won\'t heal on its own.',1,'Plain language, no jargon.'],['You have symptomatic irreversible pulpitis with normal apical tissues.',0,'Correct but too technical for a patient.'],['It\'s nothing serious.',0,'Misleading.']]],
+ ['What can we do?',[['There are two options: root canal treatment to save the tooth, or taking the tooth out. I\'ll explain both.',1,'Options, including pros and cons.'],['You need a root canal.',0,'Give options for valid consent.']]],
+ ['Does a root canal hurt?',[['We make the tooth completely numb first, so it should feel like a normal filling. It may be a little sore for a few days afterwards.',1,'Honest and reassuring.'],['No, never.',0,'Avoid absolute promises.'],['Yes, a lot.',0,'Inaccurate and frightening.']]],
+ ['How much will it cost?',[['I\'ll give you a written estimate now, including the crown or onlay that the tooth will need afterwards.',1,'Full costs up front.'],['Don\'t worry about it.',0,'Costs are part of consent.']]]]},
+{t:'Local anaesthetic and consent',ar:'التخدير الموضعي والموافقة',steps:[
+ ['Will the injection hurt?',[['You\'ll feel a small scratch. I\'ll use numbing gel first and inject very slowly.',1,'Gentle, accurate.'],['No, you won\'t feel anything.',0,'Not quite true.']]],
+ ['Is it safe? I have high blood pressure.',[['Thank you for telling me. What was your last reading, and are you taking your tablets? I\'ll choose a safe amount.',1,'Medical history and dose.'],['Then we can\'t do it.',0,'Controlled hypertension is not a contraindication.']]],
+ ['My lip feels really big now.',[['That\'s normal. It only feels swollen, it isn\'t. It will wear off in about two to three hours. Please don\'t bite it.',1,'Explain and warn about biting.'],['Good.',0,'Reassure and warn.']]],
+ ['Can I eat after this?',[['Please wait until the numbness wears off, so you don\'t bite your cheek or burn your mouth.',1,'Safety advice.'],['Yes, immediately.',0,'Risk of self-injury.']]]]},
+{t:'The anxious patient',ar:'المريض الخائف',steps:[
+ ['I\'m really scared of dentists. I had a bad experience as a child.',[['I\'m sorry that happened. Thank you for telling me. We\'ll go at your pace, and you can stop me at any time by raising your hand.',1,'Validate + give control (stop signal).'],['Don\'t be a baby.',0,'Never dismiss fear.'],['Everyone is scared.',0,'Minimises her feelings.']]],
+ ['What are you going to do now?',[['First, I\'m just going to look with a small mirror. Nothing will hurt. I\'ll tell you before each step.',1,'Tell, show, do.'],['Just relax.',0,'Explain what will happen.']]],
+ ['Can we stop for a minute?',[['Of course. Take your time. Let\'s breathe slowly together: in for four, out for six.',1,'Respect the signal, guide breathing.'],['We\'re nearly finished, keep going.',0,'Breaks trust.']]],
+ ['That wasn\'t as bad as I thought.',[['You did really well. Next time we\'ll do the filling in the same calm way.',1,'Positive reinforcement.'],['I told you so.',0,'Be supportive.']]]]},
+{t:'After an extraction',ar:'تعليمات ما بعد الخلع',steps:[
+ ['Is it finished? What should I do now?',[['Yes, it\'s out. Please bite firmly on this gauze for thirty minutes.',1,'Pressure for haemostasis.'],['Go home.',0,'Give instructions.']]],
+ ['When can I rinse my mouth?',[['Not today. From tomorrow, rinse gently with warm salty water after meals for a week.',1,'Protect the clot.'],['Rinse hard now to clean it.',0,'Dislodges the clot.']]],
+ ['Can I smoke?',[['It\'s best not to smoke for at least 48 hours. Smoking increases the risk of a painful dry socket.',1,'Dry socket risk.'],['Yes, no problem.',0,'Wrong.']]],
+ ['What if it bleeds at home?',[['Roll a clean gauze, bite on it firmly for 20 minutes. If it still bleeds, call me or come back.',1,'Clear safety net.'],['It won\'t bleed.',0,'Always give a safety net.']]]]},
+{t:'Talking to a parent',ar:'الحديث مع والدة طفل',steps:[
+ ['My daughter is five. She has black spots on her back teeth.',[['Thank you for bringing her in. Let\'s have a look together. Can she sit on your lap?',1,'Child-friendly, involve the parent.'],['Five-year-olds don\'t need treatment for baby teeth.',0,'Primary teeth matter.']]],
+ ['They are only baby teeth. Do we need to fix them?',[['Yes. Baby back teeth stay until about age 12. Decay can cause pain and infection and affect the adult teeth.',1,'Explain why.'],['No, they will fall out.',0,'Incorrect.']]],
+ ['She drinks juice in her bottle at night.',[['That\'s a common cause. Could we change to water at night, and brush with a pea-sized amount of fluoride toothpaste twice a day?',1,'Specific, non-judgemental advice.'],['That\'s terrible. You must stop.',0,'Avoid blame.']]],
+ ['How often should she come?',[['Because she has decay, every three months for now, so we can apply fluoride varnish and check her teeth.',1,'Risk-based recall.'],['Once a year is fine.',0,'High risk needs shorter recall.']]]]}];
+function spTalk(){var h='<div class="card hero"><div style="font-size:1.2rem;font-weight:800">🗣️ محادثات العيادة (Clinic Talk)</div><div class="muted">مريض حقيقي يتكلم بصوت الجهاز. اختاري أفضل رد طبيبة، ثم اضغطي الرد لتسمعيه وكرريه بصوت عالٍ. 10 دقائق تكفي لمحادثة.</div></div>';
+ h+=SP_TALK.map(function(c,i){return '<div class="card"><div class="row"><div style="flex:1"><b dir="ltr">'+c.t+'</b><div class="small muted">'+c.ar+'</div></div>'+(S.clinTalk[i]?'<span class="badge ok">✓ '+S.clinTalk[i]+'/'+c.steps.length+'</span>':'')+'<button class="btn sm" data-t="'+i+'">ابدئي</button></div></div>'}).join('');
+ spOpen('محادثات العيادة',h,function(LVx){$$('[data-t]',LVx).forEach(function(b){b.onclick=function(){spTalkRun(+b.dataset.t)}})})}
+function spTalkRun(ci){var c=SP_TALK[ci],k=0,sc=0;
+ spOpen(c.ar,'<div id="spT" dir="ltr" lang="en"></div>',function(LVx){var box=$('#spT',LVx),log='';
+  function step(){if(k>=c.steps.length){S.clinTalk[ci]=Math.max(S.clinTalk[ci]||0,sc);save();spCheckBadges();box.innerHTML=log+'<div class="card"><b>Finished: '+sc+' / '+c.steps.length+' best replies first time.</b><p>Now play the whole conversation again: tap each line and repeat the doctor’s lines aloud.</p><button class="btn" id="spBack">More conversations</button></div>';$('#spBack',LVx).onclick=spTalk;return}
+   var st=c.steps[k],opts=st[1].map(function(o,i){return [o,i]});for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=opts[i];opts[i]=opts[j];opts[j]=x}
+   box.innerHTML=log+'<div class="card chat pt"><b>🧑 Patient</b><p><span class="say">'+st[0]+'</span></p></div><div class="card"><b>Choose the best reply:</b>'+opts.map(function(o){return '<button class="btn ghost bo" data-i="'+o[1]+'" style="width:100%;justify-content:flex-start;text-align:left;margin:.25rem 0;white-space:normal">'+o[0][0]+'</button>'}).join('')+'<div class="xfb"></div></div>';
+   speak(st[0]);var first=true;
+   $$('.bo',box).forEach(function(b){b.onclick=function(){var o=st[1][+b.dataset.i];if(o[1]){if(first)sc++;var good=st[1].filter(function(x){return x[1]})[0][0];log+='<div class="card chat pt"><b>🧑 Patient</b><p><span class="say">'+st[0]+'</span></p></div><div class="card chat dr"><b>👩‍⚕️ You</b><p><span class="say">'+good+'</span></p></div>';
+     $('.xfb',box).innerHTML='<p class="okline">✓ '+o[2]+'</p><p class="small">Tap the reply to hear it, say it aloud twice, then continue.</p><button class="btn" id="spN">Next →</button>';b.style.borderColor='var(--ok)';$$('.bo',box).forEach(function(x){x.disabled=true});speak(o[0]);$('#spN',box).onclick=function(){k++;step()}}
+    else{first=false;b.style.borderColor='var(--bad)';b.disabled=true;$('.xfb',box).innerHTML='<p class="warnline">✗ '+o[2]+' Try again.</p>'}}})}
+  step()},true)}
+
+// ---------- ركن الأسرة ومؤقت التفريش ----------
+var SP_FAM=[
+ ['🌳 شجرة العائلة','ارسموا معًا شجرة العائلة على ورقة كبيرة: الأجداد والأعمام والأخوال، واكتبوا تحت كل اسم صفة جميلة فيه. ثم اتصلوا بأحدهم.'],
+ ['🍞 خبز البيت','اصنعوا خبزًا أو فطائر معًا، ولكل طفل مهمة. ثم أهدوا جزءًا منه لجار.'],
+ ['🧺 كنز الخير','خبئي ورقة «عمل خير» في مكان من البيت؛ من يجدها ينفذها: مساعدة، كلمة طيبة، ترتيب ركن.'],
+ ['🐪 مسرح السيرة','مثّلوا قصة الأسبوع من درس السيرة: كل طفل يختار شخصية، وزوجك هو الراوي.'],
+ ['🌙 ليلة النجوم','اخرجوا مساءً أو اجلسوا قرب النافذة وعدّوا النجوم، وتحدثوا عن عظمة الخلق بلغة بسيطة.'],
+ ['📦 صندوق الذكريات','ضعوا في صندوق صغير رسمة وصورة وورقة من كل فرد عن أجمل شيء حدث هذا الأسبوع.'],
+ ['🧩 تحدي الأسئلة','10 أسئلة خفيفة من دروس الأسبوع (سيرة، أحكام، حروف عربية، كلمات إنجليزية) ومن يجيب يأخذ نجمة.'],
+ ['🌱 نبتة العائلة','ازرعوا بذرة في كوب، ولكل طفل يوم سقي. ستعلمهم الصبر والمسؤولية مثل رعي الغنم.'],
+ ['🚶 مشية الامتنان','نزهة قصيرة، وكل واحد يقول 3 أشياء يشكر الله عليها.'],
+ ['🎨 لوحة الأسنان','ارسموا «سنًا سعيدًا» و«سنًا حزينًا» والصقوا تحت كل واحد صور أطعمة تناسبه من المجلات.'],
+ ['✉️ رسالة لبابا','يكتب أو يرسم كل طفل رسالة شكر لزوجك، وتُقرأ على العشاء.'],
+ ['🏠 مجلس الأسرة','10 دقائق: ما الذي أعجبنا هذا الأسبوع؟ وما الذي نريد تحسينه؟ وقرار صغير واحد للأسبوع القادم.']];
+var SP_SNACK=['جبن مع خيار وجزر','حمص مسلوق أو بليلة','زبادي بلا سكر مع قطع فاكهة مع الوجبة','مكسرات مطحونة أو زبدة فول سوداني على خبز أسمر (لمن يناسب عمره)','تمر مع الوجبة لا بين الوجبات، ثم ماء','بيض مسلوق وخبز','تفاح أو كمثرى مقطع','فشار منزلي بلا سكر للأكبر سنًا'];
+function spWeekNo(){return Math.max(0,weekOf(TODAY))}
+function spFamilyCard(){var w=spWeekNo(),a=SP_FAM[w%SP_FAM.length],sn=SP_SNACK[w%SP_SNACK.length];
+ return '<div class="card session" style="--tc:#d98b3a"><div class="ic">'+a[0].split(' ')[0]+'</div><div class="body"><div class="slot">ركن العطلة مع الطفلين · نشاط الأسبوع</div><div class="tt">'+a[0].slice(a[0].indexOf(' ')+1)+'</div><div class="small">'+a[1]+'</div><div class="small" style="margin-top:.35rem">🍎 <b>وجبة صديقة للأسنان:</b> '+sn+'</div><div class="row" style="margin-top:.5rem"><button class="btn sm" data-sp="brush">🪥 مؤقت التفريش للأطفال</button></div></div></div>'}
+var spBrushH=null;function spStopBrush(){clearInterval(spBrushH);spBrushH=null}
+function spBrush(){var kids=S.set.kids||['الطفل الأول','الطفل الثاني'],tk=S.brush[TODAY]||{};
+ var h='<div class="card" style="text-align:center"><svg viewBox="0 0 300 260" class="fig" style="max-width:340px" id="spTooth"><g id="spTB"><path d="M80,60 C80,20 130,20 150,40 C170,20 220,20 220,60 C222,110 200,140 195,200 C192,235 170,235 168,200 C165,170 135,170 132,200 C130,235 108,235 105,200 C100,140 78,110 80,60 Z" fill="#fff" stroke="#2b6f73" stroke-width="5"/><circle cx="125" cy="85" r="8" fill="#10292b"/><circle cx="175" cy="85" r="8" fill="#10292b"/><path id="spMouth" d="M125,115 Q150,135 175,115" stroke="#10292b" stroke-width="5" fill="none" stroke-linecap="round"/></g><g id="spBubbles"></g></svg>'+
+  '<div id="spQ" style="font-size:1.3rem;font-weight:800">اضغطوا «ابدأ» وفرّشوا دقيقتين</div><div id="spClock" style="font-size:2.6rem;font-weight:900;color:var(--acc)">2:00</div><div class="bar"><i id="spBar" style="width:0%"></i></div><div class="row" style="justify-content:center;margin-top:.6rem"><button class="btn" id="spGo">▶ ابدأ</button></div></div>';
+ h+='<div class="card"><b>⭐ نجوم اليوم</b><div class="row" style="margin-top:.4rem">'+kids.map(function(k,i){return '<button class="btn ghost" data-kid="'+i+'">'+(tk[i]?'⭐ ':'')+esc(k)+'</button>'}).join('')+'</div><p class="small muted">بعد كل تفريش كامل اضغطي اسم الطفل ليأخذ نجمته. أسماء الطفلين: <a href="#" id="spKids">تعديل</a></p><div id="spWeek"></div></div>';
+ h+='<div class="card small"><b>لماذا دقيقتان؟</b> لأن الفم أربعة أرباع، ولكل ربع 30 ثانية. وللأطفال: معجون بالفلورايد 1,000 ppm (مسحة لمن هم دون 3 سنوات، وحبة بازلاء من 3 إلى 6)، ثم «ابصق ولا تشطف».</div>';
+ spOpen('مؤقت التفريش',h,function(LVx){var parts=['🔝 الأعلى يمين','🔝 الأعلى يسار','⬇️ الأسفل يسار','⬇️ الأسفل يمين'];
+  function week(){var x='';for(var i=6;i>=0;i--){var d=addDays(TODAY,-i),b=S.brush[d]||{};x+='<span style="display:inline-block;text-align:center;margin:0 .3rem"><small>'+shortDate(d).split('،')[0]+'</small><br>'+kids.map(function(_,j){return b[j]?'⭐':'·'}).join('')+'</span>'}$('#spWeek',LVx).innerHTML=x}week();
+  $('#spGo',LVx).onclick=function(){spStopBrush();var t=0,bub=$('#spBubbles',LVx);this.textContent='↺ من جديد';
+   spBrushH=setInterval(function(){t++;var left=120-t;$('#spClock',LVx).textContent=Math.floor(left/60)+':'+('0'+left%60).slice(-2);$('#spBar',LVx).style.width=(t/120*100)+'%';$('#spQ',LVx).textContent=parts[Math.min(3,Math.floor(t/30))];
+    $('#spTB',LVx).setAttribute('transform','rotate('+(Math.sin(t)*4)+' 150 130)');bub.innerHTML+='<circle cx="'+(60+Math.random()*180)+'" cy="'+(30+Math.random()*190)+'" r="'+(4+Math.random()*8)+'" fill="#bfe3f0" opacity=".8"/>';if(bub.childNodes.length>22)bub.removeChild(bub.firstChild);
+    if(t%30===0&&t<120&&navigator.vibrate)navigator.vibrate(200);
+    if(t>=120){spStopBrush();$('#spQ',LVx).textContent='🎉 أحسنتم! أسنان لامعة';$('#spMouth',LVx).setAttribute('d','M115,110 Q150,150 185,110');bub.innerHTML='';if(navigator.vibrate)navigator.vibrate([200,100,200])}},1000)};
+  $$('[data-kid]',LVx).forEach(function(b){b.onclick=function(){var i=+b.dataset.kid;S.brush[TODAY]=S.brush[TODAY]||{};S.brush[TODAY][i]=!S.brush[TODAY][i]||undefined;if(!S.brush[TODAY][i])delete S.brush[TODAY][i];save();spCheckBadges();b.textContent=(S.brush[TODAY][i]?'⭐ ':'')+kids[i];week()}});
+  $('#spKids',LVx).onclick=function(e){e.preventDefault();var n=prompt('اكتبي اسمي الطفلين مفصولين بفاصلة',kids.join('، '));if(n){S.set.kids=n.split(/[،,]/).map(function(x){return x.trim()}).filter(Boolean).slice(0,4);save();spBrush()}}})}
+
+// ---------- لوحة اللمسات في «اليوم» ----------
+function spHub(){return '<div class="card sphub"><b>✨ ركني الخاص</b><div class="tbgrid" style="margin-top:.5rem">'+
+ [['journey','🗺️','رحلتي وشهاداتي',spMonthStat(Math.min(11,Math.floor(Math.max(0,studyIdx(nextStudy(TODAY)))/20))).p+'% من هذا الشهر'],['ready','🩺','جاهزيتي للعيادة',S.readyHist.length?'آخر تقييم '+S.readyHist[S.readyHist.length-1].v+'%':'قيّمي نفسك أول مرة'],['talk','🗣️','محادثات العيادة','إنجليزية مع مرضى'],['brush','🪥','تفريش الأطفال','مؤقت دقيقتين ونجوم']].map(function(x){return '<button class="tbbtn" data-sp="'+x[0]+'"><span class="e">'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></button>'}).join('')+
+ '</div><div class="small muted" style="margin-top:.4rem">🏅 أوسمتك: '+Object.keys(S.badges).length+' من '+SP_BADGES.length+'</div></div>'}
+function spBind(el){$$('[data-sp]',el).forEach(function(b){b.onclick=function(){({journey:spJourney,ready:spReady,talk:spTalk,brush:spBrush})[b.dataset.sp]()}})}
+var _spRT=rToday;rToday=function(){_spRT();var el=$('#v-today');try{spCheckBadges()}catch(e){}
+ var hero=$('.hero',el);if(hero)hero.insertAdjacentHTML('afterend',spHub());
+ if(!isStudy(TODAY)&&TODAY>=startDate()){var c=$$('.card.session',el)[0];if(c)c.insertAdjacentHTML('afterend',spFamilyCard())}
+ spBind(el)};
+if(cur==='today')try{rToday()}catch(e){}
+(function(){var m=/[?&]sp=(\w+)/.exec(location.search);if(m)setTimeout(function(){({journey:spJourney,ready:spReady,talk:spTalk,brush:spBrush,cert:function(){spCert(0)}})[m[1]]()},300)})();
+
 })();
 
 </script>
