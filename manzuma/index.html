@@ -4337,6 +4337,64 @@ function tjYTbind(root){$$('[data-yt]',root).forEach(function(b){b.onclick=funct
 function tjVidCard(i){var vs=TJV[i];if(!vs||!vs.length)return '';return '<div class="card" id="tjYC"><b>📺 الدرس بالفيديو مع الشيخ</b><p class="small muted">دروس حقيقية مسجّلة لمشايخ متخصصين (تحتاج إنترنت). '+(TJ[i].tag==='s'?'هذا حكم مشترك، فالشيخ يشرحه برواية حفص والحكم نفسه في رواية قالون.':'شرح د. صبري سلامة لرواية قالون من طريق الشاطبية، وهو طريق هذه الدورة نفسه.')+' شاهدي ما يكفي وقتك، ولا يلزم إكمال الفيديو الطويل في يوم واحد.</p>'+vs.map(tjYT).join('')+'</div>'}
 function tjVidLib(){tjCancel();spOpen('📺 مكتبة فيديو التجويد','<div class="card lhead" style="--tc:var(--c-quran)"><h2>📺 مكتبة فيديو التجويد برواية قالون</h2><p class="small">دروس حقيقية لمشايخ متخصصين على يوتيوب، مرتّبة كما تُدرَّس. تحتاج إنترنت. اضغطي الصورة لتشغيل الفيديو هنا، أو «افتحي في يوتيوب».</p></div>'+TJV_LIB.map(function(g,gi){return '<details class="card"'+(gi===0?' open':'')+'><summary><b>'+esc(g[0])+'</b> <span class="small muted">('+arN(g[1].length)+')</span></summary>'+g[1].map(function(v){return tjYT([v[0],v[1],'',v[2]])}).join('')+'</details>'}).join('')+'<p class="small muted">تنزيل فيديوهات يوتيوب للعمل دون إنترنت لا تسمح به شروط يوتيوب إلا من تطبيق يوتيوب نفسه (زر «تنزيل» فيه). أما الفيديو المتحرك 🎬 في كل درس فيعمل دون إنترنت.</p>',function(L){tjYTbind(L)})}
 
+
+// ---- 📺 أحكام التجويد سورة سورة برواية قالون: سلسلة «كيف نقرأ القرآن برواية قالون عن نافع» للشيخ أسامة الوافي ----
+// جُمعت من قناته على يوتيوب وتُحقّق من كل رابط (8 ديسمبر 2026): 150 حلقة تعمل وتقبل التضمين. [المعرّف، رقم الحلقة، الجزء، المدة]
+var SURV_SH='الشيخ أسامة الوافي';
+var SURV={1:[["9jfCqn0sIB4",1,"الاستعاذة والبسملة","6:24"],["hflW2vnX5RE",2,"","7:32"],["tGzDLT2BeBA",3,"","5:34"],["yIP3y5XA7Gs",4,"","5:42"],["XTUHdmBxyfk",5,"","7:00"],["FKQtVhLl35g",6,"","7:17"],["AsuWIOW51vo",7,"","5:06"],["bZjuBjSS7M0",8,"","11:20"],["IVUAUZXfciA",9,"ملخّص أحكام سورة الفاتحة","8:54"]],
+67:[["86zKifKGxBI",86,"الآيات 1-5","11:41"],["YmVVU8TPMG8",87,"الآيات 6-13","13:41"],["kLE6M6HcCCg",88,"الآيات 14-19","12:55"],["VAmYHkpW5mI",89,"الآيات 20-24","11:40"],["Xu7wkPJcRLI",90,"الآيات 25-31","13:08"]],
+68:[["Pjl634LzrHE",91,"الآيات 1-16","15:37"],["KGUdaepeSRw",92,"الآيات 17-29","14:40"],["_GQ96qQjAyQ",93,"الآيات 30-40","12:54"],["G8Yj_HMQFLg",94,"الآيات 41-45","9:49"],["63OgTD_Imyo",95,"الآيات 46-52","12:07"]],
+69:[["lOUy8fXIq3g",96,"الآيات 1-7","12:47"],["XQ1Vcv0y-ZI",97,"الآيات 8-16","10:30"],["yB56Yv-rDSI",98,"الآيات 17-23","10:15"],["qYCvYj90nAI",99,"الآيات 24-37","14:31"],["msRBJVCYgYI",100,"الآيات 38-52","14:45"]],
+70:[["XkDFK6Ok3k4",101,"الآيات 1-10","13:02"],["wM9WuVsDNf0",102,"الآيات 11-23","12:20"],["u64dWMk2ktA",103,"الآيات 24-31","10:05"],["Kk_t-YgGcg4",104,"الآيات 32-39","11:34"],["aYuAUZYNnp8",105,"الآيات 40-44","11:24"]],
+71:[["MmiSO3u0d5A",106,"الآيات 1-4","11:53"],["6OuwcV6vRr8",107,"الآيات 5-9","10:24"],["ntmUnxPYrd4",108,"الآيات 10-14","7:41"],["DMIo_T_vpSM",109,"الآيات 15-20","8:37"],["ULKuQRxFqFg",110,"الآيات 21-27","10:49"],["PjaYzmrwFOA",111,"الآيات 28-30","8:25"]],
+72:[["qde9xoQb1xM",112,"الآيات 1-5","9:07"],["LV62rnfv-LM",113,"الآيات 6-9","11:33"],["xsDk7cGjTTY",114,"الآيات 10-13","12:28"],["jzxxPDJrmPQ",115,"الآيات 14-18","10:59"],["FSKDiHMMvzU",116,"الآيات 19-23","13:40"],["d_JL-atWqIE",117,"الآيات 24-28","13:36"]],
+73:[["ZTZtXyHclEU",118,"الآيات 1-8","10:00"],["EQy6jVxd17g",119,"الآيات 9-13","7:55"],["dBtOiH0WWf4",120,"الآيات 14-17","11:29"],["7kwhb5xJm_o",121,"الآية 18","16:48"]],
+74:[["lnd504FekUs",122,"الآيات 1-10","7:12"],["mRtVVaZ0M68",123,"الآيات 11-17","8:10"],["AGlVgblaKvs",124,"الآيات 18-30","11:01"],["TOG_Q1URJJA",125,"الآية 31","10:33"],["pCFvjFTz1M0",126,"الآيات 32-48","12:02"],["7hrckib-Uy4",127,"الآيات 49-56","9:11"]],
+75:[["vagGYL4luDk",128,"الآيات 1-6","6:48"],["TK3TRsAOtMA",129,"الآيات 7-15","9:34"],["WqjK2r1SD4E",130,"الآيات 16-24","10:45"],["I8hSOOj0X88",131,"الآيات 25-39","16:10"]],
+76:[["JFkOyEd44hs",132,"الآيات 1-4","10:35"],["tL98WalJYGw",133,"الآيات 5-9","9:20"],["VZvbBc2hV6s",134,"الآيات 10-14","9:41"],["4SMc1NKobO4",135,"الآيات 15-19","8:28"],["ExsTue93W7U",136,"الآيات 20-26","12:47"],["R7eXWvnKx9Y",137,"الآيات 27-31","12:10"]],
+77:[["_OLfRkdbm_4",138,"الآيات 1-15","9:10"],["JBofuqe7Vm8",139,"الآيات 16-24","11:13"],["xVM6te2Z5bA",140,"الآيات 25-34","11:49"],["gQcp-ZsfkRA",141,"الآيات 35-40","6:06"],["hek9zrt_J10",142,"الآيات 41-50","9:32"]],
+78:[["RPh1fDkS6TQ",80,"الآيات 1-8","8:54"],["BWyPVvnDoT0",81,"الآيات 9-16","9:26"],["wmKtFHAcVmE",82,"الآيات 17-26","10:38"],["sMh7u0p2fCI",83,"الآيات 27-35","7:05"],["avw84J7gEU0",84,"الآيات 36-38","9:41"],["p1pTmCIp8kI",85,"الآيات 39-40","11:32"]],
+79:[["RZ1i5kbEL_s",74,"الآيات 1-14","11:48"],["LiuU26DCWmQ",75,"الآيات 15-19","7:49"],["AQm-GViLKnU",76,"الآيات 20-26","6:42"],["7Obgve7PAlg",77,"الآيات 27-33","9:09"],["ciKFyKaNaEE",78,"الآيات 34-40","7:55"],["aEuJ2OP1ZhI",79,"الآيات 41-45","9:20"]],
+80:[["6PJEn-sDMjI",69,"الآيات 1-10","8:41"],["qWUDFAJfyiI",70,"الآيات 11-18","8:24"],["ikMqeSY-zkE",71,"الآيات 17-23","6:54"],["0S1fmyYJnc0",72,"الآيات 24-32","9:20"],["L8ydofqbjGg",73,"الآيات 33-42","10:11"],["JDQXVuAo3Ak",0,"تلاوة السورة كاملة","4:24"]],
+81:[["_3bsiO8MOhA",66,"الآيات 1-9","7:35"],["MSihk19GT1o",67,"الآيات 10-21","8:39"]],
+82:[["fllNPHyp3YU",63,"الآيات 1-5","7:25"],["K3CbbFzeH6w",64,"الآيات 6-12","9:18"],["dqgcA-sRWZo",65,"الآيات 13-19","10:07"]],
+83:[["WzxzyGVFxs4",57,"الآيات 1-6","8:14"],["oMrrPp1tvtM",58,"الآيات 7-13","9:20"],["9j50QrQrBEg",59,"الآيات 14-17","7:47"],["Bi2TJ8yGhzI",60,"الآيات 18-28","10:53"],["zcYlEotF8iY",61,"الآيات 29-36","12:53"],["7f3JQEpjYLs",62,"تلاوة السورة كاملة","6:03"]],
+84:[["tlB0H1wBAIY",53,"الجزء 1","6:45"],["rTX91oVjb9o",54,"الجزء 2","9:58"],["VMM-bGfWymU",55,"الجزء 3","7:20"],["81Jf24xxogY",56,"الجزء 4","10:17"]],
+85:[["5s53v3UYPfk",50,"الجزء 1","8:11"],["3Wh-7KWpXk0",51,"الجزء 2","5:19"],["o9pQBCvb_dU",52,"الجزء 3","13:07"]],
+86:[["ZpFcHY_1hRw",48,"الجزء 1","10:07"],["Tb4rA7az_tk",49,"الجزء 2","7:04"]],
+87:[["Dq6fsQfWJ-k",46,"الجزء 1","8:57"],["_ywIwrarAlY",47,"الجزء 2","10:46"]],
+88:[["V1tT5LN7rqM",43,"الجزء 1","8:04"],["_q0Z9V2PykU",44,"الجزء 2","8:19"],["W3LYdW0-Hn8",45,"الجزء 3","12:32"]],
+89:[["-5fxiGDB52E",40,"الجزء 1","11:26"],["WflYDJJR_74",41,"الجزء 2","11:26"],["XqQLb5JUlp8",42,"الجزء 3","14:05"]],
+90:[["nF1_O5eBu6g",38,"الجزء 1","10:37"],["TZCuJ8zGcos",39,"الجزء 2","12:02"]],
+91:[["dBDwxKJ3QWI",36,"الجزء 1","8:54"],["GxYdIJ2a5xk",37,"الجزء 2","10:08"]],
+92:[["_riBCjgRi4E",34,"الجزء 1","11:00"],["JGNXFYK7OzY",35,"الجزء 2","13:57"]],
+93:[["kYPBbzCADDY",33,"","12:23"]],94:[["Ojhn8CdH30U",32,"","8:37"]],95:[["_K5SGHyYhj0",31,"","8:32"]],
+96:[["Oi86Etsi4OE",29,"الجزء 1","8:40"],["-fctwE8ZFXQ",30,"الجزء 2","10:14"]],97:[["lJ1UagxTwF0",28,"","10:12"]],
+98:[["F85gP9e2NgU",26,"الجزء 1","12:33"],["8o8o6_UWVLc",27,"الجزء 2","11:54"]],99:[["ORp31ZC7fr8",25,"","11:25"]],100:[["GwskxYmbZ2E",24,"","13:32"]],
+101:[["x3vN4cwJv-Y",23,"","11:42"]],102:[["RJqC7IxHGes",22,"","8:33"]],103:[["HmWA9pfxAg0",21,"مع أحكام التفخيم والترقيق","11:23"]],104:[["f-tKlZG6D7E",20,"مع أحكام النون الساكنة والتنوين","17:10"]],
+105:[["SNak0VLpiQo",19,"","12:35"]],106:[["uDWg7UUM1PE",18,"","11:34"]],107:[["bz-wTHgv_OQ",17,"","13:01"]],108:[["O7I8lmkuekA",16,"","8:54"]],109:[["19pjmP7JuJw",15,"","10:11"]],
+110:[["6DfROSi_-LE",14,"","11:56"]],111:[["zmxV-Z7IcRE",13,"","8:35"]],112:[["IdsLIQxek48",10,"","10:59"]],113:[["j3oFNjfANs4",11,"","9:50"]],114:[["oVdTsuo56O0",12,"","7:14"]]};
+// تلقين السور القصيرة برواية قالون: برنامج «ليدبروا آياته» (قناة إسلامنا نور)
+var SURT={114:["yqmclRNcHzo","13:07"],113:["N2I8eeaw5-o","12:31"],112:["gRINLSwjQD4","5:47"],111:["9THva5josQ4","9:04"],110:["DZo9Kh1it2k","9:06"],109:["zGfLugBhhVo","11:03","الكافرون والكوثر"],108:["zGfLugBhhVo","11:03","الكافرون والكوثر"],107:["3uT8JG1pzLw","9:03"],1:["XSN_6Cvwj14","15:14"]};
+function survCard(s,brief){var v=SURV[s],t=SURT[s];if(!v&&!t)return '';var tot=0;(v||[]).forEach(function(x){var p=x[3].split(':');tot+=(+p[0])*60+(+p[1]||0)});
+ var h='<div class="card survc"><b>📺 أحكام التجويد في سورة '+SN[s]+' بالفيديو (برواية قالون)</b>';
+ if(v)h+='<p class="small muted">'+SURV_SH+' يشرح أحكام التجويد في السورة آية آية برواية قالون عن نافع، من سلسلة «كيف نقرأ القرآن برواية قالون عن نافع». '+(v.length>1?arN(v.length)+' حلقات، نحو '+arN(Math.round(tot/60))+' دقيقة. شاهدي حلقة واحدة في اليوم مع مقطع حفظك.':'')+' (يحتاج إنترنت)</p>'+v.slice(0,brief?1:99).map(function(x,i){return tjYT([x[0],(x[1]?'الحلقة '+arN(x[1])+': ':'')+'سورة '+SN[s]+(x[2]?' · '+x[2]:''),SURV_SH,x[3]])}).join('')+(brief&&v.length>1?'<button class="btn sm ghost" data-survall="'+s+'">كل حلقات السورة ('+arN(v.length)+')</button>':'');
+ if(t)h+='<div class="small" style="margin-top:.5rem"><b>🗣 تلقين السورة</b> (اقرئي خلف الشيخ):</div>'+tjYT([t[0],'تلقين سورة '+(t[2]||SN[s])+' برواية قالون','برنامج «ليدبروا آياته»',t[1]]);
+ return h+'</div>'}
+function survBind(root){tjYTbind(root);$$('[data-survall]',root).forEach(function(b){b.onclick=function(){survOpen(+b.dataset.survall)}})}
+function survOpen(s){tjCancel();spOpen('📺 تجويد سورة '+SN[s],survCard(s,false),function(L){survBind(L)})}
+function survLib(){tjCancel();var order=[114,113,112,111,110,109,108,107,106,105,104,103,102,101,100,99,98,97,96,95,94,93,92,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,76,75,74,73,72,71,70,69,68,67,1];
+ spOpen('📺 التجويد سورة سورة','<div class="card lhead" style="--tc:var(--c-quran)"><h2>📺 أحكام التجويد سورة سورة برواية قالون</h2><p class="small">'+SURV_SH+' يشرح أحكام كل سورة آية آية، مرتّبة كما تحفظين: من الناس صعودًا إلى جزء تبارك، ثم الفاتحة. اختاري السورة.</p></div><div class="card"><div class="sgrid">'+order.map(function(s){var z=(S.hifz||{})[s];return '<button class="sbtn'+(z&&z.m?' mem':'')+'" data-survall="'+s+'"><span class="sn">'+arN((SURV[s]||[]).length)+' 🎬</span>'+SN[s]+'</button>'}).join('')+'</div></div><p class="small muted">الحلقات على يوتيوب وتحتاج إنترنت. ملاحظة: لم أجد حلقة الآيات 22-29 من سورة التكوير في القناة.</p>',function(L){survBind(L)})}
+// في صفحة السورة
+var _svRS=renderSurah;renderSurah=function(){_svRS();try{var w=$('.wrap',LV),hd=$('.lhead',w);if(w&&hd&&(SURV[SV.s]||SURT[SV.s])){hd.insertAdjacentHTML('afterend',survCard(SV.s,true));survBind(w)}}catch(e){}};
+// في «اليوم» تحت درس القرآن: فيديو سورة الحفظ
+function survTodaySurahs(){var K=studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY));if(K<0)K=0;var qa=at('quran',K),ql=qa&&qa.l;if(!ql)return [];var r=ql.hifz?surahByName(ql.hifz):surahRangeFrom(quranWeekTitle(qa.w));return r.filter(function(s){return SURV[s]})}
+var _svRT=rToday;rToday=function(){_svRT();try{var el=$('#v-today'),ss=survTodaySurahs();if(!ss.length)return;var c=$$('.card.session',el)[0];if(!c)return;var s=ss[0],v=SURV[s][0];
+ c.insertAdjacentHTML('afterend','<div class="card session" style="--tc:#c4302b"><div class="ic">📺</div><div class="body"><div class="slot">فيديو الشيخ لسورة حفظك (برواية قالون)</div><div class="tt">أحكام التجويد في سورة '+SN[s]+'</div><div class="small muted">'+SURV_SH+' · '+(SURV[s].length>1?arN(SURV[s].length)+' حلقات':'حلقة واحدة')+'</div><div class="row" style="margin-top:.4rem">'+ss.map(function(x){return '<button class="btn sm" data-survall="'+x+'">▶ '+SN[x]+'</button>'}).join('')+'</div></div></div>');survBind(el)}catch(e){}};
+var _svRL=rLib;rLib=function(){_svRL();var el=$('#v-lib'),hero=$('.tjhero',el);var html='<div class="card hero tjhero" style="border-inline-start-color:#c4302b"><b>📺 التجويد سورة سورة بالفيديو</b><div class="small">'+SURV_SH+' يشرح أحكام كل سورة برواية قالون، من الناس صعودًا</div><button class="btn" id="svGo" style="margin-top:.5rem">اختاري السورة</button></div>';if(hero)hero.insertAdjacentHTML('afterend',html);else el.insertAdjacentHTML('afterbegin',html);$('#svGo',el).onclick=survLib};
+if(cur==='today')try{rToday()}catch(e){}
+(function(){var m=/[?&]sv=(\d+|all)/.exec(location.search);if(m)setTimeout(function(){m[1]==='all'?survLib():survOpen(+m[1])},500)})();
+
 })();
 
 </script>
