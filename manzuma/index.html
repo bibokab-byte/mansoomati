@@ -152,6 +152,28 @@ textarea{min-height:90px}
 .tjbar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:.5rem}.tjbar i{display:block;height:100%;background:var(--c-quran)}
 .tjflow{text-align:center}.tjroot{display:inline-block;border:2px solid var(--c-quran);background:var(--soft);border-radius:14px;padding:.45rem 1.1rem;font-weight:700;font-size:1.05rem}.tjdown{color:var(--c-quran);margin:.15rem 0}
 .tjbr{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem}.tjb{border:2px solid var(--k);border-top-width:6px;border-radius:12px;padding:.45rem .5rem;background:color-mix(in srgb,var(--k) 9%,var(--card));display:flex;flex-direction:column;gap:.2rem}.tjb b{color:var(--k)}.tjb span{font-size:.9rem}
+
+.tjvid .tjstage{position:relative;min-height:340px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c-quran) 16%,var(--card)),var(--card));border:2px solid color-mix(in srgb,var(--c-quran) 40%,var(--line));display:flex;align-items:center;justify-content:center;padding:1rem;overflow:hidden}
+.tjs{width:100%;animation:tjIn .6s ease both;text-align:center}.tjs-x{text-align:start;font-size:1.15rem;line-height:1.9}.tjs-x ol{text-align:start}
+.tjs-t h2{color:var(--c-quran);margin:.3rem 0}.tjbig{font-size:3rem}.tjgoal{margin-top:.6rem;background:var(--soft);border-radius:12px;padding:.5rem .8rem;display:inline-block}
+.tjcap{animation:tjUp .8s ease both}.tjs-e .qtext{font-size:2rem}.tjnote{margin-top:.3rem;font-weight:700;color:var(--c-quran)}
+.tjturn{margin-top:.6rem;font-weight:700;font-size:1.1rem;min-height:1.6em}.tjturn.go{color:#fff;background:var(--c-quran);border-radius:12px;padding:.3rem .8rem;display:inline-block;animation:tjBeat 1s ease infinite}
+.tjw.pulse{animation:tjPulse 1.2s ease 2}
+.tjprog{height:6px;background:var(--soft);border-radius:99px;margin:.5rem 0;overflow:hidden}.tjprog i{display:block;height:100%;background:var(--c-quran);transition:width .5s}
+.tjctl{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.tjdots i.off{background:transparent!important}.tjb.pop{animation:tjIn .6s ease both}
+.tjanim{width:100%;max-width:420px;height:auto}.tjflow1{stroke-dasharray:12 10;animation:tjDash 1s linear infinite}.tjwaves path{animation:tjFade 1.5s ease-in-out infinite}.tjwaves path:nth-child(2){animation-delay:.25s}.tjwaves path:nth-child(3){animation-delay:.5s}
+.tjlipU{animation:tjLipU 2s ease-in-out infinite;transform-origin:160px 95px}.tjlipL{animation:tjLipL 2s ease-in-out infinite;transform-origin:160px 105px}
+.tjball{animation:tjBall 1.4s cubic-bezier(.3,0,.7,1) infinite}.tjtong{animation:tjTong 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.tjmdots{display:flex;gap:.6rem;justify-content:center;min-height:3rem;align-items:center}.tjmdots i{width:2.4rem;height:2.4rem;border-radius:50%;border:3px solid var(--c-quran);display:inline-block;transition:background .1s,transform .1s}.tjmdots i.on{background:var(--c-quran);transform:scale(1.15)}
+.tgopts{display:grid;gap:.4rem;margin-top:.6rem}.tgopts .chip{text-align:start;font-size:1rem;padding:.5rem .9rem;border-radius:12px}
+@keyframes tjIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes tjUp{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes tjPulse{50%{transform:scale(1.12);box-shadow:0 0 0 6px color-mix(in srgb,var(--k) 25%,transparent)}}@keyframes tjBeat{50%{transform:scale(1.05)}}
+@keyframes tjDash{to{stroke-dashoffset:-44}}@keyframes tjFade{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes tjLipU{50%{transform:translateY(6px)}}@keyframes tjLipL{50%{transform:translateY(-6px)}}@keyframes tjBall{0%,100%{transform:translateY(0)}45%{transform:translateY(52px)}55%{transform:translateY(52px) scaleY(.8)}}
+@keyframes tjTong{50%{transform:translateY(-38px) scaleY(1.25)}}
+@media (prefers-reduced-motion:reduce){.tjs,.tjcap,.tjw.pulse,.tjflow1,.tjwaves path,.tjlipU,.tjlipL,.tjball,.tjtong{animation:none}}
+.tjw{display:inline-block}
 .tjhero{border-inline-start:6px solid var(--c-quran)}
 /* المصحف والحلقة */
 .qtext{font-family:"QPC Qaloun","KFGQPC HAFS Uthmanic Script","Amiri Quran","Scheherazade New","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;font-size:1.6rem;line-height:2.35;text-align:justify;text-align-last:center;word-spacing:.05em}
@@ -4146,10 +4168,11 @@ function tjOpen(after){tjStop();var done=TJ.filter(function(r,i){return S.tj[i]}
  h+='</div><div class="card"><b>دليل الألوان</b><div class="tjleg">'+[[TJC.g,'غنة وإخفاء وإقلاب'],[TJC.i,'إدغام (لا يُنطق الحرف)'],[TJC.q,'قلقلة وإظهار'],[TJC.m6,'مد 6 حركات'],[TJC.m4,'مد 4 حركات'],[TJC.m2,'مد حركتين (قصر)'],[TJC.f,'تفخيم ولام الجلالة'],[TJC.t,'ترقيق'],[TJC.ql,'خاص برواية قالون']].map(function(x){return '<span><i style="background:'+x[0]+'"></i>'+x[1]+'</span>'}).join('')+'</div></div>';
  TJ_UNITS.forEach(function(u,ui){var rs=[];TJ.forEach(function(r,i){if(r.u===ui)rs.push(i)});if(!rs.length)return;
   h+='<div class="card"><b>'+esc(u)+'</b>';rs.forEach(function(i){var r=TJ[i];h+='<button class="lrow tjr'+(S.tj[i]?' done':'')+'" data-tj="'+i+'"><span class="chk">'+(S.tj[i]?'✓':arN(i+1))+'</span><span class="ln">'+esc(r.t)+' <small class="tjtag" style="--k:'+TJ_TAG[r.tag][1]+'">'+TJ_TAG[r.tag][0]+'</small></span><small class="muted">'+arN(r.min)+' د</small></button>'});h+='</div>'});
+ h+='<div class="card"><b>✨ أدوات التدريب</b><div class="tbgrid" style="margin-top:.5rem"><button class="tbbtn" id="tjGm"><span class="e">🎯</span><b>ميّزي الحكم</b><small>لعبة 10 أسئلة · أفضل نتيجة '+arN((S.tjG||{}).best||0)+'</small></button><button class="tbbtn" id="tjMt"><span class="e">⏱</span><b>عدّاد الحركات</b><small>تدريب المدود بالإيقاع</small></button>'+(nx>=0?'<button class="tbbtn" id="tjVv"><span class="e">🎬</span><b>فيديو الدرس التالي</b><small>'+esc(TJ[nx].t)+'</small></button>':'')+'</div></div>';
  h+='<div class="card"><b>🔊 الصوت دون إنترنت</b><p class="small">كل مثال له زر يُسمعك الآية نفسها بصوت '+esc(rc()[0])+' برواية قالون. احفظي أصوات الأمثلة مرة واحدة وأنتِ متصلة (الفاتحة والسور القصيرة)، فتعمل بعدها دون إنترنت. أمثلة السور الطويلة تُسمع مع الإنترنت.</p><button class="btn ghost" id="tjSave">⬇️ احفظي صوت الأمثلة ('+arN(tjSurahs().length)+' سورة قصيرة)</button><p class="small muted">زر «🔈 استمعي للشرح» يقرأ الشرح بصوت جهازك العربي ويعمل دون إنترنت إن كان الصوت العربي مثبتًا (في الآيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية).</p></div>';
  h+='<p class="small muted">المرجع: أصول قالون من طريق الشاطبية كما تُقرأ في مصحف قالون. التجويد يُتقن بالتلقي، فاعرضي تلاوتك على معلّمة مجازة برواية قالون كلما أمكن.</p>';
- spOpen('📗 تجويد قالون',h,function(L){$$('[data-tj]',L).forEach(function(b){b.onclick=function(){tjLesson(+b.dataset.tj)}});var sv=$('#tjSave',L);sv.onclick=function(){saveSurahs(tjSurahs(),sv)};if(after)after(L)})}
-function tjLesson(i){tjStop();var r=TJ[i],h='<div class="card lhead" style="--tc:var(--c-quran)"><div class="small muted">تجويد قالون · الدرس '+arN(i+1)+' من '+arN(TJ.length)+' · '+esc(TJ_UNITS[r.u])+' · ⏱ '+arN(r.min)+' دقيقة</div><h2>'+esc(r.t)+'</h2><small class="tjtag" style="--k:'+TJ_TAG[r.tag][1]+'">'+TJ_TAG[r.tag][0]+'</small><div class="goal">🎯 <b>هدف الدرس:</b> '+esc(r.g)+'</div></div>';
+ spOpen('📗 تجويد قالون',h,function(L){$$('[data-tj]',L).forEach(function(b){b.onclick=function(){tjLesson(+b.dataset.tj)}});$('#tjGm',L).onclick=tjGame;$('#tjMt',L).onclick=tjMetro;var vv=$('#tjVv',L);if(vv)vv.onclick=function(){tjVideo(nx)};var sv=$('#tjSave',L);sv.onclick=function(){saveSurahs(tjSurahs(),sv)};if(after)after(L)})}
+function tjLesson(i){tjStop();var r=TJ[i],h='<div class="card lhead" style="--tc:var(--c-quran)"><div class="small muted">تجويد قالون · الدرس '+arN(i+1)+' من '+arN(TJ.length)+' · '+esc(TJ_UNITS[r.u])+' · ⏱ '+arN(r.min)+' دقيقة</div><h2>'+esc(r.t)+'</h2><small class="tjtag" style="--k:'+TJ_TAG[r.tag][1]+'">'+TJ_TAG[r.tag][0]+'</small><div class="goal">🎯 <b>هدف الدرس:</b> '+esc(r.g)+'</div><div class="row" style="margin-top:.6rem"><button class="btn" id="tjV">🎬 شاهدي فيديو الدرس</button><button class="btn ghost" id="tjT">🗣 حلقة التلقين</button></div><div class="small muted" style="margin-top:.3rem">الترتيب المقترح: الفيديو (5–8 د) ← الشرح والأمثلة ← التلقين ← الاختبار.</div></div>';
  h+='<div class="card"><div class="row" style="justify-content:space-between"><b>📖 الشرح</b><button class="btn sm ghost" id="tjSay">🔈 استمعي للشرح</button></div>'+r.b+'</div>';
  h+='<div class="card"><b>🖼️ الرسم التوضيحي</b><div style="margin-top:.5rem">'+tjDia(r.d)+'</div></div>';
  h+='<div class="card"><b>👄 كيف تنطقين؟</b><ol class="guide">'+r.how.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>';
@@ -4162,6 +4185,7 @@ function tjLesson(i){tjStop();var r=TJ[i],h='<div class="card lhead" style="--tc
  h+='<div class="card"><b>✍️ اختبري نفسك</b>'+r.qz.map(function(q,qi){return '<div class="tjq" data-q="'+qi+'"><p><b>'+arN(qi+1)+'.</b> '+esc(q[0])+'</p><div class="chips">'+q[1].map(function(o,oi){return '<button class="chip" data-o="'+oi+'">'+esc(o)+'</button>'}).join('')+'</div></div>'}).join('')+'<div id="tjRes" class="small"></div></div>';
  h+='<div class="card"><b>📌 التطبيق اليوم (5 دقائق)</b><p class="small">افتحي المصحف، واقرئي سورة من محفوظك، وابحثي عن مثالين جديدين لهذا الحكم.</p><div class="row"><button class="btn" id="tjDone">'+(S.tj[i]?'✓ أتممتِ الدرس':'✓ أتممت الدرس')+'</button>'+(i+1<TJ.length?'<button class="btn ghost" id="tjNx">الدرس التالي ←</button>':'')+'<button class="btn ghost" id="tjAll">كل الدروس</button></div></div>';
  spOpen('📗 '+esc(r.t),h,function(L){
+  $('#tjV',L).onclick=function(){tjVideo(i)};$('#tjT',L).onclick=function(){tjTalqeen(i)};
   $('#tjSay',L).onclick=function(){tjSpeak('<p>'+r.t+'.</p>'+r.b+'<p>'+r.how.join('. ')+'</p>',this)};
   $$('[data-tp]',L).forEach(function(b){b.onclick=function(){tjPlay(b.dataset.tp,b,1)}});
   $$('[data-tp3]',L).forEach(function(b){b.onclick=function(){tjPlay(b.dataset.tp3,b,3)}});
@@ -4172,13 +4196,109 @@ function tjLesson(i){tjStop();var r=TJ[i],h='<div class="card lhead" style="--tc
   var cl=$('#spClose',L);var oc=cl.onclick;cl.onclick=function(){tjStop();oc()}})}
 // حكم اليوم: درس تجويد واحد لكل يوم دراسة من بداية المنظومة (ضمن وقت القرآن)
 function tjToday(){var K=studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY));if(K<0)K=0;var i=tjNext();if(i<0)return '';var r=TJ[i];
- return '<div class="card session" style="--tc:var(--c-quran)"><div class="ic">📗</div><div class="body"><div class="slot">تجويد قالون · ضمن وقت القرآن ('+arN(r.min)+' د)</div><div class="tt">الدرس '+arN(i+1)+': '+esc(r.t)+'</div><div class="row" style="margin-top:.4rem"><button class="btn sm" data-tjgo="'+i+'">▶ ابدئي الدرس</button><button class="btn sm ghost" data-tjgo="all">كل الأحكام</button></div></div></div>'}
+ return '<div class="card session" style="--tc:var(--c-quran)"><div class="ic">📗</div><div class="body"><div class="slot">تجويد قالون · ضمن وقت القرآن ('+arN(r.min)+' د)</div><div class="tt">الدرس '+arN(i+1)+': '+esc(r.t)+'</div><div class="row" style="margin-top:.4rem"><button class="btn sm" data-tjgo="'+i+'">▶ ابدئي الدرس</button><button class="btn sm ghost" data-tjgo="v'+i+'">🎬 الفيديو</button><button class="btn sm ghost" data-tjgo="all">كل الأحكام</button></div></div></div>'}
 var _tjRT=rToday;rToday=function(){_tjRT();var el=$('#v-today');if(isStudy(TODAY)||TODAY<startDate()){var c=$$('.card.session',el)[0];if(c)c.insertAdjacentHTML('afterend',tjToday())}
- $$('[data-tjgo]',el).forEach(function(b){b.onclick=function(){b.dataset.tjgo==='all'?tjOpen():tjLesson(+b.dataset.tjgo)}})};
+ $$('[data-tjgo]',el).forEach(function(b){b.onclick=function(){var g=b.dataset.tjgo;g==='all'?tjOpen():g[0]==='v'?tjVideo(+g.slice(1)):tjLesson(+g)}})};
 var _tjRL=rLib;rLib=function(){_tjRL();var el=$('#v-lib'),d=TJ.filter(function(r,i){return S.tj[i]}).length;var x=$('.card',el);var html='<div class="card hero tjhero"><b>📗 أحكام التجويد برواية قالون</b><div class="small">'+arN(TJ.length)+' درسًا بالشرح والصوت والصورة والأمثلة الملوّنة من مصحف قالون · أتممتِ '+arN(d)+'</div><button class="btn" id="tjGo" style="margin-top:.5rem">افتحي دروس التجويد</button></div>';
  if(x)x.insertAdjacentHTML('beforebegin',html);else el.insertAdjacentHTML('beforeend',html);$('#tjGo',el).onclick=function(){tjOpen()}};
 if(cur==='today')try{rToday()}catch(e){}
-(function(){var m=/[?&]tj=(\w+)/.exec(location.search);if(m)setTimeout(function(){m[1]==='all'?tjOpen():tjLesson(+m[1]-1)},400)})();
+(function(){var m=/[?&]tj=(\w+)/.exec(location.search);if(m)setTimeout(function(){var v=m[1];v==='all'?tjOpen():v==='game'?tjGame():v==='metro'?tjMetro():v[0]==='v'?tjVideo(+v.slice(1)-1):v[0]==='t'?tjTalqeen(+v.slice(1)-1):tjLesson(+v-1)},400)})();
+
+
+// ================= 🎬 تجويد قالون: الفيديو المتحرك، حلقة التلقين، لعبة التمييز، عدّاد الحركات (8 ديسمبر 2026) =================
+// كل شيء يُرسم ويتحرك داخل التطبيق (SVG وCSS)، فيعمل دون إنترنت. التلاوة صوت قارئ برواية قالون (محفوظ على الجهاز)، والشرح بصوت الجهاز.
+S.tjT=S.tjT||{};S.tjG=S.tjG||{best:0,n:0};
+var TJX={tok:0,ac:null,rec:null};
+function tjCancel(){TJX.tok++;tjStop();try{if(TJX.rec&&TJX.rec.state==='recording')TJX.rec.stop()}catch(e){}}
+function tjWait(ms,tok){return new Promise(function(res,rej){setTimeout(function(){tok===TJX.tok?res():rej('x')},ms)})}
+// تشغيل آية واحدة حتى نهايتها (وعد)
+function tjSeg(ref,tok){var bb=/^b:(\d+)$/.exec(ref),s=bb?+bb[1]:+ref.split(':')[0],a=bb?0:+ref.split(':')[1];
+ return Promise.all([getTiming(s),tjLoad(s)]).then(function(r){var t=r[0];if(!t||!t.length)throw 'tm';var seg=a?t[a-1]:[0,t[0][0]];if(!seg)throw 'tm';if(tok!==TJX.tok)throw 'x';
+  return new Promise(function(res,rej){try{AU.currentTime=seg[0]/1000}catch(e){}var p=AU.play();if(p&&p.catch)p.catch(function(){rej('play')});
+   var iv=setInterval(function(){if(tok!==TJX.tok){clearInterval(iv);try{AU.pause()}catch(e){}rej('x');return}if(!AU.paused&&AU.currentTime>=seg[1]/1000-0.04){clearInterval(iv);AU.pause();res(seg[1]-seg[0])}},50)})})}
+// صوت الجهاز (وعد)
+function tjVoices(){return window.speechSynthesis?speechSynthesis.getVoices().filter(function(v){return /^ar/i.test(v.lang)}):[]}
+function tjSay(txt,tok){return new Promise(function(res){var vs=tjVoices();if(!vs.length||S.set.tjMute){setTimeout(res,Math.max(3500,txt.length*75));return}
+ var parts=txt.match(/[^.:؛!؟،]+[.:؛!؟،]?/g)||[txt],i=0;(function nx(){if(tok!==TJX.tok)return res();if(i>=parts.length)return res();var u=new SpeechSynthesisUtterance(parts[i++]);u.voice=vs.filter(function(v){return v.localService})[0]||vs[0];u.lang=u.voice.lang;u.rate=0.92;u.onend=nx;u.onerror=nx;speechSynthesis.speak(u)})()})}
+// نقرة الإيقاع (WebAudio، دون ملفات)
+function tjClick(hi){try{var A=TJX.ac||(TJX.ac=new (window.AudioContext||window.webkitAudioContext)());if(A.state==='suspended')A.resume();var o=A.createOscillator(),g=A.createGain();o.frequency.value=hi?1320:880;g.gain.setValueAtTime(0.0001,A.currentTime);g.gain.exponentialRampToValueAtTime(0.35,A.currentTime+0.01);g.gain.exponentialRampToValueAtTime(0.0001,A.currentTime+0.12);o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+0.14)}catch(e){}}
+function plain(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/[«»]/g,'').replace(/\s+/g,' ').trim()}
+// ---- رسوم متحركة للمخارج ----
+function tjAnimKind(i){return [null,null,'nose','lips','lips','bounce','tongue',null,null,null,null,'lips',null,null,null,null,null,null,null,null,null][i]}
+function tjAnim(kind){var face='<path d="M250,40 C190,30 150,60 140,95 L118,125 L140,132 C138,142 142,150 148,152 C140,160 142,170 150,172 C146,185 150,196 165,198 C185,200 200,205 205,230 L205,270" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>';
+ if(kind==='nose')return '<svg viewBox="0 0 320 280" class="tjanim" aria-label="الغنة: يخرج الصوت من الأنف">'+face+'<path class="tjflow1" d="M215,250 C215,200 215,170 200,150 C190,135 170,120 135,118" fill="none" stroke="'+TJC.g+'" stroke-width="7" stroke-linecap="round"/><g class="tjwaves" stroke="'+TJC.g+'" stroke-width="3" fill="none"><path d="M110,110 q-10,8 0,16"/><path d="M95,104 q-14,12 0,28"/><path d="M80,98 q-18,16 0,40"/></g><text x="60" y="30" font-size="18" fill="'+TJC.g+'" font-weight="700">الغنة من الخيشوم (الأنف)</text><text x="230" y="265" font-size="14" fill="var(--muted)">الحلق</text></svg>';
+ if(kind==='lips')return '<svg viewBox="0 0 320 200" class="tjanim" aria-label="الشفتان"><text x="160" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="'+TJC.g+'">إطباق خفيف للشفتين مع الغنة</text><path class="tjlipU" d="M60,95 C110,55 210,55 260,95 C210,90 110,90 60,95Z" fill="#d77a7a"/><path class="tjlipL" d="M60,105 C110,110 210,110 260,105 C210,150 110,150 60,105Z" fill="#c76565"/><text x="160" y="185" text-anchor="middle" font-size="14" fill="var(--muted)">م مخفاة ← ب</text></svg>';
+ if(kind==='bounce')return '<svg viewBox="0 0 320 170" class="tjanim" aria-label="القلقلة"><text x="160" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="'+TJC.q+'">سكون ثم ارتداد الصوت</text><circle class="tjball" cx="160" cy="70" r="16" fill="'+TJC.q+'"/><line x1="70" y1="140" x2="250" y2="140" stroke="var(--ink)" stroke-width="3"/><text x="160" y="165" text-anchor="middle" font-size="15" fill="var(--ink)">قْ طْ بْ جْ دْ</text></svg>';
+ if(kind==='tongue')return '<svg viewBox="0 0 320 200" class="tjanim" aria-label="التفخيم والترقيق"><text x="160" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="'+TJC.f+'">التفخيم: يرتفع أقصى اللسان</text><path d="M40,60 C120,20 220,20 290,70" fill="none" stroke="var(--ink)" stroke-width="3"/><path class="tjtong" d="M50,170 C90,120 170,110 260,140 L260,175 L50,175Z" fill="#e59a9a"/><text x="160" y="195" text-anchor="middle" font-size="13" fill="var(--muted)">ترقيق: يبقى اللسان منخفضًا</text></svg>';
+ return ''}
+// ---- 🎬 الفيديو ----
+function tjScenes(i){var r=TJ[i],sc=[{k:'title'}];
+ var paras=[];var d=document.createElement('div');d.innerHTML=r.b;$$('p,li',d).forEach(function(p){var t=p.innerHTML.trim();if(t&&!p.querySelector('li'))paras.push(t)});
+ paras.slice(0,7).forEach(function(p,j){sc.push({k:'text',h:p});if(j===0&&tjAnimKind(i))sc.push({k:'anim'})});
+ sc.push({k:'dia'});
+ r.e.forEach(function(x,j){sc.push({k:'ex',j:j})});
+ sc.push({k:'how'});sc.push({k:'end'});return sc}
+function tjVideo(i,startAt){tjCancel();var r=TJ[i],sc=tjScenes(i),cur0=startAt||0,paused=false;
+ var h='<div class="tjvid"><div class="tjstage" id="tjStage"></div><div class="tjprog"><i id="tjPr"></i></div><div class="tjctl"><button class="btn sm ghost" id="tjVp" title="السابق">⏮</button><button class="btn sm" id="tjVg">⏸ إيقاف مؤقت</button><button class="btn sm ghost" id="tjVn" title="التالي">⏭</button><button class="btn sm ghost" id="tjVm">'+(S.set.tjMute?'🔇 الشرح صامت':'🔊 الشرح مسموع')+'</button></div><p class="small muted">مشاهد الدرس تتحرك وحدها: شرح مسموع، ثم رسم متحرك، ثم كل مثال بصوت '+esc(rc()[0])+' مع وقفة لتردّدي بعده. '+(tjVoices().length?'':'(لا يوجد صوت عربي على الجهاز، فيظهر الشرح مكتوبًا ويتقدّم وحده.)')+'</p></div>';
+ spOpen('🎬 '+esc(r.t),h,function(L){var st=$('#tjStage',L),k=cur0;
+  function show(n){tjCancel();k=Math.max(0,Math.min(sc.length-1,n));var tok=TJX.tok,s=sc[k];$('#tjPr',L).style.width=Math.round((k+1)/sc.length*100)+'%';
+   var html='',say='',after=null;
+   if(s.k==='title'){html='<div class="tjs tjs-t"><div class="tjbig">📗</div><h2>'+esc(r.t)+'</h2><div>تجويد قالون · الدرس '+arN(i+1)+'</div><div class="tjgoal">🎯 '+esc(r.g)+'</div></div>';say=r.t+'. '+r.g}
+   else if(s.k==='text'){html='<div class="tjs tjs-x"><div class="tjcap">'+s.h+'</div></div>';say=plain(s.h)}
+   else if(s.k==='anim'){html='<div class="tjs">'+tjAnim(tjAnimKind(i))+'</div>';say=r.how[0]}
+   else if(s.k==='dia'){html='<div class="tjs tjs-d">'+tjDia(r.d)+'</div>';say='الخلاصة في هذا الرسم.';after=function(){var dots=$$('.tjdots i',st);dots.forEach(function(x){x.classList.add('off')});
+     var rows=$$('.tjmr',st),ri=0;(function row(){if(tok!==TJX.tok||ri>=rows.length)return;var ds=$$('.tjdots i',rows[ri]),di=0;(function dot(){if(tok!==TJX.tok)return;if(di>=ds.length||!(ds[di].classList.contains('f')||ds[di].classList.contains('h'))){ri++;setTimeout(row,500);return}ds[di].classList.remove('off');tjClick(di===0);di++;setTimeout(dot,520)})()})();
+     $$('.tjb',st).forEach(function(b,j){b.style.animationDelay=(0.5+j*0.7)+'s';b.classList.add('pop')})}}
+   else if(s.k==='ex'){var x=r.e[s.j],bb=/^b:/.test(x[0]);html='<div class="tjs tjs-e"><div class="qtext">'+(bb?'أعوذ بالله من الشيطان الرجيم · '+esc(QMETA.basmala):tjAyahHTML(x[0],x[1],x[2]))+'</div><div class="tjnote">'+esc(x[3]||'')+'</div><div class="tjturn" id="tjTurn"></div></div>';say=x[3]||''}
+   else if(s.k==='how'){html='<div class="tjs tjs-x"><b>👄 كيف تنطقين؟</b><ol>'+r.how.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>';say=r.how.join('. ')}
+   else if(s.k==='end'){html='<div class="tjs tjs-t"><div class="tjbig">🌟</div><h2>أحسنتِ</h2><div>الآن: حلقة التلقين ثم الاختبار.</div><div class="row" style="justify-content:center;margin-top:.8rem"><button class="btn" id="tjEndT">🗣 حلقة التلقين</button><button class="btn ghost" id="tjEndL">📖 صفحة الدرس والاختبار</button></div></div>';say='أحسنت. انتقلي الآن إلى حلقة التلقين ثم الاختبار.'}
+   st.innerHTML=html;if(after)after();
+   if(s.k==='end'){$('#tjEndT',L).onclick=function(){tjTalqeen(i)};$('#tjEndL',L).onclick=function(){tjLesson(i)}}
+   if(paused)return;
+   var p=tjSay(say,tok);
+   if(s.k==='ex'){var x=r.e[s.j],turn=$('#tjTurn',st);p=p.then(function(){if(tok!==TJX.tok)throw 'x';turn.textContent='🎧 استمعي…';$$('.tjw',st).forEach(function(w){w.classList.add('pulse')});return tjSeg(x[0],tok)}).then(function(ms){if(/^b:/.test(x[0]))return;turn.textContent='🗣 دورك: ردّدي الآن';turn.classList.add('go');return tjWait(Math.min(12000,ms*1.15+600),tok)},function(e){if(e==='x')throw e;turn.textContent='(صوت هذه الآية غير محفوظ على الجهاز بعد. اقرئيها أنتِ الآن)';return tjWait(5000,tok)})}
+   else if(s.k==='dia')p=p.then(function(){return tjWait(4500,tok)});
+   else if(s.k==='anim')p=p.then(function(){return tjWait(2500,tok)});
+   p.then(function(){if(tok===TJX.tok&&!paused&&k<sc.length-1)tjWait(700,tok).then(function(){show(k+1)},function(){})},function(){})}
+  $('#tjVp',L).onclick=function(){show(k-1)};$('#tjVn',L).onclick=function(){show(k+1)};
+  $('#tjVg',L).onclick=function(){paused=!paused;this.textContent=paused?'▶ متابعة':'⏸ إيقاف مؤقت';if(paused)tjCancel();else show(k)};
+  $('#tjVm',L).onclick=function(){S.set.tjMute=!S.set.tjMute;save();this.textContent=S.set.tjMute?'🔇 الشرح صامت':'🔊 الشرح مسموع';show(k)};
+  var cl=$('#spClose',L),oc=cl.onclick;cl.onclick=function(){tjCancel();oc()};
+  show(k)})}
+// ---- 🗣 حلقة التلقين ----
+function tjTalqeen(i){tjCancel();var r=TJ[i],ex=r.e.filter(function(x){return !/^b:/.test(x[0])}),rep=2,recOn=false,j=0;
+ var h='<div class="card lhead" style="--tc:var(--c-quran)"><h2>🗣 حلقة التلقين</h2><div class="small">'+esc(r.t)+'</div><p class="small">الطريقة كما في الحلقة: يقرأ الشيخ، ثم تقرئين بعده، ثم تسمعين نفسك وتقارنين. كرّري حتى يطابق نطقك نطقه.</p><div class="row"><label class="small">التكرار <select id="tqRep"><option value="1">مرة</option><option value="2" selected>مرتان</option><option value="3">3 مرات</option></select></label><label class="small"><input type="checkbox" id="tqRec"> 🎙 سجّلي صوتي وقت دوري</label></div></div><div id="tqBox"></div>';
+ spOpen('🗣 التلقين: '+esc(r.t),h,function(L){var box=$('#tqBox',L);$('#tqRep',L).onchange=function(){rep=+this.value};$('#tqRec',L).onchange=function(){recOn=this.checked};
+  function draw(){var x=ex[j];box.innerHTML='<div class="card tjex"><div class="small muted">المثال '+arN(j+1)+' من '+arN(ex.length)+' · '+SN[+x[0].split(':')[0]]+' '+arN(+x[0].split(':')[1])+'</div><div class="qtext">'+tjAyahHTML(x[0],x[1],x[2])+'</div><div class="tjnote">'+esc(x[3]||'')+'</div><div class="tjturn" id="tqSt">اضغطي «ابدئي»</div><div id="tqMine"></div><div class="row" style="justify-content:center;margin-top:.5rem"><button class="btn" id="tqGo">▶ ابدئي</button><button class="btn ghost" id="tqOk">✓ أتقنتُه</button><button class="btn ghost" id="tqAg">↻ أعيدي</button></div><div class="row" style="justify-content:space-between;margin-top:.4rem"><button class="btn sm ghost" id="tqPrev" '+(j?'':'disabled')+'>→ السابق</button><span class="small">'+(S.tjT[x[0]]?'✓ أتقنتِه سابقًا':'')+'</span><button class="btn sm ghost" id="tqNext" '+(j<ex.length-1?'':'disabled')+'>التالي ←</button></div></div>';
+   $('#tqGo',box).onclick=run;$('#tqAg',box).onclick=run;$('#tqPrev',box).onclick=function(){tjCancel();j--;draw()};$('#tqNext',box).onclick=function(){tjCancel();j++;draw()};
+   $('#tqOk',box).onclick=function(){S.tjT[x[0]]=1;save();toast('بارك الله فيك');tjCancel();if(j<ex.length-1){j++;draw()}else{box.innerHTML='<div class="card"><b>🌟 أنهيتِ حلقة التلقين لهذا الدرس.</b><div class="row" style="margin-top:.5rem"><button class="btn" id="tqL">📖 إلى الاختبار</button></div></div>';$('#tqL',box).onclick=function(){tjLesson(i)}}}}
+  function run(){tjCancel();var tok=TJX.tok,x=ex[j],stt=$('#tqSt',box),n=0;$('#tqMine',box).innerHTML='';
+   (function loop(){if(tok!==TJX.tok)return;if(n>=rep){stt.textContent='انتهت الجولة. هل أتقنتِه؟';stt.classList.remove('go');return}n++;
+    stt.classList.remove('go');stt.textContent='🎧 الشيخ يقرأ ('+arN(n)+' من '+arN(rep)+')';$$('.tjw',box).forEach(function(w){w.classList.add('pulse')});
+    tjSeg(x[0],tok).then(function(ms){stt.textContent='🗣 دورك: اقرئي الآن';stt.classList.add('go');var dur=Math.min(15000,ms*1.3+800);
+     if(recOn&&n===rep)return tjRecFor(dur,tok).then(function(url){if(!url)return;$('#tqMine',box).innerHTML='<div class="small">صوتك، ثم صوت الشيخ للمقارنة:</div><audio controls src="'+url+'"></audio>';stt.textContent='🎧 استمعي لنفسك…';var a=$('#tqMine audio',box);return new Promise(function(res){a.onended=res;a.play().catch(res)}).then(function(){if(tok!==TJX.tok)throw 'x';stt.textContent='🎧 والآن الشيخ مرة أخرى للمقارنة';return tjSeg(x[0],tok)})});
+     return tjWait(dur,tok)}).then(loop,function(e){if(e!=='x'){stt.textContent='صوت هذه السورة غير محفوظ بعد. اتصلي بالإنترنت مرة، أو احفظي صوت الأمثلة من صفحة الدورة.'}})})()}
+  draw();var cl=$('#spClose',L),oc=cl.onclick;cl.onclick=function(){tjCancel();oc()}})}
+function tjRecFor(ms,tok){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast('التسجيل غير متاح هنا. استعمليه من التطبيق المثبت أو المتصفح');return tjWait(ms,tok).then(function(){return null})}
+ return navigator.mediaDevices.getUserMedia({audio:true}).then(function(stm){return new Promise(function(res){var ch=[],mt='';['audio/mp4','audio/webm;codecs=opus','audio/webm'].some(function(t){if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)){mt=t;return true}});
+  var R=TJX.rec=new MediaRecorder(stm,mt?{mimeType:mt}:undefined);R.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};R.onstop=function(){stm.getTracks().forEach(function(t){t.stop()});res(ch.length?URL.createObjectURL(new Blob(ch,{type:R.mimeType||mt||'audio/mp4'})):null)};R.start();setTimeout(function(){try{if(R.state==='recording')R.stop()}catch(e){}},ms)})},function(){toast('اسمحي للتطبيق باستعمال الميكروفون');return null})}
+// ---- 🎯 لعبة: ميّزي الحكم ----
+function tjGame(){tjCancel();var pool=[];TJ.forEach(function(r,i){if(i===0||i===20)return;r.e.forEach(function(x){if(!/^b:/.test(x[0])&&x[1])pool.push([i,x])})});
+ var q=0,score=0,N=10,streak=0;
+ spOpen('🎯 ميّزي الحكم',' <div class="card lhead" style="--tc:var(--c-quran)"><h2>🎯 ميّزي الحكم</h2><p class="small">تظهر كلمة ملوّنة من مصحف قالون، فاختاري الدرس الذي يشرح حكمها. 10 أسئلة. أفضل نتيجة لك: '+arN(S.tjG.best)+' من 10.</p></div><div id="tgBox"></div>',function(L){var box=$('#tgBox',L);
+  function next(){if(q>=N){var best=score>S.tjG.best;if(best)S.tjG.best=score;S.tjG.n++;save();box.innerHTML='<div class="card" style="text-align:center"><div class="tjbig">'+(score>=8?'🏆':score>=5?'👏':'💪')+'</div><h2>'+arN(score)+' من '+arN(N)+'</h2><p>'+(best?'رقم قياسي جديد! ':'')+(score>=8?'تمييزك ممتاز.':'راجعي الدروس التي أخطأتِ فيها ثم العبي مرة أخرى.')+'</p><button class="btn" id="tgAg">↻ جولة جديدة</button></div>';$('#tgAg',box).onclick=tjGame;return}
+   var it=pool[Math.floor(Math.random()*pool.length)],ans=it[0],opts=[ans];while(opts.length<4){var o=1+Math.floor(Math.random()*19);if(opts.indexOf(o)<0)opts.push(o)}opts.sort(function(){return Math.random()-0.5});
+   box.innerHTML='<div class="card tjex"><div class="small muted">السؤال '+arN(q+1)+' من '+arN(N)+(streak>=3?' · 🔥 '+arN(streak)+' متتالية':'')+'</div><div class="qtext">'+tjAyahHTML(it[1][0],it[1][1],it[1][2])+'</div><div class="tgopts">'+opts.map(function(o){return '<button class="chip" data-g="'+o+'">'+esc(TJ[o].t)+'</button>'}).join('')+'</div><div id="tgFb" class="small"></div></div>';
+   $$('[data-g]',box).forEach(function(b){b.onclick=function(){if(box.dataset.lock)return;box.dataset.lock=1;var ok=+b.dataset.g===ans;if(ok){score++;streak++;tjClick(true)}else streak=0;b.style.background=ok?'var(--ok)':'var(--bad)';b.style.color='#fff';if(!ok){var c=$('[data-g="'+ans+'"]',box);c.style.background='var(--ok)';c.style.color='#fff'}
+    $('#tgFb',box).innerHTML=(ok?'✓ صحيح. ':'✗ ')+esc(it[1][3]||'')+' <button class="btn sm ghost" id="tgPl">▶ استمعي</button> <button class="btn sm" id="tgNx">التالي ←</button>';$('#tgPl',box).onclick=function(){tjPlay(it[1][0],this,1)};$('#tgNx',box).onclick=function(){tjStop();delete box.dataset.lock;q++;next()}}})}
+  next()})}
+// ---- ⏱ عدّاد الحركات ----
+function tjMetro(){tjCancel();var bpm=S.set.tjBpm||100;
+ spOpen('⏱ عدّاد الحركات','<div class="card lhead" style="--tc:var(--c-quran)"><h2>⏱ عدّاد الحركات</h2><p class="small">تدرّبي على مقادير المد بالإيقاع: كل نقرة حركة. مدّي الصوت مع النقرات ثم توقفي عند آخرها. اختاري سرعة تلاوتك.</p></div><div class="card" style="text-align:center"><div class="tjmdots" id="tmD"></div><div class="row" style="justify-content:center;margin-top:.8rem">'+[[2,'حركتان: طبيعي، بدل، قصر المنفصل'],[4,'4: المتصل لقالون، توسط المنفصل'],[6,'6: اللازم']].map(function(x){return '<button class="btn" data-m="'+x[0]+'">'+arN(x[0])+'</button>'}).join('')+'</div><p class="small" id="tmL" style="min-height:1.5em"></p><label class="small">السرعة: <select id="tmS"><option value="70">تحقيق (بطيء)</option><option value="100">تدوير (متوسط)</option><option value="130">حدر (سريع)</option></select></label></div>'+
+ '<div class="card"><b>تمرين تطبيقي</b><ol class="guide"><li>اضغطي ٢ واقرئي «قالوا» مع النقرتين.</li><li>اضغطي ٤ واقرئي «جاءَ» (متصل لقالون).</li><li>اضغطي ٦ واقرئي «الضآلّين».</li><li>اقرئي «إنّا أعطيناك» بالقصر (٢)، ثم بالتوسط (٤)، والتزمي وجهًا واحدًا.</li></ol></div>',function(L){$('#tmS',L).value=String(bpm);$('#tmS',L).onchange=function(){bpm=+this.value;S.set.tjBpm=bpm;save()};
+  var lbl={2:'حركتان: الطبيعي والبدل وقصر المنفصل',4:'4 حركات: المتصل لقالون، وتوسط المنفصل',6:'6 حركات: المد اللازم'};
+  $$('[data-m]',L).forEach(function(b){b.onclick=function(){tjCancel();var tok=TJX.tok,n=+b.dataset.m,d=$('#tmD',L);$('#tmL',L).textContent=lbl[n];d.innerHTML='';for(var i=0;i<n;i++)d.insertAdjacentHTML('beforeend','<i></i>');var dots=$$('i',d),c=0;
+   tjWait(400,tok).then(function(){(function tick(){if(tok!==TJX.tok||c>=n)return;dots[c].classList.add('on');tjClick(c===0);c++;setTimeout(tick,60000/bpm)})()},function(){})}})})}
 
 })();
 
