@@ -4151,7 +4151,7 @@ function spBrush(){var kids=S.set.kids||['الطفل الأول','الطفل ا�
 // ---------- لوحة اللمسات في «اليوم» ----------
 function spHub(){return '<div class="card sphub"><b>✨ ركني الخاص</b><div class="tbgrid" style="margin-top:.5rem">'+
  [['journey','🗺️','رحلتي وشهاداتي',spMonthStat(Math.min(11,Math.floor(Math.max(0,studyIdx(nextStudy(TODAY)))/20))).p+'% من هذا الشهر'],['ready','🩺','جاهزيتي للعيادة',S.readyHist.length?'آخر تقييم '+S.readyHist[S.readyHist.length-1].v+'%':'قيّمي نفسك أول مرة'],['talk','🗣️','محادثات العيادة','إنجليزية مع مرضى'],['brush','🪥','تفريش الأطفال','مؤقت دقيقتين ونجوم']].map(function(x){return '<button class="tbbtn" data-sp="'+x[0]+'"><span class="e">'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></button>'}).join('')+
- '</div><div class="small muted" style="margin-top:.4rem">🏅 أوسمتك: '+Object.keys(S.badges).length+' من '+SP_BADGES.length+'</div></div>'}
+ '</div><div class="small muted" style="margin-top:.4rem">🏅 أوسمتك: '+Object.keys(S.badges).length+' من '+SP_BADGES.length+'</div><a class="btn ghost sm" style="margin-top:.5rem;width:100%" href="https://bibokab-byte.github.io/mansoomati/bayt/" target="_blank" rel="noopener">🏡 بيتنا: مساحتنا المشتركة وليلة العائلة</a></div>'}
 function spBind(el){$$('[data-sp]',el).forEach(function(b){b.onclick=function(){({journey:spJourney,ready:spReady,talk:spTalk,brush:spBrush})[b.dataset.sp]()}})}
 var _spRT=rToday;rToday=function(){_spRT();var el=$('#v-today');try{spCheckBadges()}catch(e){}
  var hero=$('.hero',el);if(hero)hero.insertAdjacentHTML('afterend',spHub());

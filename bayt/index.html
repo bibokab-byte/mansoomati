@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6f5e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بيتنا">
+<meta name="robots" content="noindex">
+<title>بيتنا</title>
+<style>
+:root{--fs:18px;--bg:#f6f2ea;--card:#fffdf9;--soft:#efe8dc;--ink:#2a2a26;--muted:#6b675e;--line:#e3dacb;--acc:#2f6f5e;--acc2:#c07a2c;--w:#b0567a;--h:#2f5f8f;--ok:#2f7d4f;--bad:#b4473b;--r:18px;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(80,60,20,.07)}
+[data-theme=dark]{--bg:#161a19;--card:#1f2523;--soft:#29302e;--ink:#ebe7df;--muted:#a9a59b;--line:#38403d;--acc:#6dbba3;--acc2:#e0a45e;--w:#e48fb0;--h:#8fb6e4;--ok:#6cc08e;--bad:#e3897d;--sh:none}
+*{box-sizing:border-box}html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,sans-serif;line-height:1.8;padding-bottom:90px}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.5rem;padding:.45rem .8rem}
+header h1{font-size:1.1rem;margin:0;flex:1;color:var(--acc)}
+header button{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-width:42px;height:40px;font:inherit;cursor:pointer}
+#syncDot{font-size:.75rem;color:var(--muted)}
+main{max-width:880px;margin:0 auto;padding:1rem .9rem}
+nav#tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;padding:.2rem .1rem calc(.2rem + env(safe-area-inset-bottom))}
+nav#tabs button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:.68rem;display:flex;flex-direction:column;align-items:center;padding:.3rem 0;cursor:pointer;border-radius:12px}
+nav#tabs button span{font-size:1.3rem;line-height:1.3}
+nav#tabs button[aria-current=true]{color:var(--acc);background:var(--soft);font-weight:700}
+h2{font-size:1.3rem;margin:.3rem 0 .7rem}h3{font-size:1.08rem;margin:1rem 0 .4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;margin:.8rem 0;box-shadow:var(--sh)}
+.muted{color:var(--muted)}.small{font-size:.86rem}.tiny{font-size:.76rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;background:var(--acc);color:#fff;border:0;border-radius:14px;padding:.5rem 1rem;font:inherit;font-weight:700;cursor:pointer;min-height:44px;text-decoration:none}
+[data-theme=dark] .btn{color:#10201b}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.sm{min-height:36px;padding:.25rem .75rem;font-size:.86rem}.btn.warm{background:var(--acc2)}
+.btn.full{width:100%}.btn:disabled{opacity:.45;cursor:default}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;width:100%;min-height:44px}
+textarea{min-height:84px;resize:vertical;line-height:1.7}
+label.f{display:block;margin:.55rem 0}label.f>span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.15rem}
+.chips{display:flex;gap:.35rem;flex-wrap:wrap;margin:.4rem 0}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:.15rem .7rem;font-size:.82rem;cursor:pointer;color:var(--ink);font-family:inherit}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+[data-theme=dark] .chip.on{color:#10201b}
+.tag{display:inline-block;border-radius:999px;padding:0 .55rem;font-size:.75rem;background:var(--soft);border:1px solid var(--line)}
+.tag.w{color:var(--w);border-color:var(--w)}.tag.h{color:var(--h);border-color:var(--h)}.tag.b{color:var(--acc);border-color:var(--acc)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.9rem;text-align:center;cursor:pointer;box-shadow:var(--sh);font:inherit;color:var(--ink)}
+.tile b{display:block;font-size:2rem;line-height:1.3}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .6s}
+.op{border-radius:14px;padding:.6rem .8rem;margin:.4rem 0;border:1px dashed var(--line)}
+.op.w{border-color:var(--w)}.op.h{border-color:var(--h)}
+.blur{filter:blur(6px);user-select:none}
+.st{font-size:.75rem;font-weight:700;border-radius:8px;padding:0 .45rem}
+.st.new{background:#f1e4c8;color:#7a5512}.st.talk{background:#d9e9f5;color:#24527a}.st.done{background:#d8eedf;color:#24613b}.st.later{background:#eee;color:#666}
+[data-theme=dark] .st{filter:brightness(.85)}
+.item{border-bottom:1px solid var(--line);padding:.55rem 0}.item:last-child{border-bottom:0}
+.chk{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.chk input{width:24px;min-height:24px;height:24px;margin-top:.2rem;flex:none;accent-color:var(--acc)}
+.chk.ok b{text-decoration:line-through;color:var(--muted)}.chk .late{color:var(--bad)}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;display:none;align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+#sheet>div{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:1rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom))}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:.5rem 1rem;border-radius:12px;z-index:60;opacity:0;transition:.3s;pointer-events:none;font-size:.9rem;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.hero{background:linear-gradient(135deg,#e7f1ea,#f7ead6);border:0}
+[data-theme=dark] .hero{background:linear-gradient(135deg,#21302b,#33291c)}
+.tree svg{width:100%;max-height:330px;display:block}
+.sway{animation:sway 6s ease-in-out infinite;transform-origin:150px 235px}
+@keyframes sway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+.leaf{animation:pop .5s both}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.bird{animation:fly 9s ease-in-out infinite}@keyframes fly{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-6px)}}
+.flower{cursor:pointer}
+.ring{width:90px;height:90px}
+.q{font-size:1.35rem;font-weight:700;line-height:1.7;margin:.6rem 0}
+.opt{display:block;width:100%;text-align:start;margin:.45rem 0;font-size:1.1rem;min-height:56px;border-radius:16px}
+.opt.right{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}
+.opt.wrong{background:var(--bad)!important;color:#fff!important}
+.teamBar{display:flex;gap:.4rem;flex-wrap:wrap}
+.team{flex:1;min-width:110px;border-radius:14px;padding:.4rem .6rem;color:#fff;text-align:center;font-weight:700;opacity:.55;transition:.3s}
+.team.cur{opacity:1;transform:scale(1.05);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.timer{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:.5rem 0}.timer i{display:block;height:100%;background:var(--acc2);transition:width 1s linear}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+.slide{min-height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center;border-radius:24px;padding:1.5rem;font-size:1.3rem;transition:.4s}
+.poster{background:#fffaf0;color:#2a2a26;border:10px double #c07a2c;border-radius:20px;padding:1.6rem 1.4rem;text-align:center}
+.poster h2{font-size:1.8rem;color:#2f6f5e;margin:.2rem 0}
+.poster ol{text-align:start;font-size:1.08rem;line-height:2.1}
+.sign{display:flex;justify-content:space-around;flex-wrap:wrap;margin-top:1.2rem;gap:.8rem}
+.sign div{min-width:90px;border-top:1px solid #999;padding-top:.2rem;font-size:.9rem}
+.jar svg{width:220px;max-width:70vw;display:block;margin:auto}
+.paper{animation:drop .8s cubic-bezier(.3,1.4,.6,1) both}@keyframes drop{from{transform:translateY(-160px)}to{transform:none}}
+.pill{display:inline-block;background:var(--soft);border-radius:10px;padding:.05rem .5rem;margin:.1rem;font-size:.82rem}
+#printOnly{display:none}@media print{body>*{display:none!important}body>#printOnly{display:block!important;padding:1cm}body{background:#fff;padding:0}.noprint{display:none!important}}
+.big{font-size:2.2rem;font-weight:800;color:var(--acc)}
+a{color:var(--acc)}
+.lock{background:var(--soft);border-radius:14px;padding:.6rem .8rem;font-size:.85rem}
+</style>
+</head>
+<body>
+<header><h1 id="hdr">🏡 بيتنا</h1><span id="syncDot"></span><button data-act="settings" aria-label="الإعدادات">⚙️</button></header>
+<main id="main"></main>
+<nav id="tabs"></nav>
+<div id="sheet"><div id="sheetIn"></div></div>
+<div id="toast"></div>
+<canvas id="confetti"></canvas>
+<script>
+(function(){
+"use strict";
+// ================= الحالة =================
+var KEY='bayt-data',CFGK='bayt-cfg',COLS=['agenda','meet','ctask','cdoc','money','save','goal','knote','date','mem','charter','game'];
+function blank(){var c={};COLS.forEach(function(k){c[k]={}});return {v:1,p:{w:'',h:'',kids:[],cur:'د.ل',meetDay:5,meetTime:'بعد العصر',u:0},c:c}}
+var S=(function(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.c){COLS.forEach(function(k){if(!d.c[k])d.c[k]={}});return d}}catch(e){}return null})();
+var CFG=(function(){try{return JSON.parse(localStorage.getItem(CFGK)||'{}')}catch(e){return {}}})();
+var UI={tab:'home',ca:'tasks',agf:'open',month:'',fsz:+(localStorage.getItem('bayt-fs')||18)};
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('تعذّر الحفظ على الجهاز')}}
+function saveCfg(){try{localStorage.setItem(CFGK,JSON.stringify(CFG))}catch(e){}}
+function save(){persist();syncLater()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function ME(){return CFG.me||'w'}function OT(){return ME()==='w'?'h':'w'}
+function T(f,m){return ME()==='w'?f:m}
+function nm(k){if(!S)return '';if(k==='b')return 'معًا';if(k==='f')return 'الأسرة';if(k==='w')return S.p.w||'الزوجة';if(k==='h')return S.p.h||'الزوج';if(k&&k[0]==='k')return S.p.kids[+k.slice(1)]||'الطفل';return ''}
+function members(){var m=[{k:'w',n:nm('w')},{k:'h',n:nm('h')}];(S.p.kids||[]).forEach(function(n,i){m.push({k:'k'+i,n:n})});return m}
+function kidsTxt(){var k=S.p.kids||[];return k.length?k.join(' و'):'الأطفال'}
+function col(n){var o=S.c[n]||{};return Object.keys(o).map(function(id){var r=o[id];r.id=id;return r}).filter(function(r){return !r.x})}
+function put(n,id,rec){var o=JSON.parse(JSON.stringify(rec));delete o.id;o.u=Date.now();o.by=ME();S.c[n][id]=o;save();return id}
+function patch(n,id,f){var r=S.c[n][id]||{};for(var k in f)r[k]=f[k];r.u=Date.now();S.c[n][id]=r;save()}
+function del(n,id){S.c[n][id]={x:1,u:Date.now()};save()}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function iso(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var TODAY=iso();
+function fd(s,o){if(!s)return '';var d=new Date(s+'T12:00:00');try{return d.toLocaleDateString('ar-LY',o||{weekday:'long',day:'numeric',month:'long'})}catch(e){return s}}
+function fdy(s){return fd(s,{day:'numeric',month:'long',year:'numeric'})}
+function hijri(d){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d||new Date())}catch(e){return ''}}
+function days(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)}
+function addDays(s,n){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)}
+function money(n){return (Math.round(+n||0)).toLocaleString('en-US')}
+var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2600)}
+function copy(s,msg){function fb(){window.prompt('انسخ:',s)}try{navigator.clipboard.writeText(s).then(function(){toast(msg||'نُسخ ✓')},fb)}catch(e){fb()}}
+function shareTxt(s,title){if(navigator.share)navigator.share({title:title||'بيتنا',text:s}).catch(function(){});else copy(s)}
+
+// ================= الأصوات والاحتفال =================
+var AC=null;function beep(f,d,type,vol,delay){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(delay||0);o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function sGood(){beep(660,.15,'triangle');beep(880,.18,'triangle',.15,.12);beep(1320,.3,'triangle',.12,.24)}
+function sBad(){beep(220,.25,'sawtooth',.08);beep(180,.35,'sawtooth',.08,.18)}
+function sTick(){beep(1000,.05,'square',.04)}
+function sFan(){[523,659,784,1047,784,1047].forEach(function(f,i){beep(f,.25,'triangle',.14,i*.14)})}
+function confetti(n){var c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;var P=[],cols=['#2f6f5e','#c07a2c','#e48fb0','#8fb6e4','#f2c14e','#6cc08e'];for(var i=0;i<(n||160);i++)P.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6.28,s:5+Math.random()*6,c:cols[i%cols.length]});var t0=Date.now();(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(Date.now()-t0<4200)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+
+// ================= التشفير =================
+function b64(u){u=new Uint8Array(u);var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
+function deriveRaw(pass,salt){var e=new TextEncoder();return crypto.subtle.importKey('raw',e.encode(pass.normalize('NFC').trim()),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode('bayt:'+salt),iterations:210000,hash:'SHA-256'},k,256)}).then(function(b){return b64(b)})}
+function aes(raw){return crypto.subtle.importKey('raw',unb64(raw),'AES-GCM',false,['encrypt','decrypt'])}
+function encW(raw,obj){var iv=crypto.getRandomValues(new Uint8Array(12));return aes(raw).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(obj)))}).then(function(ct){return {iv:b64(iv),ct:b64(ct)}})}
+function decW(raw,o){return aes(raw).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},k,unb64(o.ct))}).then(function(b){return JSON.parse(new TextDecoder().decode(b))})}
+
+// ================= المزامنة (Gist سري مشفّر) =================
+var GH='https://api.github.com',GF='bayt.json',GD='بيتنا: مساحة مشتركة (مشفّرة)';
+var TOKEN_URL='https://github.com/settings/tokens/new?scopes=gist&description=bayt-shared';
+function gh(path,opt){opt=opt||{};opt.headers={'Authorization':'Bearer '+CFG.tok,'Accept':'application/vnd.github+json'};if(opt.body)opt.headers['Content-Type']='application/json';opt.cache='no-store';return fetch(GH+path,opt).then(function(r){if(r.status===401)throw 'auth';if(r.status===403||r.status===404)throw 'perm';if(!r.ok)throw 'net';return r.json()})}
+function merge(L,R){var out=JSON.parse(JSON.stringify(L)),ch=false;COLS.forEach(function(c){var rc=(R.c||{})[c]||{};out.c[c]=out.c[c]||{};Object.keys(rc).forEach(function(id){var l=out.c[c][id],r=rc[id];if(!l||(r.u||0)>(l.u||0)){if(JSON.stringify(l)!==JSON.stringify(r)){out.c[c][id]=JSON.parse(JSON.stringify(r));ch=true}}})});if(R.p&&(R.p.u||0)>(out.p.u||0)){out.p=JSON.parse(JSON.stringify(R.p));ch=true}return {s:out,changed:ch}}
+var SY={busy:false,tm:null,msg:''};
+function dot(m){SY.msg=m;var d=$('#syncDot');if(d)d.textContent=m;var e=$('#syMsg');if(e)e.textContent=m}
+function syncLater(){if(!CFG.tok)return;clearTimeout(SY.tm);SY.tm=setTimeout(function(){sync(true)},4000)}
+function remote(){return gh('/gists/'+CFG.gid).then(function(g){var f=g.files&&g.files[GF];if(!f)throw 'perm';return f.truncated?fetch(f.raw_url,{cache:'no-store'}).then(function(r){return r.text()}):f.content}).then(function(t){var o=JSON.parse(t);if(!o.bayt)throw 'perm';if(!o.ct)return null;return decW(CFG.key,o).catch(function(){throw 'key'})})}
+function pushRemote(){return encW(CFG.key,S).then(function(w){var f={};f[GF]={content:JSON.stringify({bayt:1,salt:CFG.salt,iv:w.iv,ct:w.ct})};return gh('/gists/'+CFG.gid,{method:'PATCH',body:JSON.stringify({files:f})})})}
+function sync(quiet){if(!CFG.tok||!CFG.gid||!CFG.key||SY.busy||!S)return Promise.resolve();if(navigator.onLine===false){dot('دون إنترنت · محفوظ على الجهاز');return Promise.resolve()}
+ SY.busy=true;dot('⟳ مزامنة…');var got=false;
+ return remote().then(function(R){if(R){var m=merge(S,R);if(m.changed){S=m.s;persist();got=true}var b=merge(R,S);if(!b.changed)return}return pushRemote()})
+ .then(function(){SY.busy=false;CFG.last=Date.now();saveCfg();dot('✓ متزامن');if(got){softRender();if(!quiet)toast('وصلت تحديثات من '+nm(OT())+' 💌')}},function(e){SY.busy=false;dot(e==='auth'?'⚠️ الرمز غير صالح':e==='key'?'⚠️ عبارة السر مختلفة':e==='perm'?'⚠️ لا صلاحية للملف المشترك':'تعذّرت المزامنة الآن')})}
+window.addEventListener('online',function(){sync()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')sync();else if(SY.tm){clearTimeout(SY.tm);sync(true)}});
+function typing(){var a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)}
+var pend=false;function softRender(){if(typing()||$('#sheet').classList.contains('on')||GAME.on){pend=true;return}render()}
+document.addEventListener('focusout',function(){if(pend)setTimeout(function(){if(!typing()&&!$('#sheet').classList.contains('on')&&!GAME.on){pend=false;render()}},300)});
+
+// ================= بذور كندا =================
+var CA_SEED=[
+['s1','2026-12-20','b','القرار','جلسة القرار المبدئي: هل كندا هدف جاد؟ متى تقريبًا؟ ومن المتقدم الرئيسي؟ اكتبا رأييكما أولًا في «نتشاور» ثم اجلسا.'],
+['s2','2026-12-31','b','الوثائق','تصوير كل الوثائق الأصلية للأسرة (جوازات، شهادات، زواج، ميلاد) وحفظها في مجلد واحد عند كليكما.'],
+['s3','2027-01-15','w','الوثائق','طلب كشف الدرجات الرسمي وشهادة التخرج والامتياز من الجامعة في السودان (أبطأ خطوة غالبًا).'],
+['s4','2027-01-15','h','الوثائق','طلب كشف الدرجات وشهادة التخرج الرسمية للزوج (للمعادلة ECA).'],
+['s5','2027-01-31','w','الخبرة','رسائل خبرة مفصلة من كل عيادة عملت فيها طبيبة: التواريخ والساعات والمهام والراتب، بختم وتوقيع.'],
+['s6','2027-01-31','h','الخبرة','رسالة خبرة مفصلة من العمل الحالي والسابق: المسمى والتواريخ والساعات والمهام والراتب. تفيد إن صار هو المتقدم الرئيسي.'],
+['s7','2027-02-15','h','اللغة','اختبار تحديد مستوى في الإنجليزية. درجة الزوج/الزوجة المرافق في IELTS تضيف للأسرة حتى 20 نقطة في Express Entry.'],
+['s8','2027-02-15','w','اللغة','اختبار IELTS تجريبي كامل في البيت لمعرفة المستوى الحقيقي.'],
+['s9','2027-03-15','b','الهجرة','معادلة الشهادتين ECA من WES (صلاحيتها 5 سنوات).'],
+['s10','2027-03-31','b','المال','فتح «صندوق كندا» وتحديد مبلغ شهري ثابت للادخار (هدف إثبات المدخرات لأسرة من 4 نحو 28,362 دولارًا كنديًا، ويتغير سنويًا).'],
+['s11','2027-04-01','b','القرار','قرار: هل تعمل الزوجة طبيبة أسنان 12 شهرًا قبل التقديم؟ هذا يفتح فئة الرعاية الصحية في Express Entry.'],
+['s12','2027-05-01','w','NDEB','فتح حساب NDEB وتقديم ملف التحقق من الوثائق (نحو 10 أسابيع).'],
+['s13','2027-06-30','b','اللغة','IELTS General Training لكليكما (الهدف للزوجة 7 في كل مهارة، وللزوج أعلى ما يمكن).'],
+['s14','2027-07-31','b','الأسرة','اختيار المدينة المفضلة معًا: السكن والمدارس والمساجد والجالية وفرص العمل لكليكما.'],
+['s15','2027-10-15','b','الهجرة','قرار تقديم ملف Express Entry الآن أو بعد تحسين الدرجات.'],
+['s16','2027-11-01','h','المال','بدء توثيق المدخرات بكشوف بنكية 6 أشهر متتالية.'],
+['s17','2028-01-31','b','الأطفال','تجهيز سجل التطعيمات وشهادات الميلاد مترجمة والسجل المدرسي للأطفال.'],
+['s18','2028-06-30','b','الهجرة','عند الدعوة: شهادات حسن السيرة من الشرطة والفحص الطبي لكل الأسرة خلال 60 يومًا.'],
+['s19','2028-12-31','b','الوصول','بعد الوصول: التأمين الصحي، المدرسة، إعانة الأطفال CCB، رقم SIN، السكن.']];
+var DOCS=[['pass','جواز سفر ساري','all'],['birth','شهادة ميلاد مترجمة','all'],['photo','صور شخصية بالمقاس','all'],['deg','الشهادة الجامعية + كشف الدرجات','ad'],['exp','رسائل الخبرة والعقود','ad'],['eca','تقرير معادلة ECA','ad'],['ielts','نتيجة IELTS','ad'],['police','شهادة حسن السيرة من الشرطة (عند الدعوة)','ad'],['vacc','سجل التطعيمات','kid'],['school','السجل المدرسي','kid'],['marr','عقد الزواج مترجمًا','fam'],['bank','كشوف بنكية 6 أشهر','fam']];
+var DST=['لم يبدأ','الأصل عندنا','مُصوّر','مترجم ومعتمد','جاهز ✓'];
+function seed(){var u=1;CA_SEED.forEach(function(x){if(!S.c.ctask[x[0]])S.c.ctask[x[0]]={d:x[1],who:x[2],cat:x[3],t:x[4],u:u,seed:1}});
+ if(!S.c.save.canada)S.c.save.canada={t:'🍁 صندوق كندا',target:28362,cur:'CAD',got:0,u:u};
+ if(!S.c.save.emerg)S.c.save.emerg={t:'🛟 صندوق الطوارئ',target:0,cur:'',got:0,u:u}}
+function docRows(){var R=[];var ppl=members().map(function(m){return m.k});DOCS.forEach(function(d){var who=d[2]==='all'?ppl:d[2]==='ad'?['w','h']:d[2]==='kid'?ppl.filter(function(k){return k[0]==='k'}):['f'];who.forEach(function(k){R.push({id:d[0]+'_'+k,t:d[1],who:k})})});return R}
+
+// ================= الشجرة =================
+function score(){var dec=col('agenda').filter(function(a){return a.st==='done'}).length,mt=col('meet').length,mem=col('mem').length,gd=col('goal').filter(function(g){return (g.p||0)>=100}).length,ct=col('ctask').filter(function(t){return t.done}).length,dc=Object.keys(S.c.cdoc).filter(function(k){return (S.c.cdoc[k].s||0)>=4}).length,ch=col('charter').length,gm=col('game').length;
+ return {s:dec*3+mt*4+mem+gd*5+ct*2+dc+Math.min(ch,10)+gm*2,dec:dec,mt:mt,mem:mem,gd:gd,ct:ct,gm:gm}}
+var LV=[[0,'بذرة'],[5,'نبتة'],[15,'شتلة'],[35,'شجرة صغيرة'],[70,'شجرة مورقة'],[120,'شجرة مثمرة'],[200,'شجرة طيبة وارفة']];
+function level(s){var i=0;LV.forEach(function(l,j){if(s>=l[0])i=j});return i}
+function rnd(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+function treeSVG(){var sc=score(),s=sc.s,lv=level(s),R=rnd(7),o='<svg viewBox="0 0 300 260" role="img" aria-label="شجرة بيتنا"><defs><radialGradient id="sky" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#fff7e0" stop-opacity=".9"/><stop offset="1" stop-color="#fff7e0" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="110" r="130" fill="url(#sky)"/><ellipse cx="150" cy="240" rx="120" ry="14" fill="#8db48a" opacity=".55"/><ellipse cx="150" cy="238" rx="70" ry="8" fill="#7a5a3a" opacity=".35"/>';
+ if(lv===0){o+='<ellipse cx="150" cy="232" rx="9" ry="6" fill="#8a5a2b"/><path d="M150 228 q-2 -14 6 -22" stroke="#4f8a4a" stroke-width="3" fill="none"/><ellipse cx="160" cy="205" rx="7" ry="4" fill="#6cb36a" transform="rotate(-30 160 205)"/></svg>';return o}
+ var depth=Math.min(6,lv+1),trunk=26+Math.min(1,s/200)*70,tips=[],br='';
+ (function b(x,y,len,a,d,w){var x2=x+len*Math.sin(a),y2=y-len*Math.cos(a);br+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+' L'+x2.toFixed(1)+' '+y2.toFixed(1)+'" stroke="#7a5230" stroke-width="'+w.toFixed(1)+'" stroke-linecap="round"/>';if(d>0){b(x2,y2,len*.74,a-.42-R()*.18,d-1,w*.68);b(x2,y2,len*.74,a+.4+R()*.18,d-1,w*.68);if(d>2&&R()>.5)b(x2,y2,len*.6,a+(R()-.5)*.3,d-2,w*.55)}else tips.push([x2,y2])})(150,236,trunk,0,depth,4+lv*2.2);
+ var nl=Math.min(260,8+s*2),leaves='',greens=['#5aa05a','#4f9150','#6cb36a','#78bf6e','#3f7f48'];
+ for(var i=0;i<nl;i++){var t=tips[i%tips.length],r=4+R()*7;leaves+='<circle class="leaf" style="animation-delay:'+(i*8)+'ms;transform-origin:'+t[0]+'px '+t[1]+'px" cx="'+(t[0]+(R()-.5)*30).toFixed(1)+'" cy="'+(t[1]+(R()-.5)*26).toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+greens[i%5]+'" opacity=".9"/>'}
+ var fl='',mm=Math.min(36,sc.mem);for(i=0;i<mm;i++){t=tips[(i*7+3)%tips.length];var fx=t[0]+(R()-.5)*26,fy=t[1]+(R()-.5)*20;fl+='<g class="flower" data-act="flower"><circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="4.2" fill="#f3a6c0"/><circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="1.6" fill="#fff3b0"/></g>'}
+ var fr='',nf=Math.min(30,sc.gd*2+sc.dec);for(i=0;i<nf;i++){t=tips[(i*5+1)%tips.length];fr+='<circle cx="'+(t[0]+(R()-.5)*22).toFixed(1)+'" cy="'+(t[1]+6+R()*8).toFixed(1)+'" r="4.6" fill="#f0a030" stroke="#c07a2c" stroke-width=".8"/>'}
+ var bd='',nb=Math.min(4,sc.mt);for(i=0;i<nb;i++){var bx=60+i*58+R()*20,by=30+R()*30;bd+='<path class="bird" style="animation-delay:'+i+'s" d="M'+bx+' '+by+' q6 -7 12 0 q6 -7 12 0" stroke="#4a4a4a" stroke-width="2" fill="none"/>'}
+ return o+'<g class="sway">'+br+leaves+fr+fl+'</g>'+bd+'</svg>'}
+
+// ================= التنقل =================
+var TABS=[['home','🏡','البيت'],['talk','🗣️','نتشاور'],['ca','🍁','كندا'],['money','💰','المال'],['fam','🎯','أسرتنا'],['gift','🎁','ليلة العائلة']];
+function nav(){$('#tabs').innerHTML=TABS.map(function(t){return '<button data-act="tab" data-v="'+t[0]+'" aria-current="'+(UI.tab===t[0])+'"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')}
+function go(v){UI.tab=v;render();window.scrollTo(0,0)}
+function render(){pend=false;applyTheme();if(!S){$('#tabs').style.display='none';$('#main').innerHTML=welcome();return}$('#tabs').style.display='';nav();$('#main').innerHTML=({home:vHome,talk:vTalk,ca:vCa,money:vMoney,fam:vFam,gift:vGift})[UI.tab]();if(UI.after){UI.after();UI.after=null}}
+function applyTheme(){var t=localStorage.getItem('bayt-theme')||'auto';var dk=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dk?'dark':'light';document.documentElement.style.setProperty('--fs',UI.fsz+'px')}
+
+// ================= الترحيب والإنشاء والانضمام =================
+function joinData(){var m=location.hash.match(/join=([\w-]+)/);if(!m)return null;try{return JSON.parse(unb64u(m[1]))}catch(e){return null}}
+function welcome(){var j=joinData();
+ var h='<div class="card hero" style="text-align:center"><div style="font-size:3rem">🏡🌱</div><h2>أهلًا بكما في «بيتنا»</h2><p>مساحة مشتركة بين الزوجين: نتشاور، نقرر، نخطط لكندا، نرتب المال والأهداف، ونزرع معًا شجرة بيتنا.</p></div>';
+ if(j)return h+'<div class="card"><h3>💌 وصلتك دعوة إلى بيتكما المشترك</h3><p class="small">اكتب عبارة السر التي أخبرك بها شريكك (ليست في الرابط، فالرابط وحده لا يفتح شيئًا).</p><label class="f"><span>عبارة السر</span><input id="jPass" type="password" autocomplete="off"></label><div class="row" id="jMe"><span class="small">أنا:</span><button class="chip" data-act="pickMe" data-k="h">الزوج</button><button class="chip" data-act="pickMe" data-k="w">الزوجة</button></div><button class="btn full" data-act="join" style="margin-top:.8rem">ادخل بيتنا</button><p class="small muted" id="jMsg"></p></div>';
+ return h+'<div class="card"><h3>إنشاء بيتنا (مرة واحدة من جهاز أحدكما)</h3><div class="row" id="jMe"><span class="small">أنا:</span><button class="chip" data-act="pickMe" data-k="w">الزوجة</button><button class="chip" data-act="pickMe" data-k="h">الزوج</button></div><div class="grid2"><label class="f"><span>اسم الزوجة</span><input id="nW"></label><label class="f"><span>اسم الزوج</span><input id="nH"></label></div><label class="f"><span>أسماء الأطفال (افصلي بينها بفاصلة)</span><input id="nK" placeholder="مثال: الأول، الثاني"></label><label class="f"><span>عبارة سر مشتركة (8 أحرف على الأقل، والأفضل 3 كلمات لا يعرفها غيركما)</span><input id="nP" type="password" autocomplete="new-password"></label><label class="f"><span>أعيدي كتابة العبارة</span><input id="nP2" type="password" autocomplete="new-password"></label><div class="lock">🔒 عبارة السر لا تُرفع إلى أي مكان. بها تُشفَّر بيانات بيتكما قبل أن تغادر الجهاز، فلا يقرؤها أحد غيركما. احفظاها جيدًا: إن ضاعت لا يمكن استرجاع النسخة المشتركة.</div><button class="btn full" data-act="create" style="margin-top:.8rem">ازرعا البذرة 🌱</button><p class="small muted" id="jMsg"></p></div>'}
+var PICK=null;
+var A={}; // الأفعال
+A.pickMe=function(e){PICK=e.dataset.k;$$('#jMe .chip').forEach(function(c){c.classList.toggle('on',c===e)})};
+A.create=function(){var p=$('#nP').value,p2=$('#nP2').value,w=$('#nW').value.trim(),hh=$('#nH').value.trim();
+ if(!PICK)return $('#jMsg').textContent='اختاري: الزوجة أم الزوج؟';if(!w||!hh)return $('#jMsg').textContent='اكتبي الاسمين.';if(p.trim().length<8)return $('#jMsg').textContent='عبارة السر قصيرة.';if(p!==p2)return $('#jMsg').textContent='العبارتان غير متطابقتين.';
+ $('#jMsg').textContent='جارٍ التجهيز…';var salt=b64(crypto.getRandomValues(new Uint8Array(12)));
+ deriveRaw(p,salt).then(function(raw){CFG={me:PICK,salt:salt,key:raw};saveCfg();S=blank();S.p.w=w;S.p.h=hh;S.p.kids=$('#nK').value.split(/[،,]/).map(function(x){return x.trim()}).filter(Boolean);S.p.u=Date.now();seed();persist();UI.tab='home';render();setTimeout(function(){confetti();sGood();toast('زُرعت البذرة 🌱 والآن اربطا الجهازين من ⚙️')},300)})};
+A.join=function(){var j=joinData(),p=$('#jPass').value;if(!PICK)return $('#jMsg').textContent='اختر: الزوج أم الزوجة؟';$('#jMsg').textContent='جارٍ فتح البيت…';
+ deriveRaw(p,j.s).then(function(raw){return decW(raw,j).then(function(d){CFG={me:PICK,salt:j.s,key:raw,tok:d.tok,gid:d.gid};saveCfg();S=blank();if(d.p){S.p=d.p}seed();persist();history.replaceState(null,'',location.pathname);return sync(true).then(function(){UI.tab='home';render();confetti();sGood();toast('أهلًا بك في بيتكما 🏡')})})}).catch(function(){$('#jMsg').textContent='عبارة السر غير صحيحة. تأكد منها مع شريكك.'})};
+
+// ================= البيت =================
+function nextMeet(){var d=new Date(),dd=S.p.meetDay==null?5:+S.p.meetDay;for(var i=0;i<7;i++){var x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()===dd)return iso(x)}return TODAY}
+function upcoming(){var L=[],lim=addDays(TODAY,30);col('date').forEach(function(x){if(x.d>=TODAY&&x.d<=lim)L.push([x.d,'📅 '+x.t,x.who])});col('ctask').forEach(function(x){if(!x.done&&x.d<=lim)L.push([x.d,'🍁 '+x.t,x.who,x.d<TODAY])});L.sort(function(a,b){return a[0]<b[0]?-1:1});return L.slice(0,6)}
+function vHome(){var me=nm(ME()),hr=new Date().getHours(),gr=hr<12?'صباح الخير':'مساء الخير',sc=score(),lv=level(sc.s),nx=LV[lv+1];
+ var pend_=col('agenda').filter(function(a){return a.st!=='done'&&a.st!=='later'&&!(a.op&&a.op[ME()]&&a.op[ME()].t)});
+ var nm_=nextMeet(),lastMeet=col('meet').sort(function(a,b){return a.d<b.d?1:-1})[0];
+ var h='<div class="row sp"><div><h2 style="margin:0">'+gr+' يا '+esc(me)+' 🌿</h2><div class="small muted">'+fd(TODAY)+' · '+hijri()+'</div></div></div>';
+ h+='<div class="card tree hero"><div class="row sp"><b>🌳 شجرة بيتنا: '+LV[lv][1]+'</b><span class="tag">'+sc.s+' نقطة</span></div>'+treeSVG()+'<div class="bar"><i style="width:'+(nx?Math.round((sc.s-LV[lv][0])*100/(nx[0]-LV[lv][0])):100)+'%"></i></div><p class="small muted" style="margin:.4rem 0 0">'+(nx?'باقي '+(nx[0]-sc.s)+' نقطة لتصير «'+nx[1]+'». ':'')+'تنمو بكل قرار نتفق عليه، وكل جلسة أسبوعية، وكل ذكرى في الجرة، وكل هدف يتحقق. الزهور ذكرياتنا (المسيها)، والثمار قراراتنا وأهدافنا، والطيور جلساتنا.</p></div>';
+ h+='<div class="card"><div class="row sp"><b>☕ جلستنا الأسبوعية</b><span class="small muted">'+fd(nm_)+' '+esc(S.p.meetTime||'')+'</span></div><p class="small">20 دقيقة بهدوء: شكر، ما نجح، تحدٍّ واحد، قرار، وموعد ممتع.'+(lastMeet?' آخر جلسة: '+fd(lastMeet.d)+'.':'')+'</p><button class="btn" data-act="meeting">ابدأ الجلسة الآن</button></div>';
+ if(pend_.length)h+='<div class="card"><b>✍️ ينتظر رأيك ('+pend_.length+')</b>'+pend_.slice(0,4).map(function(a){return '<div class="item"><a href="#" data-act="openTalk" data-id="'+a.id+'">'+esc(a.t)+'</a></div>'}).join('')+'</div>';
+ var up=upcoming();h+='<div class="card"><b>🗓️ القادم خلال 30 يومًا</b>'+(up.length?up.map(function(x){return '<div class="item small"><span class="'+(x[3]?'late':'muted')+'" style="'+(x[3]?'color:var(--bad)':'')+'">'+fd(x[0],{day:'numeric',month:'short'})+(x[3]?' · متأخرة':'')+'</span> · '+esc(x[1].length>110?x[1].slice(0,110)+'…':x[1])+' <span class="tag '+(x[2]||'')+'">'+esc(nm(x[2]))+'</span></div>'}).join(''):'<p class="small muted">لا شيء قريب. أضيفا موعدًا من «أسرتنا».</p>')+'</div>';
+ h+='<div class="tiles"><button class="tile" data-act="newTalk"><b>🗣️</b>بند للتشاور</button><button class="tile" data-act="newMem"><b>🫙</b>ذكرى في الجرة</button><button class="tile" data-act="newDate"><b>📅</b>موعد</button><button class="tile" data-act="newMoney"><b>💸</b>مصروف</button></div>';
+ if(!CFG.tok)h+='<div class="card" style="border-color:var(--acc2)"><b>🔗 '+T('لم تربطي','لم تربط')+' جهاز '+esc(nm(OT()))+' بعد</b><p class="small">بيتنا الآن على هذا الجهاز فقط. من ⚙️ ← «الربط والمشاركة» ترسل'+T('ين','')+' له'+T('','ا')+' رابط الدعوة.</p><button class="btn sm warm" data-act="settings">افتح الربط</button></div>';
+ return h}
+A.tab=function(e){go(e.dataset.v)};
+A.flower=function(){var m=col('mem');if(!m.length)return;var x=m[Math.floor(Math.random()*m.length)];toast('🌸 '+(x.t.length>90?x.t.slice(0,90)+'…':x.t)+' · '+nm(x.who))};
+
+// ================= نافذة النماذج =================
+function sheet(h,bind){$('#sheetIn').innerHTML=h;$('#sheet').classList.add('on');if(bind)bind($('#sheetIn'))}
+function close_(){$('#sheet').classList.remove('on');if(pend){pend=false;render()}}
+A.close=close_;$('#sheet').addEventListener('click',function(e){if(e.target.id==='sheet')close_()});
+function fld(f){var v=f.v==null?'':f.v,id='f_'+f.k;if(f.type==='textarea')return '<label class="f"><span>'+f.l+'</span><textarea id="'+id+'">'+esc(v)+'</textarea></label>';
+ if(f.type==='select')return '<label class="f"><span>'+f.l+'</span><select id="'+id+'">'+f.o.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(v)?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></label>';
+ return '<label class="f"><span>'+f.l+'</span><input id="'+id+'" type="'+(f.type||'text')+'" value="'+esc(v)+'"'+(f.type==='number'?' inputmode="decimal"':'')+'></label>'}
+function form(title,F,onSave,extra){sheet('<h3 style="margin-top:0">'+title+'</h3>'+F.map(fld).join('')+'<div class="row" style="margin-top:.8rem"><button class="btn" id="fSave">حفظ</button><button class="btn ghost" data-act="close">إلغاء</button>'+(extra||'')+'</div>',function(r){$('#fSave',r).onclick=function(){var o={};F.forEach(function(f){var x=$('#f_'+f.k,r).value;o[f.k]=f.type==='number'?(+x||0):x.trim()});if(onSave(o)!==false){close_();render()}}})}
+function whoOpts(fam){var o=[['b','معًا']];if(fam)o=[['f','الأسرة كلها']];return o.concat(members().map(function(m){return [m.k,m.n]}))}
+
+// ================= نتشاور =================
+var CATS=['المال','الأطفال','البيت','كندا','الأهل والأرحام','ديننا','الصحة','العمل والدراسة','علاقتنا','أخرى'];
+var FEEL=[['😟','قلق'],['🤔','متردد'],['🙂','موافق'],['😍','متحمس']];
+var TOPICS=[['كندا','هل نمضي في طريق كندا جديًا؟ ومتى تقريبًا؟'],['كندا','من يكون المتقدم الرئيسي في ملف الهجرة؟'],['كندا','عمل الزوجة 12 شهرًا طبيبة قبل التقديم: ممكن؟ وكيف نرتب البيت؟'],['المال','كم ندخر شهريًا لصندوق كندا وصندوق الطوارئ؟'],['المال','ميزانية الشهر: أين نصرف أكثر من اللازم؟'],['البيت','تقسيم مهام البيت بيننا وبين الطفلين حسب أعمارهما'],['الأطفال','وقت الشاشات للطفلين: كم ومتى؟'],['الأطفال','حلقة تحفيظ للطفلين: في البيت أم في مسجد؟'],['الأهل والأرحام','زيارة الأهل وصلة الرحم في السودان هذا العام'],['علاقتنا','وقت خاص لنا نحن الاثنين كل أسبوع'],['الصحة','رياضة عائلية أسبوعية ونوم مبكر'],['العمل والدراسة','كيف أساعد شريكي في وقت دراسته اليومي؟']];
+function stTag(s){return {new:'<span class="st new">مقترح</span>',talk:'<span class="st talk">نتناقش</span>',done:'<span class="st done">قررنا ✓</span>',later:'<span class="st later">مؤجل</span>'}[s||'new']}
+function vTalk(){var L=col('agenda'),f=UI.agf;var F={open:function(a){return a.st!=='done'&&a.st!=='later'},done:function(a){return a.st==='done'},later:function(a){return a.st==='later'},all:function(){return true}};
+ L=L.filter(F[f]).sort(function(a,b){return (b.pr||0)-(a.pr||0)||(a.u<b.u?1:-1)});
+ var h='<div class="row sp"><h2>🗣️ نتشاور</h2><button class="btn sm" data-act="newTalk">+ بند جديد</button></div><p class="small muted">قاعدة البيت: '+T('تكتبين','تكتب')+' رأيك أولًا، ثم ترى رأي '+esc(nm(OT()))+'. هكذا يسمع كلٌّ منكما الآخر بصدق قبل أن يتأثر برأيه.</p>';
+ h+='<div class="chips">'+[['open','مفتوحة'],['done','قررنا'],['later','مؤجلة'],['all','الكل']].map(function(x){return '<button class="chip'+(f===x[0]?' on':'')+'" data-act="agf" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+ if(!L.length)h+='<div class="card"><p>لا بنود هنا بعد.</p><button class="btn ghost sm" data-act="topics">💡 اقتراحات لمواضيع مهمة</button></div>';
+ L.forEach(function(a){h+=talkCard(a)});
+ if(f==='open'&&L.length)h+='<button class="btn ghost sm" data-act="topics">💡 اقتراحات لمواضيع</button>';
+ var M=col('meet').sort(function(a,b){return a.d<b.d?1:-1});
+ h+='<h3>☕ سجل جلساتنا</h3>'+(M.length?M.map(function(m){return '<details class="card"><summary><b>'+fd(m.d)+'</b></summary><div class="small">'+[['🤍 شكر '+nm('w'),m.tw],['🤍 شكر '+nm('h'),m.th],['🌟 ما نجح',m.win],['🧩 التحدي',m.hard],['✅ القرار',m.dec],['🎈 موعدنا الممتع',m.fun]].filter(function(x){return x[1]}).map(function(x){return '<p><b>'+x[0]+':</b> '+esc(x[1])+'</p>'}).join('')+'</div></details>'}).join(''):'<p class="small muted">ابدآ أول جلسة من «البيت».</p>');
+ return h}
+function talkCard(a){var me=ME(),ot=OT(),op=a.op||{},mo=op[me]||{},oo=op[ot]||{},both=mo.t&&oo.t,show=mo.t||UI.peek&&UI.peek[a.id];
+ var h='<div class="card" id="ag_'+a.id+'"><div class="row sp"><b style="font-size:1.05rem">'+esc(a.t)+'</b>'+stTag(a.st)+'</div><div class="row small muted"><span class="tag">'+esc(a.cat||'')+'</span><span>الأهمية: '+'★'.repeat(a.pr||1)+'</span><span>طرح البند: '+esc(nm(a.by))+'</span></div>';
+ if(a.d)h+='<p class="small">'+esc(a.d)+'</p>';
+ h+='<div class="op '+me+'"><b class="small">رأيي ('+esc(nm(me))+')</b><textarea data-op="'+a.id+'" placeholder="ما رأيك؟ وما الذي يقلقك أو يحمسك؟">'+esc(mo.t||'')+'</textarea><div class="chips">'+FEEL.map(function(x,i){return '<button class="chip'+(mo.f===i?' on':'')+'" data-act="feel" data-id="'+a.id+'" data-v="'+i+'">'+x[0]+' '+x[1]+'</button>'}).join('')+'</div></div>';
+ h+='<div class="op '+ot+'"><b class="small">رأي '+esc(nm(ot))+'</b>'+(oo.t?(show?'<p style="margin:.2rem 0;white-space:pre-wrap">'+esc(oo.t)+'</p>'+(oo.f!=null?'<span class="small">'+FEEL[oo.f][0]+' '+FEEL[oo.f][1]+'</span>':''):'<p class="blur">'+esc(oo.t.slice(0,80))+'</p><button class="btn ghost sm" data-act="peek" data-id="'+a.id+'">'+T('اكتبي رأيك أولًا، أو اضغطي للعرض','اكتب رأيك أولًا، أو اضغط للعرض')+'</button>'):'<p class="small muted">لم '+(ot==='w'?'تكتب':'يكتب')+' بعد.</p>')+'</div>';
+ if(both||a.st==='done'||a.dec)h+='<label class="f"><span>✅ قرارنا</span><textarea data-dec="'+a.id+'" placeholder="ما اتفقنا عليه، ومن يفعل ماذا، ومتى">'+esc(a.dec||'')+'</textarea></label>';
+ h+='<div class="row">'+(a.st!=='done'?'<button class="btn sm" data-act="decide" data-id="'+a.id+'">قررنا ✓</button>':'<span class="small muted">قررنا في '+fd(a.dd)+'</span>')+(a.st!=='talk'&&a.st!=='done'?'<button class="btn ghost sm" data-act="agst" data-id="'+a.id+'" data-v="talk">نتناقش</button>':'')+(a.st!=='later'?'<button class="btn ghost sm" data-act="agst" data-id="'+a.id+'" data-v="later">تأجيل</button>':'<button class="btn ghost sm" data-act="agst" data-id="'+a.id+'" data-v="talk">إعادة فتح</button>')+'<button class="btn ghost sm" data-act="editTalk" data-id="'+a.id+'">✏️</button></div></div>';
+ return h}
+A.agf=function(e){UI.agf=e.dataset.v;render()};
+A.newTalk=function(e,pre){pre=pre||{};form('بند جديد للتشاور',[{k:'t',l:'الموضوع',v:pre.t||''},{k:'cat',l:'المجال',type:'select',o:CATS.map(function(c){return [c,c]}),v:pre.cat||'المال'},{k:'pr',l:'الأهمية',type:'select',o:[[3,'★★★ عاجل ومهم'],[2,'★★ مهم'],[1,'★ يمكن أن ينتظر']],v:2},{k:'d',l:'تفاصيل (اختياري)',type:'textarea'}],function(o){if(!o.t){toast('اكتب الموضوع');return false}o.pr=+o.pr;o.st='new';put('agenda',uid(),o);UI.tab='talk';UI.agf='open';toast('أُضيف البند 🗣️')})};
+A.editTalk=function(e){var a=S.c.agenda[e.dataset.id];form('تعديل البند',[{k:'t',l:'الموضوع',v:a.t},{k:'cat',l:'المجال',type:'select',o:CATS.map(function(c){return [c,c]}),v:a.cat},{k:'pr',l:'الأهمية',type:'select',o:[[3,'★★★'],[2,'★★'],[1,'★']],v:a.pr},{k:'d',l:'تفاصيل',type:'textarea',v:a.d}],function(o){o.pr=+o.pr;patch('agenda',e.dataset.id,o)},'<button class="btn ghost" id="fDel" style="color:var(--bad)">حذف</button>');$('#fDel').onclick=function(){if(confirm('حذف البند؟')){del('agenda',e.dataset.id);close_();render()}}};
+A.topics=function(){var have=col('agenda').map(function(a){return a.t});sheet('<h3 style="margin-top:0">💡 مواضيع تستحق جلسة</h3><p class="small muted">اضغط على ما تريد إضافته.</p>'+TOPICS.map(function(x,i){var on=have.indexOf(x[1])>=0;return '<button class="btn ghost full" style="margin:.3rem 0;justify-content:flex-start;text-align:start" data-act="addTopic" data-i="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓ ':'+ ')+esc(x[1])+' <span class="tag">'+x[0]+'</span></button>'}).join('')+'<button class="btn" data-act="close">تم</button>')};
+A.addTopic=function(e){var x=TOPICS[+e.dataset.i];put('agenda',uid(),{t:x[1],cat:x[0],pr:2,st:'new'});e.disabled=true;e.textContent='✓ '+x[1];UI.tab='talk';pend=true};
+A.peek=function(e){UI.peek=UI.peek||{};UI.peek[e.dataset.id]=1;render()};
+A.feel=function(e){var a=S.c.agenda[e.dataset.id],op=a.op||{},me=ME();op[me]=op[me]||{};op[me].f=+e.dataset.v;patch('agenda',e.dataset.id,{op:op,st:a.st==='new'?'talk':a.st});render()};
+A.agst=function(e){patch('agenda',e.dataset.id,{st:e.dataset.v});render()};
+A.decide=function(e){var id=e.dataset.id,a=S.c.agenda[id],t=$('[data-dec="'+id+'"]');var dec=t?t.value.trim():a.dec;if(!dec){dec=window.prompt('اكتبا القرار باختصار:','');if(!dec)return}patch('agenda',id,{st:'done',dec:dec,dd:TODAY});confetti(90);sGood();toast('قرار جديد = ثمرة في شجرة بيتنا 🍊');render()};
+A.openTalk=function(e){UI.tab='talk';UI.agf='open';UI.after=function(){var c=$('#ag_'+e.dataset.id);if(c){c.scrollIntoView({block:'center'});var t=$('textarea',c);if(t)t.focus()}};render()};
+
+// ================= الجلسة الأسبوعية =================
+A.meeting=function(){var me=ME(),open=col('agenda').filter(function(a){return a.st!=='done'&&a.st!=='later'}).sort(function(a,b){return (b.pr||0)-(a.pr||0)});
+ var steps=[['1. نبدأ بذكر الله','بسم الله. نحمد الله على أسبوع مضى، ونسأله البركة في بيتنا. هاتفان صامتان، وكوب شاي، وصدر واسع 🌿',null],
+ ['2. الشكر المتبادل','كل واحد يقول للآخر شيئًا يشكره عليه هذا الأسبوع، محددًا لا عامًا.',['tw','شكر '+nm('w')+' لـ'+nm('h')],['th','شكر '+nm('h')+' لـ'+nm('w')]],
+ ['3. ما الذي نجح؟','لحظة جميلة، إنجاز للطفلين، عادة التزمنا بها.',['win','ما نجح هذا الأسبوع']],
+ ['4. تحدٍّ واحد فقط','نتكلم عن المشكلة لا عن الشخص: «أشعر بـ… عندما… وأحتاج…». لا نفتح ملفات قديمة.',['hard','التحدي وما نحتاجه']],
+ ['5. بنود الأجندة',open.length?'أهم البنود المفتوحة الآن:':'لا بنود مفتوحة. ممتاز!',null,open.slice(0,4)],
+ ['6. قرار الأسبوع','ماذا قررنا؟ ومن يفعل ماذا؟ ومتى؟',['dec','القرار وتوزيع المهام']],
+ ['7. موعدنا الممتع','شيء نفعله معًا هذا الأسبوع: نزهة، أكلة نطبخها مع الطفلين، ليلة مسابقة…',['fun','موعدنا الممتع']]];
+ var h='<h3 style="margin-top:0">☕ جلسة '+fd(TODAY)+'</h3>';steps.forEach(function(s){h+='<div class="card" style="margin:.5rem 0"><b>'+s[0]+'</b><p class="small" style="margin:.2rem 0">'+s[1]+'</p>';if(s[4])h+=s[4].map(function(a){return '<div class="small">• '+esc(a.t)+'</div>'}).join('');for(var i=2;i<4;i++)if(s[i])h+='<label class="f"><span>'+esc(s[i][1])+'</span><textarea id="m_'+s[i][0]+'" style="min-height:60px"></textarea></label>';h+='</div>'});
+ h+='<label class="row small" style="margin:.4rem 0"><input type="checkbox" id="mJar" checked style="width:22px;min-height:22px"> ضع كلمات الشكر في جرة الذكريات 🫙</label><div class="row"><button class="btn" id="mSave">حفظ الجلسة 🐦</button><button class="btn ghost" data-act="close">لاحقًا</button></div>';
+ sheet(h,function(r){$('#mSave',r).onclick=function(){var o={d:TODAY};['tw','th','win','hard','dec','fun'].forEach(function(k){o[k]=$('#m_'+k,r).value.trim()});put('meet',uid(),o);if($('#mJar',r).checked){if(o.tw)put('mem',uid(),{t:o.tw,who:'w',kind:0,d:TODAY});if(o.th)put('mem',uid(),{t:o.th,who:'h',kind:0,d:TODAY})}if(o.fun)put('date',uid(),{t:'🎈 '+o.fun,d:addDays(TODAY,3),who:'b'});close_();render();confetti();sFan();toast('بارك الله في بيتكما. طائر جديد على الشجرة 🐦')}})};
+
+// ================= كندا =================
+function vCa(){var T_=col('ctask').sort(function(a,b){return a.d<b.d?-1:1}),done=T_.filter(function(t){return t.done}).length,DR=docRows(),dready=DR.filter(function(d){return ((S.c.cdoc[d.id]||{}).s||0)>=4}).length,fund=S.c.save.canada||{};
+ var pct=Math.round((done+dready)*100/Math.max(1,T_.length+DR.length)),nx=T_.filter(function(t){return !t.done})[0];
+ var h='<h2>🍁 طريقنا إلى كندا</h2><div class="card hero"><div class="row" style="gap:1rem;align-items:center"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--line)" stroke-width="3.2"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="#c0392b" stroke-width="3.2" stroke-dasharray="'+pct+' 100" transform="rotate(-90 18 18)" stroke-linecap="round"/><text x="18" y="21" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">'+pct+'%</text></svg><div style="flex:1"><b>المهام '+done+' / '+T_.length+' · الوثائق الجاهزة '+dready+' / '+DR.length+'</b>'+(nx?'<div class="small">التالي: '+esc(nx.t.slice(0,80))+'… <span class="tag '+nx.who+'">'+esc(nm(nx.who))+'</span> · '+(days(TODAY,nx.d)>=0?'بعد '+days(TODAY,nx.d)+' يومًا':'متأخرة')+'</div>':'')+'<div class="small" style="margin-top:.3rem">🍁 صندوق كندا: '+money(fund.got)+' / '+money(fund.target)+' '+esc(fund.cur||'')+'</div><div class="bar"><i style="width:'+Math.min(100,Math.round((fund.got||0)*100/Math.max(1,fund.target||1)))+'%;background:#c0392b"></i></div></div></div><p class="small muted" style="margin:.5rem 0 0">القرار لكما معًا، وهذه الخطة مشتركة: كل مهمة باسم من يتولاها. تفاصيل الامتحانات والحاسبة في <a href="../manzuma/?ca=hub">منظومة '+esc(nm('w'))+'</a>.</p></div>';
+ h+='<div class="chips">'+[['tasks','المهام'],['docs','الوثائق'],['road','المراحل'],['talk','قرارات كندا']].map(function(x){return '<button class="chip'+(UI.ca===x[0]?' on':'')+'" data-act="caTab" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+ if(UI.ca==='tasks'){var w=UI.caw||'all';h+='<div class="chips">'+[['all','الكل'],['w',nm('w')],['h',nm('h')],['b','معًا']].map(function(x){return '<button class="chip'+(w===x[0]?' on':'')+'" data-act="caw" data-v="'+x[0]+'">'+esc(x[1])+'</button>'}).join('')+'<button class="chip" data-act="newCa">+ مهمة</button></div><div class="card">';
+  T_.filter(function(t){return w==='all'||t.who===w}).forEach(function(t){var late=!t.done&&t.d<TODAY;h+='<label class="chk'+(t.done?' ok':'')+'"><input type="checkbox" data-cat="'+t.id+'"'+(t.done?' checked':'')+'><div style="flex:1"><span class="small '+(late?'late':'muted')+'">'+fd(t.d,{day:'numeric',month:'short',year:'numeric'})+' · '+esc(t.cat)+(late?' · متأخرة':'')+(t.done?' · أُنجزت '+fd(t.done,{day:'numeric',month:'short'}):'')+'</span> <span class="tag '+t.who+'">'+esc(nm(t.who))+'</span><br><b>'+esc(t.t)+'</b>'+(t.n?'<div class="small muted">📝 '+esc(t.n)+'</div>':'')+'</div><button class="btn ghost sm" data-act="editCa" data-id="'+t.id+'" aria-label="تعديل">✏️</button></label>'});h+='</div>'}
+ if(UI.ca==='docs'){h+='<p class="small muted">اضغط على الحالة لتتقدم خطوة: '+DST.join(' ← ')+'</p>';var by={};DR.forEach(function(d){(by[d.who]=by[d.who]||[]).push(d)});Object.keys(by).forEach(function(k){h+='<div class="card"><b>'+esc(nm(k))+'</b>'+by[k].map(function(d){var s=(S.c.cdoc[d.id]||{}).s||0;return '<div class="row sp item"><span>'+esc(d.t)+'</span><button class="chip'+(s>=4?' on':'')+'" data-act="docSt" data-id="'+d.id+'">'+DST[s]+'</button></div>'}).join('')+'</div>'})}
+ if(UI.ca==='road'){var P=[['الآن ← مارس 2027','القرار والوثائق','نقرر معًا، نجمع الوثائق ورسائل الخبرة لكلينا، ونعرف مستوى الإنجليزية الحقيقي.'],['مارس ← سبتمبر 2027','اللغة والمعادلة وNDEB','IELTS لكلينا، معادلة الشهادتين، وفتح ملف NDEB. ونبدأ صندوق كندا بمبلغ شهري ثابت.'],['يوليو 2027 ← فبراير 2028','التحضير المكثف','الزوجة تستعد لاختبار AFK، والزوج يدعم البيت ويحسّن لغته ويبحث عن مسار عمله في كندا.'],['أكتوبر 2027 ← 2028','ملف الهجرة','Express Entry أو برنامج مقاطعة، إثبات المدخرات، ثم الدعوة والوثائق الطبية والأمنية.'],['بعد الوصول','الاستقرار','السكن والمدرسة والتأمين الصحي وإعانة الأطفال، ثم العمل لكلينا خطوة خطوة.']];h+=P.map(function(p,i){return '<div class="card" style="border-inline-start:5px solid #c0392b"><div class="small muted">'+p[0]+'</div><b>'+(i+1)+'. '+p[1]+'</b><p class="small" style="margin:.2rem 0">'+p[2]+'</p></div>'}).join('')+'<p class="small muted">الرسوم والمواعيد تتغير، فتحققا منها من المصادر الرسمية قبل كل مرحلة.</p>'}
+ if(UI.ca==='talk'){var K=col('agenda').filter(function(a){return a.cat==='كندا'});h+=(K.length?K.map(talkCard).join(''):'<p class="small muted">لا بنود عن كندا بعد.</p>')+'<button class="btn sm" data-act="newTalk" data-cat="كندا">+ سؤال عن كندا نقرره معًا</button>'}
+ return h}
+A.caTab=function(e){UI.ca=e.dataset.v;render()};A.caw=function(e){UI.caw=e.dataset.v;render()};
+A.docSt=function(e){var id=e.dataset.id,s=((S.c.cdoc[id]||{}).s||0);s=(s+1)%5;S.c.cdoc[id]={s:s,u:Date.now(),by:ME()};save();if(s===4){sGood();toast('وثيقة جاهزة ✓')}render()};
+A.newCa=function(){form('مهمة جديدة في طريق كندا',[{k:'t',l:'المهمة'},{k:'d',l:'الموعد',type:'date',v:addDays(TODAY,30)},{k:'who',l:'من يتولاها',type:'select',o:whoOpts().slice(0,3)},{k:'cat',l:'التصنيف',v:'أخرى'}],function(o){if(!o.t)return false;put('ctask',uid(),o)})};
+A.editCa=function(e){var id=e.dataset.id,t=S.c.ctask[id];form('تعديل المهمة',[{k:'t',l:'المهمة',type:'textarea',v:t.t},{k:'d',l:'الموعد',type:'date',v:t.d},{k:'who',l:'من يتولاها',type:'select',o:whoOpts().slice(0,3),v:t.who},{k:'n',l:'ملاحظة',v:t.n||''}],function(o){patch('ctask',id,o)},'<button class="btn ghost" id="fDel" style="color:var(--bad)">حذف</button>');$('#fDel').onclick=function(){if(confirm('حذف المهمة؟')){del('ctask',id);close_();render()}}};
+
+// ================= المال =================
+var OUTC=['طعام وبيت','إيجار وفواتير','الأطفال والمدرسة','صحة','مواصلات','صدقة وصلة رحم','ملابس','ترفيه ونزهات','أخرى'],INC=['راتب','دخل آخر'];
+function vMoney(){var m=UI.month||TODAY.slice(0,7),E=col('money').filter(function(x){return x.m===m}),cur=S.p.cur||'';
+ var inc=0,out=0,byC={};E.forEach(function(x){if(x.k==='in')inc+=x.a;else{out+=x.a;byC[x.cat]=(byC[x.cat]||0)+x.a}});
+ var d=new Date(m+'-15T12:00:00'),mn=d.toLocaleDateString('ar-LY',{month:'long',year:'numeric'}),prev=iso(new Date(d.getFullYear(),d.getMonth()-1,15)).slice(0,7),next=iso(new Date(d.getFullYear(),d.getMonth()+1,15)).slice(0,7);
+ var h='<div class="row sp"><h2>💰 مالنا</h2><button class="btn sm" data-act="newMoney">+ قيد</button></div><div class="row sp card"><button class="btn ghost sm" data-act="mon" data-v="'+next+'">›</button><b>'+mn+'</b><button class="btn ghost sm" data-act="mon" data-v="'+prev+'">‹</button></div>';
+ h+='<div class="grid2"><div class="card" style="text-align:center"><div class="small muted">الدخل</div><div class="big" style="color:var(--ok)">'+money(inc)+'</div></div><div class="card" style="text-align:center"><div class="small muted">المصروف</div><div class="big" style="color:var(--bad)">'+money(out)+'</div></div></div><div class="card" style="text-align:center"><span class="small muted">الفائض هذا الشهر: </span><b style="color:'+(inc-out>=0?'var(--ok)':'var(--bad)')+'">'+money(inc-out)+' '+esc(cur)+'</b>'+(inc>0?' <span class="small muted">('+Math.round((inc-out)*100/inc)+'% من الدخل)</span>':'')+'</div>';
+ var ks=Object.keys(byC).sort(function(a,b){return byC[b]-byC[a]});if(ks.length){h+='<div class="card"><b>أين ذهب المال؟</b>'+ks.map(function(k){return '<div style="margin:.4rem 0"><div class="row sp small"><span>'+esc(k)+'</span><span>'+money(byC[k])+' · '+Math.round(byC[k]*100/out)+'%</span></div><div class="bar"><i style="width:'+Math.round(byC[k]*100/out)+'%;background:var(--acc2)"></i></div></div>'}).join('')+'</div>'}
+ h+='<div class="card"><b>القيود</b>'+(E.length?E.sort(function(a,b){return a.u<b.u?1:-1}).map(function(x){return '<div class="row sp item small"><span>'+(x.k==='in'?'⬆️':'⬇️')+' '+esc(x.cat)+(x.n?' · '+esc(x.n):'')+' <span class="tag '+x.by+'">'+esc(nm(x.by))+'</span></span><span><b>'+money(x.a)+'</b> <button class="chip" data-act="delMoney" data-id="'+x.id+'">✕</button></span></div>'}).join(''):'<p class="small muted">لا قيود لهذا الشهر. سجّلا الدخل أولًا، ثم المصروفات الكبيرة. لا تحتاجان كل قرش، يكفي الصورة العامة.</p>')+'</div>';
+ h+='<div class="row sp"><h3>🎯 أهداف الادخار</h3><button class="btn ghost sm" data-act="newSave">+ هدف</button></div>';
+ col('save').forEach(function(g){var p=g.target?Math.min(100,Math.round(g.got*100/g.target)):0;h+='<div class="card"><div class="row sp"><b>'+esc(g.t)+'</b><span class="small">'+money(g.got)+' / '+(g.target?money(g.target):'—')+' '+esc(g.cur||cur)+'</span></div><div class="bar"><i style="width:'+p+'%"></i></div><div class="row" style="margin-top:.5rem"><button class="btn sm" data-act="addSave" data-id="'+g.id+'">+ إيداع</button><button class="btn ghost sm" data-act="editSave" data-id="'+g.id+'">✏️</button><span class="small muted">'+p+'%</span></div></div>'});
+ h+='<p class="small muted">نصيحة: «ادفع لنفسك أولًا». حوّلا مبلغ الادخار أول الشهر قبل الصرف، ولو قليلًا. وصندوق الطوارئ الجيد يغطي 3 أشهر من المصروف.</p>';return h}
+A.mon=function(e){UI.month=e.dataset.v;render()};
+A.newMoney=function(){var m=UI.month||TODAY.slice(0,7);form('قيد جديد',[{k:'k',l:'النوع',type:'select',o:[['out','مصروف'],['in','دخل']]},{k:'a',l:'المبلغ ('+(S.p.cur||'')+')',type:'number'},{k:'cat',l:'البند',type:'select',o:OUTC.concat(INC).map(function(c){return [c,c]})},{k:'n',l:'ملاحظة (اختياري)'},{k:'m',l:'الشهر',type:'month',v:m}],function(o){if(!o.a){toast('اكتب المبلغ');return false}if(o.k==='in'&&OUTC.indexOf(o.cat)>=0)o.cat='راتب';if(o.k==='out'&&INC.indexOf(o.cat)>=0)o.cat='أخرى';put('money',uid(),o);UI.tab='money';UI.month=o.m})};
+A.delMoney=function(e){if(confirm('حذف القيد؟')){del('money',e.dataset.id);render()}};
+A.newSave=function(){form('هدف ادخار',[{k:'t',l:'الهدف',v:''},{k:'target',l:'المبلغ المطلوب',type:'number'},{k:'cur',l:'العملة',v:S.p.cur||''}],function(o){if(!o.t)return false;o.got=0;put('save',uid(),o)})};
+A.editSave=function(e){var id=e.dataset.id,g=S.c.save[id];form('تعديل الهدف',[{k:'t',l:'الهدف',v:g.t},{k:'target',l:'المبلغ المطلوب',type:'number',v:g.target},{k:'got',l:'المجموع حتى الآن',type:'number',v:g.got},{k:'cur',l:'العملة',v:g.cur||''}],function(o){patch('save',id,o)},'<button class="btn ghost" id="fDel" style="color:var(--bad)">حذف</button>');$('#fDel').onclick=function(){if(confirm('حذف الهدف؟')){del('save',id);close_();render()}}};
+A.addSave=function(e){var id=e.dataset.id,g=S.c.save[id],v=parseFloat((window.prompt('كم أضفتما إلى «'+g.t+'»؟','')||'').replace(/,/g,''));if(!v)return;var before=g.target?g.got/g.target:0;patch('save',id,{got:(+g.got||0)+v});var after=g.target?(g.got)/g.target:0;if(g.target&&Math.floor(after*4)>Math.floor(before*4)){confetti();sFan();toast('خطوة كبيرة! وصلتما '+Math.round(after*100)+'% 🎉')}else{sGood();toast('بارك الله لكما ✓')}render()};
+
+// ================= أسرتنا =================
+var AREAS=[['din','🤲','إيماننا'],['us','💞','علاقتنا وبيتنا'],['kids','🧒','أطفالنا'],['learn','📚','علمنا'],['health','💚','صحتنا'],['money','💰','مالنا']];
+var GSUG={din:['صلاة جماعة في البيت يوميًا (ولو صلاة واحدة)','ختمة عائلية في رمضان','أذكار الصباح والمساء مع الطفلين'],us:['جلسة أسبوعية كل جمعة 52 مرة هذا العام','نزهة لنا نحن الاثنين مرة في الشهر','قاعدة: لا ننام ونحن غاضبان'],kids:['حفظ جزء عمّ للطفلين','قصة قبل النوم كل ليلة','مهارة جديدة لكل طفل (سباحة، دراجة، رسم)'],learn:['الزوجة: اجتياز IELTS بالهدف','الزوج: تطوير مهني في مجاله','قراءة 12 كتابًا للأسرة هذا العام'],health:['مشي عائلي 3 مرات أسبوعيًا','فحص أسنان للطفلين كل 6 أشهر','نوم قبل 11 مساءً'],money:['صندوق طوارئ 3 أشهر','ادخار شهري ثابت لكندا','سداد أي دين قائم']};
+function vFam(){var G=col('goal'),h='<div class="row sp"><h2>🎯 أسرتنا</h2><button class="btn sm" data-act="newGoal">+ هدف</button></div>';
+ var fdone=G.filter(function(g){return (g.p||0)>=100}).length;h+='<p class="small muted">أهداف السنة لكل جانب من حياتنا. حرّكا التقدم بزر +10%، وعند 100% تصير ثمرة في الشجرة. أُنجز '+fdone+' من '+G.length+'.</p>';
+ AREAS.forEach(function(a){var L=G.filter(function(g){return g.area===a[0]});h+='<div class="card"><div class="row sp"><b>'+a[1]+' '+a[2]+'</b><button class="chip" data-act="sugGoal" data-v="'+a[0]+'">💡 اقتراحات</button></div>'+(L.length?L.map(function(g){var p=g.p||0;return '<div class="item"><div class="row sp"><span>'+(p>=100?'✅ ':'')+esc(g.t)+' <span class="tag '+(g.who||'f')+'">'+esc(nm(g.who||'f'))+'</span></span><span class="small">'+p+'%</span></div><div class="bar" style="margin:.3rem 0"><i style="width:'+p+'%"></i></div><div class="row">'+(p<100?'<button class="btn ghost sm" data-act="gStep" data-id="'+g.id+'">+10%</button>':'')+'<button class="btn ghost sm" data-act="editGoal" data-id="'+g.id+'">✏️</button></div></div>'}).join(''):'<p class="small muted">لا أهداف بعد.</p>')+'</div>'});
+ var K=S.p.kids||[];if(K.length){h+='<h3>🧒 دفتر أطفالنا</h3><p class="small muted">ملاحظات تربوية نتشاركها: ما يحبه كل طفل، ما يحتاجه، كلمة جميلة قالها، موعد طبيب.</p><div class="grid2">';K.forEach(function(n,i){var N=col('knote').filter(function(x){return x.kid===i}).sort(function(a,b){return a.u<b.u?1:-1});h+='<div class="card"><div class="row sp"><b>'+esc(n)+'</b><button class="chip" data-act="newKnote" data-i="'+i+'">+ ملاحظة</button></div>'+(N.length?N.slice(0,6).map(function(x){return '<div class="item small">'+esc(x.t)+' <span class="tiny muted">· '+esc(nm(x.by))+' '+fd(new Date(x.u).toISOString().slice(0,10),{day:'numeric',month:'short'})+'</span> <button class="chip" data-act="delKnote" data-id="'+x.id+'">✕</button></div>'}).join(''):'<p class="small muted">لا ملاحظات بعد.</p>')+'</div>'});h+='</div>'}
+ var D=col('date').sort(function(a,b){return a.d<b.d?-1:1}),fut=D.filter(function(x){return x.d>=TODAY});
+ h+='<div class="row sp"><h3>📅 مواعيدنا</h3><button class="btn ghost sm" data-act="newDate">+ موعد</button></div><div class="card">'+(fut.length?fut.map(function(x){return '<div class="row sp item"><span><b>'+fd(x.d)+'</b> · '+esc(x.t)+' <span class="tag '+(x.who||'')+'">'+esc(nm(x.who))+'</span></span><button class="chip" data-act="delDate" data-id="'+x.id+'">✕</button></div>'}).join(''):'<p class="small muted">لا مواعيد قادمة.</p>')+'</div>';return h}
+A.newGoal=function(e,pre){pre=pre||{};form('هدف جديد',[{k:'t',l:'الهدف',v:pre.t||''},{k:'area',l:'المجال',type:'select',o:AREAS.map(function(a){return [a[0],a[1]+' '+a[2]]}),v:pre.area||'us'},{k:'who',l:'لمن',type:'select',o:whoOpts(true)}],function(o){if(!o.t)return false;o.p=0;put('goal',uid(),o);UI.tab='fam'})};
+A.sugGoal=function(e){var a=e.dataset.v;sheet('<h3 style="margin-top:0">💡 اقتراحات</h3>'+GSUG[a].map(function(t,i){return '<button class="btn ghost full" style="margin:.3rem 0;justify-content:flex-start" data-act="pickGoal" data-a="'+a+'" data-i="'+i+'">+ '+esc(t)+'</button>'}).join('')+'<button class="btn" data-act="close">تم</button>')};
+A.pickGoal=function(e){put('goal',uid(),{t:GSUG[e.dataset.a][+e.dataset.i],area:e.dataset.a,who:'f',p:0});e.disabled=true;e.textContent='✓ أُضيف';pend=true};
+A.gStep=function(e){var id=e.dataset.id,g=S.c.goal[id],p=Math.min(100,(g.p||0)+10);patch('goal',id,{p:p});if(p>=100){confetti();sFan();toast('هدف تحقق! ثمرة جديدة في الشجرة 🍊')}render()};
+A.editGoal=function(e){var id=e.dataset.id,g=S.c.goal[id];form('تعديل الهدف',[{k:'t',l:'الهدف',v:g.t},{k:'area',l:'المجال',type:'select',o:AREAS.map(function(a){return [a[0],a[1]+' '+a[2]]}),v:g.area},{k:'who',l:'لمن',type:'select',o:whoOpts(true),v:g.who},{k:'p',l:'التقدم %',type:'number',v:g.p||0}],function(o){o.p=Math.max(0,Math.min(100,o.p));patch('goal',id,o)},'<button class="btn ghost" id="fDel" style="color:var(--bad)">حذف</button>');$('#fDel').onclick=function(){if(confirm('حذف الهدف؟')){del('goal',id);close_();render()}}};
+A.newKnote=function(e){var i=+e.dataset.i;form('ملاحظة عن '+esc(S.p.kids[i]),[{k:'t',l:'الملاحظة',type:'textarea'}],function(o){if(!o.t)return false;put('knote',uid(),{t:o.t,kid:i})})};
+A.delKnote=function(e){if(confirm('حذف؟')){del('knote',e.dataset.id);render()}};
+A.newDate=function(){form('موعد جديد',[{k:'t',l:'الموعد',v:''},{k:'d',l:'التاريخ',type:'date',v:TODAY},{k:'who',l:'لمن',type:'select',o:whoOpts(true)}],function(o){if(!o.t||!o.d)return false;put('date',uid(),o)})};
+A.delDate=function(e){if(confirm('حذف الموعد؟')){del('date',e.dataset.id);render()}};
+
+// ================= ليلة العائلة (الهدية) =================
+function vGift(){var mem=col('mem'),games=col('game');
+ return '<div class="card hero" style="text-align:center"><div style="font-size:2.6rem">🎁✨</div><h2 style="margin:.2rem 0">ليلة العائلة</h2><p class="small">هدية لبيتكما: مسابقة تلفزيونية تجمع الأسرة حول هاتف واحد، وجرة ذكريات تمتلئ طوال العام ونفتحها معًا، وميثاق نكتبه ونعلّقه على الحائط.</p></div>'+
+ '<div class="tiles"><button class="tile" data-act="gameSetup"><b>🏆</b><span style="font-weight:700">مسابقة بيتنا</span><div class="tiny muted">'+QB.length+' سؤالًا و'+CH.length+' تحديًا حركيًا'+(games.length?' · لعبتم '+games.length+' مرة':'')+'</div></button><button class="tile" data-act="jar"><b>🫙</b><span style="font-weight:700">جرة ذكرياتنا</span><div class="tiny muted">'+mem.length+' ذكرى</div></button><button class="tile" data-act="charter"><b>📜</b><span style="font-weight:700">ميثاق بيتنا</span><div class="tiny muted">'+col('charter').length+' قيمة</div></button></div>'+
+ '<div class="card"><b>🌙 فكرة لليلة العائلة الأسبوعية (45 دقيقة)</b><ol class="small" style="margin:.3rem 0;padding-inline-start:1.3rem"><li>عشاء بلا شاشات، وكل واحد يحكي أجمل شيء في أسبوعه.</li><li>جولة «مسابقة بيتنا»: فريق '+esc(nm('w'))+' مع طفل، وفريق '+esc(nm('h'))+' مع الآخر.</li><li>كل فرد يضع ورقة في جرة الذكريات.</li><li>دعاء جماعي قصير، ثم النوم مبكرًا 🌙</li></ol></div>'+
+ (games.length?'<div class="card"><b>🏅 سجل البطولات</b>'+games.sort(function(a,b){return a.u<b.u?1:-1}).slice(0,6).map(function(g){return '<div class="item small">'+fd(g.d,{day:'numeric',month:'short'})+' · 🏆 '+esc(g.win)+' · '+g.res.map(function(r){return esc(r[0])+' '+r[1]}).join(' / ')+'</div>'}).join('')+'</div>':'')}
+
+// ---- بنك الأسئلة: [المجال، المستوى 1 صغار/2 كبار، السؤال، [الصحيح، خطأ، خطأ]، معلومة] ----
+var QCAT={sira:'🕌 أنبياء وسيرة',adab:'🤲 آداب وعبادات',teeth:'🦷 أسنان صحية',sci:'🔭 علوم وطبيعة',en:'🔤 English',riddle:'🧩 ألغاز وحساب',canada:'🍁 كندا',home:'🌍 بلادنا'};
+var QB=[
+['sira',1,'من هو أول البشر وأول الأنبياء؟',['آدم عليه السلام','نوح عليه السلام','إبراهيم عليه السلام'],'خلق الله آدم بيده وأسجد له الملائكة.'],
+['sira',1,'أي نبي ابتلعه الحوت ثم نجّاه الله؟',['يونس عليه السلام','موسى عليه السلام','عيسى عليه السلام'],'دعا ربه في بطن الحوت فنجّاه الله.'],
+['sira',1,'أي نبي صنع السفينة العظيمة؟',['نوح عليه السلام','هود عليه السلام','صالح عليه السلام'],'ركب فيها المؤمنون ومن كل زوجين اثنين.'],
+['sira',1,'من بنى الكعبة مع ابنه إسماعيل؟',['إبراهيم عليه السلام','داود عليه السلام','يعقوب عليه السلام'],'رفعا القواعد من البيت ودعَوَا الله أن يتقبل منهما.'],
+['sira',1,'في أي مدينة وُلد النبي محمد ﷺ؟',['مكة المكرمة','المدينة المنورة','القدس'],'وُلد في مكة عام الفيل.'],
+['sira',1,'إلى أي مدينة هاجر النبي ﷺ؟',['المدينة المنورة','الطائف','مكة المكرمة'],'كانت تسمى يثرب فصارت المدينة المنورة.'],
+['sira',1,'من صاحَبَ النبي ﷺ في رحلة الهجرة؟',['أبو بكر الصديق','عمر بن الخطاب','عثمان بن عفان'],'أبو بكر رضي الله عنه أول من أسلم من الرجال الكبار.'],
+['sira',2,'ما اسم الغار الذي اختبأ فيه النبي ﷺ وأبو بكر في الهجرة؟',['غار ثور','غار حراء','غار أُحد'],'أما غار حراء فهو الذي نزل فيه الوحي أول مرة.'],
+['sira',1,'في أي غار نزل الوحي على النبي ﷺ أول مرة؟',['غار حراء','غار ثور','غار سَلْع'],'نزل جبريل عليه السلام بأول آيات سورة العلق.'],
+['sira',1,'ما اسم أم النبي ﷺ؟',['آمنة بنت وهب','حليمة السعدية','فاطمة بنت أسد'],'وحليمة السعدية هي مرضعته في البادية.'],
+['sira',1,'من أول زوجات النبي ﷺ وأول من آمن به؟',['خديجة رضي الله عنها','عائشة رضي الله عنها','سودة رضي الله عنها'],'كانت سندًا له بمالها ورأيها ومحبتها.'],
+['sira',1,'من مؤذّن رسول الله ﷺ صاحب الصوت الجميل؟',['بلال بن رباح','زيد بن ثابت','أنس بن مالك'],'صبر على العذاب في مكة وهو يقول: أحدٌ أحد.'],
+['sira',1,'أي ملَك نزل بالوحي على الأنبياء؟',['جبريل عليه السلام','ميكائيل عليه السلام','إسرافيل عليه السلام'],''],
+['sira',1,'أي نبي فهم كلام النملة؟',['سليمان عليه السلام','يوسف عليه السلام','زكريا عليه السلام'],'قصته مع النملة في سورة سُمّيت باسمها: النمل.'],
+['sira',1,'أي نبي ألقاه إخوته في البئر وهو صغير؟',['يوسف عليه السلام','يحيى عليه السلام','إسحاق عليه السلام'],'ثم صار عزيز مصر وعفا عن إخوته.'],
+['sira',2,'أي نبي ألان الله له الحديد؟',['داود عليه السلام','سليمان عليه السلام','إلياس عليه السلام'],'كان يصنع منه الدروع.'],
+['sira',1,'أي نبي كلّمه الله وأرسله إلى فرعون؟',['موسى عليه السلام','هارون عليه السلام','شعيب عليه السلام'],'ولذلك يُلقّب بكليم الله.'],
+['sira',2,'كم كان عمر النبي ﷺ حين نزل عليه الوحي؟',['40 سنة','25 سنة','63 سنة'],'وتوفي ﷺ وعمره 63 سنة.'],
+['sira',2,'ما أول مسجد بُني في الإسلام؟',['مسجد قُباء','المسجد النبوي','المسجد الأقصى'],'بناه النبي ﷺ عند وصوله قرب المدينة في الهجرة.'],
+['sira',1,'ابنة النبي ﷺ وزوجة علي بن أبي طالب هي:',['فاطمة الزهراء','زينب','رقية'],'وابناها الحسن والحسين رضي الله عنهم.'],
+['sira',2,'بماذا لُقّب عمر بن الخطاب رضي الله عنه؟',['الفاروق','ذو النورين','سيف الله'],'وذو النورين عثمان، وسيف الله خالد بن الوليد.'],
+['sira',2,'بماذا لُقّب خالد بن الوليد رضي الله عنه؟',['سيف الله المسلول','أمين الأمة','حِبّ رسول الله'],'وأمين الأمة أبو عبيدة بن الجراح.'],
+['adab',1,'ماذا نقول قبل أن نأكل؟',['بسم الله','الحمد لله','سبحان الله'],'وإن نسينا نقول: بسم الله أوله وآخره.'],
+['adab',1,'ماذا نقول بعد الانتهاء من الطعام؟',['الحمد لله','بسم الله','أستغفر الله'],''],
+['adab',1,'بأي يد نأكل ونشرب؟',['اليد اليمنى','اليد اليسرى','لا فرق'],'هذه سنة النبي ﷺ.'],
+['adab',1,'ماذا نقول لمن عطس فقال: الحمد لله؟',['يرحمك الله','صباح الخير','مع السلامة'],'ثم يرد هو: يهديكم الله ويصلح بالكم.'],
+['adab',1,'كم عدد الصلوات المفروضة في اليوم والليلة؟',['5','3','7'],'الفجر والظهر والعصر والمغرب والعشاء.'],
+['adab',1,'كم عدد أركان الإسلام؟',['5','4','6'],'الشهادتان والصلاة والزكاة والصوم والحج.'],
+['adab',1,'في أي شهر يصوم المسلمون؟',['رمضان','شعبان','شوال'],'وعيد الفطر في أول يوم من شوال.'],
+['adab',1,'ما السورة التي نقرؤها في كل ركعة؟',['الفاتحة','الإخلاص','الناس'],''],
+['adab',1,'كم عدد سور القرآن الكريم؟',['114','100','30'],'والقرآن 30 جزءًا.'],
+['adab',2,'ما أطول سورة في القرآن؟',['البقرة','آل عمران','يس'],''],
+['adab',2,'ما أقصر سورة في القرآن؟',['الكوثر','الإخلاص','العصر'],'ثلاث آيات فقط.'],
+['adab',2,'في أي شهر هجري يكون الحج؟',['ذو الحجة','محرم','رجب'],'ويوم عرفة هو التاسع منه.'],
+['adab',1,'إذا دخلنا البيت فبماذا نبدأ؟',['نذكر الله ونسلّم على أهله','نصرخ بأسمائهم','نشغّل التلفاز'],''],
+['adab',1,'إذا أعطاك أحد هدية فماذا تقول؟',['جزاك الله خيرًا','لا أريدها','أعطني غيرها'],'والنبي ﷺ قال: تهادوا تحابوا.'],
+['adab',2,'ما الذي يقوله المسلم إذا أصابته مصيبة؟',['إنا لله وإنا إليه راجعون','ما شاء الله','بارك الله فيك'],''],
+['teeth',1,'كم مرة نفرش أسناننا في اليوم؟',['مرتين على الأقل','مرة في الأسبوع','لا داعي'],'صباحًا وقبل النوم، وقبل النوم أهمها.'],
+['teeth',1,'كم دقيقة يستغرق التفريش الجيد؟',['دقيقتان','10 ثوانٍ','نصف ساعة'],'جرّبوا مؤقت التفريش في منظومة ماما!'],
+['teeth',2,'كم عدد الأسنان اللبنية عند الطفل؟',['20 سنًا','32 سنًا','10 أسنان'],'وعند الكبار 32 مع ضروس العقل.'],
+['teeth',2,'ما أقوى مادة في جسم الإنسان؟',['مينا الأسنان','عظم الفخذ','الأظافر'],'لكن الحمض والسكر يستطيعان إذابتها، فاحموها!'],
+['teeth',1,'أي هذه أصدق صديق للأسنان؟',['الجبن والجزر والماء','الحلوى اللزجة','المشروبات الغازية'],'الجبن يعادل الحمض، والجزر ينظف كالفرشاة.'],
+['teeth',2,'ما المادة في معجون الأسنان التي تقوّي المينا ضد التسوس؟',['الفلورايد','السكر','الملح'],'للأطفال تكفي كمية بحجم حبة البازلاء.'],
+['teeth',1,'ماذا كان النبي ﷺ يستعمل لتنظيف أسنانه؟',['السواك','الملعقة','القلم'],'وكان يستاك عند كل صلاة وعند الاستيقاظ.'],
+['teeth',2,'في أي عمر تقريبًا يظهر أول ضرس دائم؟',['6 سنوات','سنة واحدة','15 سنة'],'يظهر خلف الأسنان اللبنية دون أن يسقط شيء، فانتبهوا له.'],
+['teeth',1,'متى نزور طبيب الأسنان للفحص؟',['كل 6 أشهر تقريبًا','عندما يتورم الوجه فقط','أبدًا'],'الفحص المبكر يمنع الألم.'],
+['sci',1,'ما أكبر كوكب في المجموعة الشمسية؟',['المشتري','الأرض','المريخ'],'يتسع لأكثر من 1000 كرة بحجم الأرض.'],
+['sci',1,'ما أقرب نجم إلى الأرض؟',['الشمس','القمر','القطب'],'القمر ليس نجمًا، بل تابع يعكس ضوء الشمس.'],
+['sci',1,'كم رجلًا للعنكبوت؟',['8','6','4'],'والحشرات لها 6 أرجل، فالعنكبوت ليس حشرة!'],
+['sci',1,'أي الحيوانات يُسمّى سفينة الصحراء؟',['الجمل','الحصان','الفيل'],'يصبر على العطش أيامًا طويلة.'],
+['sci',1,'ما أسرع حيوان بري؟',['الفهد','الأسد','الحصان'],'يجري أسرع من 100 كم في الساعة لمسافة قصيرة.'],
+['sci',1,'ما أكبر حيوان على الأرض؟',['الحوت الأزرق','الفيل','الزرافة'],'قلبه بحجم سيارة صغيرة.'],
+['sci',2,'عند أي درجة يغلي الماء عند سطح البحر؟',['100 درجة مئوية','50 درجة','0 درجة'],'ويتجمد عند 0 درجة.'],
+['sci',1,'كم عدد قارات العالم؟',['7','5','10'],''],
+['sci',2,'ما الغاز الذي نتنفسه لنعيش؟',['الأكسجين','ثاني أكسيد الكربون','الهيليوم'],'والنباتات تُطلق الأكسجين وهي تصنع غذاءها.'],
+['sci',2,'بماذا يصنع النبات غذاءه؟',['بضوء الشمس والماء والهواء','بالحلوى','بالملح فقط'],'وتُسمّى هذه العملية البناء الضوئي.'],
+['sci',1,'كم ساعة في اليوم الواحد؟',['24','12','60'],''],
+['home',1,'ما عاصمة السودان؟',['الخرطوم','بورتسودان','أم درمان'],'وفيها يلتقي النيل الأزرق بالنيل الأبيض.'],
+['home',1,'ما عاصمة ليبيا؟',['طرابلس','بنغازي','مصراتة'],''],
+['home',1,'ما أطول نهر في أفريقيا؟',['النيل','الكونغو','النيجر'],'يمر بالسودان ومصر حتى البحر المتوسط.'],
+['home',2,'أين يلتقي النيل الأزرق والنيل الأبيض؟',['الخرطوم','القاهرة','أسوان'],'ومن هناك يصيران نهر النيل.'],
+['home',2,'على أي بحر تطل ليبيا؟',['البحر الأبيض المتوسط','البحر الأحمر','بحر العرب'],'والسودان يطل على البحر الأحمر.'],
+['en',1,'ما معنى «تفاحة» بالإنجليزية؟',['Apple','Banana','Orange'],''],
+['en',1,'«Cat» معناها:',['قطة','كلب','بقرة'],''],
+['en',1,'«Blue» معناها:',['أزرق','أحمر','أخضر'],''],
+['en',1,'كيف نقول «شكرًا» بالإنجليزية؟',['Thank you','Sorry','Hello'],''],
+['en',1,'«Tooth» معناها:',['سن','عين','يد'],'وجمعها teeth.'],
+['en',1,'«Snow» معناها:',['ثلج','مطر','شمس'],'وفي كندا الكثير منه في الشتاء ❄️'],
+['en',1,'ما الرقم الذي معناه «seven»؟',['7','6','9'],''],
+['en',2,'«Brother» معناها:',['أخ','أب','عم'],''],
+['en',2,'اختر الجملة الصحيحة:',['She is happy.','She are happy.','She am happy.'],''],
+['en',2,'«Library» معناها:',['مكتبة','مختبر','مطبخ'],''],
+['en',2,'ما عكس كلمة «hot»؟',['cold','big','fast'],''],
+['canada',1,'ما الورقة المرسومة على علم كندا؟',['ورقة القيقب','ورقة النخيل','ورقة الزيتون'],'شجرة القيقب يُصنع من عصارتها شراب حلو مشهور.'],
+['canada',2,'ما عاصمة كندا؟',['أوتاوا','تورنتو','فانكوفر'],'وتورنتو أكبر مدنها.'],
+['canada',2,'ما اللغتان الرسميتان في كندا؟',['الإنجليزية والفرنسية','الإنجليزية والإسبانية','الفرنسية والألمانية'],''],
+['canada',1,'كيف يكون الشتاء في معظم كندا؟',['بارد جدًا ومثلج','حار كالصيف','لا يوجد شتاء'],'لذلك نحتاج معاطف وأحذية شتوية جيدة!'],
+['canada',2,'أي حيوان كندي مشهور يبني السدود في الأنهار؟',['القندس','الكنغر','الجمل'],'وصورته على عملة كندية من فئة 5 سنتات.'],
+['canada',2,'ترتيب كندا بين دول العالم في المساحة:',['الثانية','العاشرة','الأولى'],'بعد روسيا.'],
+['riddle',1,'شيء له أسنان ولا يعض، ما هو؟',['المشط','القطة','الكتاب'],''],
+['riddle',1,'له عين ولا يرى، ما هو؟',['الإبرة','الكرسي','الباب'],''],
+['riddle',2,'شيء كلما أخذت منه كَبُر، ما هو؟',['الحفرة','الكعكة','الكرة'],''],
+['riddle',2,'يمشي بلا رجلين ويبكي بلا عينين، ما هو؟',['السحاب','الساعة','النهر'],''],
+['riddle',1,'كم يومًا في الأسبوع؟',['7','5','10'],''],
+['riddle',1,'معك 3 تفاحات وأكلت واحدة، كم بقي؟',['2','3','1'],''],
+['riddle',1,'كم شهرًا في السنة؟',['12','10','7'],''],
+['riddle',2,'7 + 8 = ؟',['15','14','16'],''],
+['riddle',2,'6 × 4 = ؟',['24','20','28'],''],
+['riddle',2,'ما نصف العدد 50؟',['25','20','30'],''],
+['riddle',2,'إذا كان اليوم الجمعة، فماذا يكون بعد غد؟',['الأحد','السبت','الاثنين'],''],
+['riddle',1,'ما الشيء الذي تراه في الليل ولا تراه في النهار غالبًا؟',['النجوم','الأشجار','البيوت'],'']];
+var CH=['قلّدوا صوت 3 حيوانات في 10 ثوانٍ 🐄🐑🐓','اذكروا 5 نِعَم أنعمها الله علينا في 20 ثانية 🤲','قفوا على رجل واحدة 15 ثانية دون أن تسقطوا 🦩','ارسموا بيتنا على ورقة في 30 ثانية ✏️','قولوا جملة بالإنجليزية عن عائلتكم 🔤','عانقوا أحد أفراد الفريق الآخر عناقًا كبيرًا 🤗','اذكروا 4 أنبياء في 10 ثوانٍ 🕌','مثّلوا حركة طبيب أسنان يفحص مريضًا 🦷','اذكروا 3 أشياء تحبونها في بابا أو ماما 💞','قولوا «سبحان الله» 10 مرات بسرعة دون خطأ 📿','اقفزوا 10 قفزات وأنتم تعدّون بالإنجليزية 🦘','اذكروا 5 فواكه في 10 ثوانٍ 🍎🍌','ارووا موقفًا مضحكًا حصل هذا الأسبوع 😂','اذكروا 3 أشياء سنحتاجها في شتاء كندا ❄️'];
+var TCOL=['#2f6f5e','#c07a2c','#b0567a','#2f5f8f'];
+var GAME={on:false};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+A.gameSetup=function(){var g=JSON.parse(localStorage.getItem('bayt-game')||'null')||{teams:['فريق '+nm('w'),'فريق '+nm('h')],cats:Object.keys(QCAT),lv:0,n:12,timer:1};
+ var h='<h3 style="margin-top:0">🏆 مسابقة بيتنا</h3><p class="small muted">الهاتف في الوسط، والفرق تتناوب. كل إجابة صحيحة 10 نقاط (+5 للسرعة)، وكل 4 أسئلة تحدٍّ حركي.</p><b class="small">الفرق</b><div id="gTeams">'+g.teams.map(function(t,i){return '<input class="gT" value="'+esc(t)+'" style="margin:.25rem 0;border-inline-start:6px solid '+TCOL[i]+'">'}).join('')+'</div><div class="row"><button class="chip" id="gAdd">+ فريق</button><button class="chip" id="gRem">− فريق</button></div>';
+ h+='<b class="small">المجالات</b><div class="chips" id="gCats">'+Object.keys(QCAT).map(function(k){return '<button class="chip'+(g.cats.indexOf(k)>=0?' on':'')+'" data-k="'+k+'">'+QCAT[k]+'</button>'}).join('')+'</div>';
+ h+='<b class="small">المستوى</b><div class="chips" id="gLv">'+[[1,'🧸 صغار'],[2,'🎓 كبار'],[0,'🎲 مختلط']].map(function(x){return '<button class="chip'+(g.lv===x[0]?' on':'')+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><b class="small">عدد الأسئلة</b><div class="chips" id="gN">'+[8,12,16,20].map(function(n){return '<button class="chip'+(g.n===n?' on':'')+'" data-v="'+n+'">'+n+'</button>'}).join('')+'</div><label class="row small"><input type="checkbox" id="gTm" style="width:22px;min-height:22px"'+(g.timer?' checked':'')+'> مؤقت 20 ثانية لكل سؤال</label><button class="btn full warm" id="gGo" style="margin-top:.8rem">ابدؤوا المسابقة 🎬</button>';
+ sheet(h,function(r){function rd(){g.teams=$$('.gT',r).map(function(x){return x.value.trim()||'فريق'})}
+  $('#gAdd',r).onclick=function(){rd();if(g.teams.length<4){g.teams.push('فريق '+(g.teams.length+1));localStorage.setItem('bayt-game',JSON.stringify(g));A.gameSetup()}};
+  $('#gRem',r).onclick=function(){rd();if(g.teams.length>2){g.teams.pop();localStorage.setItem('bayt-game',JSON.stringify(g));A.gameSetup()}};
+  $$('#gCats .chip',r).forEach(function(c){c.onclick=function(){c.classList.toggle('on')}});
+  [['#gLv','lv'],['#gN','n']].forEach(function(p){$$(p[0]+' .chip',r).forEach(function(c){c.onclick=function(){$$(p[0]+' .chip',r).forEach(function(x){x.classList.remove('on')});c.classList.add('on');g[p[1]]=+c.dataset.v}})});
+  $('#gGo',r).onclick=function(){rd();g.cats=$$('#gCats .chip.on',r).map(function(c){return c.dataset.k});if(!g.cats.length){toast('اختاروا مجالًا واحدًا على الأقل');return}g.timer=$('#gTm',r).checked?1:0;localStorage.setItem('bayt-game',JSON.stringify(g));close_();gameStart(g)}})};
+function gameStart(g){var pool=QB.filter(function(q){return g.cats.indexOf(q[0])>=0&&(!g.lv||q[1]===g.lv)});if(pool.length<4)pool=QB.filter(function(q){return g.cats.indexOf(q[0])>=0});
+ var Q=shuffle(pool).slice(0,g.n),ch=shuffle(CH);GAME={on:true,g:g,Q:Q,i:0,ch:ch,ci:0,team:0,sc:g.teams.map(function(){return 0}),step:'q'};$('#tabs').style.display='none';beep(523,.2,'triangle');beep(784,.3,'triangle',.14,.15);gameQ()}
+function gHead(){var G=GAME;return '<div class="row sp"><b>السؤال '+Math.min(G.i+1,G.Q.length)+' / '+G.Q.length+'</b><button class="btn ghost sm" data-act="gameQuit">إنهاء</button></div><div class="teamBar">'+G.g.teams.map(function(t,i){return '<div class="team'+(i===G.team?' cur':'')+'" style="background:'+TCOL[i]+'">'+esc(t)+'<div style="font-size:1.4rem">'+G.sc[i]+'</div></div>'}).join('')+'</div>'}
+function gameQ(){var G=GAME;clearInterval(G.tid);if(G.i>=G.Q.length)return gameEnd();
+ if(G.i>0&&G.i%4===0&&G.step!=='chDone'){G.step='ch';var c=G.ch[G.ci++%G.ch.length];$('#main').innerHTML=gHead()+'<div class="card" style="text-align:center;margin-top:1rem;background:linear-gradient(135deg,#fde8c8,#f9d3e0);color:#2a2a26"><div style="font-size:3rem">⚡</div><h2>تحدٍّ حركي!</h2><p class="small">لـ'+esc(G.g.teams[G.team])+'</p><p class="q">'+esc(c)+'</p><div class="row" style="justify-content:center"><button class="btn" data-act="gCh" data-v="1">نجحوا! +10</button><button class="btn ghost" data-act="gCh" data-v="0">المرة القادمة</button></div></div>';beep(392,.15,'square',.08);beep(523,.2,'square',.08,.15);return}
+ G.step='q';var q=G.Q[G.i],ord=shuffle([0,1,2]);G.ord=ord;G.t0=Date.now();
+ $('#main').innerHTML=gHead()+'<div class="card" style="margin-top:1rem;border-top:6px solid '+TCOL[G.team]+'"><div class="row sp small muted"><span>'+QCAT[q[0]]+'</span><span>دور: <b style="color:'+TCOL[G.team]+'">'+esc(G.g.teams[G.team])+'</b></span></div>'+(G.g.timer?'<div class="timer"><i id="gTm" style="width:100%"></i></div>':'')+'<p class="q"'+(q[0]==='en'?' dir="auto"':'')+'>'+esc(q[2])+'</p>'+ord.map(function(o,j){return '<button class="btn ghost opt" data-act="gAns" data-o="'+o+'" dir="auto">'+['أ','ب','ج'][j]+') '+esc(q[3][o])+'</button>'}).join('')+'<div id="gEx"></div></div>';
+ if(G.g.timer){var left=20;G.tid=setInterval(function(){left--;var b=$('#gTm');if(b)b.style.width=(left*5)+'%';if(left<=5&&left>0)sTick();if(left<=0){clearInterval(G.tid);gReveal(-1)}},1000)}}
+A.gAns=function(e){if(GAME.step!=='q')return;gReveal(+e.dataset.o)};
+function gReveal(o){var G=GAME;clearInterval(G.tid);G.step='r';var q=G.Q[G.i],ok=o===0,fast=(Date.now()-G.t0)<7000;
+ $$('.opt').forEach(function(b){b.disabled=true;if(+b.dataset.o===0)b.classList.add('right');else if(+b.dataset.o===o)b.classList.add('wrong')});
+ if(ok){var p=10+(fast&&G.g.timer?5:0);G.sc[G.team]+=p;sGood();confetti(60)}else sBad();
+ $('#gEx').innerHTML='<p style="font-weight:700;color:'+(ok?'var(--ok)':'var(--bad)')+'">'+(ok?'أحسنتم! +'+(10+(fast&&G.g.timer?5:0))+(fast&&G.g.timer?' (سرعة ⚡)':''):o<0?'انتهى الوقت ⏰':'ليست هذه. الصحيحة: '+esc(q[3][0]))+'</p>'+(q[4]?'<p class="small">💡 '+esc(q[4])+'</p>':'')+'<button class="btn full" data-act="gNext">التالي ←</button>';
+ $$('.team').forEach(function(t,i){t.lastChild.textContent=G.sc[i]})}
+A.gNext=function(){var G=GAME;G.i++;G.team=(G.team+1)%G.g.teams.length;G.step='';gameQ()};
+A.gCh=function(e){var G=GAME;if(+e.dataset.v){G.sc[G.team]+=10;sGood();confetti(50)}G.step='chDone';G.team=(G.team+1)%G.g.teams.length;gameQ()};
+A.gameQuit=function(){if(GAME.i>0&&!confirm('إنهاء المسابقة الآن وإعلان النتيجة؟'))return;gameEnd()};
+function gameEnd(){var G=GAME;clearInterval(G.tid);var mx=Math.max.apply(null,G.sc),W=G.g.teams.filter(function(t,i){return G.sc[i]===mx}),res=G.g.teams.map(function(t,i){return [t,G.sc[i]]}).sort(function(a,b){return b[1]-a[1]});
+ if(G.i>0)put('game',uid(),{d:TODAY,win:W.join(' و'),res:res});
+ var DUA=['اللهم بارك لنا في بيتنا واجعله عامرًا بذكرك','اللهم اجعلنا إخوة متحابين في الدنيا والآخرة','اللهم ارزقنا العلم النافع والعمل الصالح','اللهم احفظ أسرتنا واجمعنا على الخير دائمًا'];
+ $('#main').innerHTML='<div class="card hero" style="text-align:center"><div style="font-size:4rem">🏆</div><h2>'+(W.length>1?'تعادل رائع!':'الفائز: '+esc(W[0]))+'</h2>'+res.map(function(r,i){return '<div style="font-size:'+(i?1.05:1.35)+'rem;margin:.3rem 0">'+['🥇','🥈','🥉','🏅'][i]+' '+esc(r[0])+' · <b>'+r[1]+'</b></div>'}).join('')+'<div class="card" style="margin-top:1rem"><b>🤲 الكل فائز الليلة</b><p>'+DUA[Math.floor(Math.random()*DUA.length)]+'</p></div><div class="row" style="justify-content:center"><button class="btn" data-act="gameSetup">جولة أخرى 🔁</button><button class="btn ghost" data-act="gMem">احفظوها في الجرة 🫙</button><button class="btn ghost" data-act="gExit">رجوع</button></div></div>';
+ GAME.on=false;GAME.res=res;GAME.W=W;$('#tabs').style.display='';sFan();confetti(220)}
+A.gExit=function(){GAME={on:false};UI.tab='gift';render()};
+A.gMem=function(){var G=GAME;put('mem',uid(),{t:'ليلة مسابقة! فاز '+G.W.join(' و')+' ('+G.res.map(function(r){return r[0]+' '+r[1]}).join('، ')+') 🏆',who:'f',kind:2,d:TODAY});toast('حُفظت في جرة الذكريات 🫙');sGood()};
+
+// ---- جرة الذكريات ----
+var KIND=[['🤍','شكر','#fbe3ea'],['😂','ضحكة','#fff1c1'],['🌟','إنجاز','#dff0dc'],['🤲','دعاء','#e3ecfa'],['📸','لحظة جميلة','#f1e3fa']];
+function jarSVG(n,fresh){var R=rnd(11),p='';for(var i=0;i<Math.min(n,70);i++){var row=Math.floor(i/7),x=62+(i%7)*14+(row%2?7:0)+(R()-.5)*4,y=222-row*13-(R()*3),c=KIND[i%5][2],an=(fresh&&i===Math.min(n,70)-1)?' class="paper"':'';p+='<rect'+an+' x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="13" height="10" rx="2.5" fill="'+c+'" stroke="#d4b98f" stroke-width=".6" transform="rotate('+((R()-.5)*40).toFixed(0)+' '+(x+6).toFixed(0)+' '+(y+5).toFixed(0)+')"/>'}
+ return '<svg viewBox="0 0 220 250"><rect x="72" y="18" width="76" height="16" rx="5" fill="#c07a2c"/><rect x="66" y="32" width="88" height="10" rx="4" fill="#a86624"/><path d="M70 42 Q46 60 48 100 L50 222 Q52 240 76 240 L144 240 Q168 240 170 222 L172 100 Q174 60 150 42 Z" fill="#e8f3f3" fill-opacity=".55" stroke="#9fc3c0" stroke-width="2.5"/>'+p+'<path d="M64 70 Q60 140 66 210" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6" fill="none"/><text x="110" y="132" text-anchor="middle" font-size="15" fill="#2f6f5e" font-weight="700" opacity=".85">'+n+'</text></svg>'}
+A.jar=function(e,fresh){var M=col('mem'),mo=TODAY.slice(0,7),tm=M.filter(function(m){return (m.d||'').slice(0,7)===mo}).length;
+ sheet('<div class="row sp"><h3 style="margin:0">🫙 جرة ذكرياتنا</h3><button class="btn ghost sm" data-act="close">✕</button></div><div class="jar">'+jarSVG(M.length,fresh)+'</div><p class="small muted" style="text-align:center">'+M.length+' ذكرى، منها '+tm+' هذا الشهر. أي فرد من الأسرة يضع ورقته: شكر، ضحكة، إنجاز، دعاء. وفي آخر كل شهر تفتحونها معًا.</p><div class="row" style="justify-content:center"><button class="btn" data-act="newMem">+ ورقة جديدة</button><button class="btn warm" data-act="openJar"'+(M.length?'':' disabled')+'>افتحوا الجرة ✨</button></div>')};
+A.newMem=function(){var who=ME(),kind=0;sheet('<h3 style="margin-top:0">🫙 ورقة جديدة في الجرة</h3><div class="chips" id="mK">'+KIND.map(function(k,i){return '<button class="chip'+(i===0?' on':'')+'" data-v="'+i+'">'+k[0]+' '+k[1]+'</button>'}).join('')+'</div><label class="f"><span>ماذا تريد أن نتذكر؟</span><textarea id="mT" placeholder="مثال: ضحكنا كثيرًا حين…"></textarea></label><b class="small">من صاحب الورقة؟</b><div class="chips" id="mW">'+members().concat([{k:'f',n:'الأسرة كلها'}]).map(function(m){return '<button class="chip'+(m.k===who?' on':'')+'" data-v="'+m.k+'">'+esc(m.n)+'</button>'}).join('')+'</div><div class="row" style="margin-top:.6rem"><button class="btn" id="mS">ضعها في الجرة</button><button class="btn ghost" data-act="close">إلغاء</button></div>',function(r){$$('#mK .chip',r).forEach(function(c){c.onclick=function(){$$('#mK .chip',r).forEach(function(x){x.classList.remove('on')});c.classList.add('on');kind=+c.dataset.v}});$$('#mW .chip',r).forEach(function(c){c.onclick=function(){$$('#mW .chip',r).forEach(function(x){x.classList.remove('on')});c.classList.add('on');who=c.dataset.v}});
+ $('#mS',r).onclick=function(){var t=$('#mT',r).value.trim();if(!t){toast('اكتب الذكرى');return}put('mem',uid(),{t:t,who:who,kind:kind,d:TODAY});beep(880,.1,'sine',.1);beep(660,.2,'sine',.1,.1);A.jar(null,true);pend=true}})};
+A.openJar=function(){var M=shuffle(col('mem')),i=0,auto=null;function show(){var m=M[i],k=KIND[m.kind||0];$('#sheetIn').innerHTML='<div class="slide" style="background:'+k[2]+';color:#2a2a26"><div style="font-size:3rem">'+k[0]+'</div><p style="font-weight:700;white-space:pre-wrap">'+esc(m.t)+'</p><p class="small">— '+esc(nm(m.who))+' · '+fdy(m.d)+'</p></div><div class="row sp" style="margin-top:.8rem"><button class="btn ghost" id="sP">→ السابقة</button><span class="small muted">'+(i+1)+' / '+M.length+'</span><button class="btn ghost" id="sN">التالية ←</button></div><div class="row" style="justify-content:center;margin-top:.5rem"><button class="btn sm" id="sA">'+(auto?'⏸ إيقاف':'▶ عرض تلقائي')+'</button><button class="btn ghost sm" id="sX">إغلاق</button></div>';
+  $('#sN').onclick=function(){i=(i+1)%M.length;beep(700,.08);show()};$('#sP').onclick=function(){i=(i-1+M.length)%M.length;show()};$('#sX').onclick=function(){clearInterval(auto);close_()};$('#sA').onclick=function(){if(auto){clearInterval(auto);auto=null}else auto=setInterval(function(){i=(i+1)%M.length;show()},6000);show()}}
+ sFan();confetti(80);show();$('#sheet').classList.add('on')};
+
+// ---- ميثاق بيتنا ----
+var CSUG=[['🤲','نصلي في وقتها، ونصلي جماعة في البيت ما استطعنا'],['💬','نتكلم بالكلمة الطيبة ولا نرفع أصواتنا'],['🤝','نتعاون في أعمال البيت، كلٌّ حسب عمره'],['🙏','نشكر بعضنا على الصغيرة والكبيرة'],['✅','نقول الصدق ولو أخطأنا'],['📖','نقرأ معًا كل يوم ولو صفحة'],['🧡','نبرّ أهلنا ونصل أرحامنا'],['🕊️','إذا غضبنا نهدأ أولًا ثم نتكلم'],['📵','وقت الطعام بلا شاشات'],['🦷','نفرش أسناننا صباحًا وقبل النوم'],['🎈','لنا وقت لعب عائلي كل أسبوع'],['🌙','ننام مبكرًا لنستيقظ للفجر'],['🤗','نعتذر حين نخطئ ونسامح بسرعة'],['🎁','نتصدق ولو بالقليل'],['🌱','نتعلم شيئًا جديدًا كل يوم']];
+A.charter=function(){var C=col('charter').sort(function(a,b){return (a.o||0)-(b.o||0)}),have=C.map(function(c){return c.t});
+ sheet('<div class="row sp"><h3 style="margin:0">📜 ميثاق بيتنا</h3><button class="btn ghost sm" data-act="close">✕</button></div><p class="small muted">اجلسوا معًا واختاروا 5 إلى 8 قيم فقط. الطفلان يختاران واحدة على الأقل بنفسيهما. ثم اطبعوه ووقّعوا عليه وعلّقوه.</p><div id="printArea"><div class="poster"><div style="font-size:2rem">🏡</div><h2>ميثاق بيتنا</h2><p>نحن عائلة '+esc(members().map(function(m){return m.n}).join(' و'))+'، نتفق بإذن الله على أن:</p><ol>'+(C.length?C.map(function(c){return '<li>'+c.ic+' '+esc(c.t)+' <button class="chip noprint" data-act="delCh" data-id="'+c.id+'" style="font-size:.7rem">✕</button></li>'}).join(''):'<li class="muted">اختاروا قيمكم من الأسفل</li>')+'</ol><div class="sign">'+members().map(function(m){return '<div>'+esc(m.n)+'</div>'}).join('')+'</div><p class="small" style="margin-top:1rem">'+fdy(TODAY)+' · '+hijri()+'</p></div></div><div class="row" style="margin:.8rem 0"><button class="btn" data-act="printCh">🖨️ اطبعوه</button><button class="btn ghost" data-act="ownCh">+ قيمة من عندنا</button></div><b class="small">اقتراحات (اضغطوا للإضافة)</b>'+CSUG.map(function(c,i){var on=have.indexOf(c[1])>=0;return '<button class="btn ghost full sm" style="margin:.2rem 0;justify-content:flex-start" data-act="addCh" data-i="'+i+'"'+(on?' disabled':'')+'>'+c[0]+' '+esc(c[1])+'</button>'}).join(''))};
+A.addCh=function(e){var c=CSUG[+e.dataset.i];put('charter',uid(),{ic:c[0],t:c[1],o:Date.now()});A.charter();pend=true};
+A.ownCh=function(){var t=window.prompt('اكتبوا القيمة:','');if(!t)return;put('charter',uid(),{ic:'💚',t:t.trim(),o:Date.now()});A.charter();pend=true};
+A.delCh=function(e){del('charter',e.dataset.id);A.charter();pend=true};
+A.printCh=function(){var d=document.createElement('div');d.id='printOnly';d.innerHTML=$('#printArea').innerHTML;document.body.appendChild(d);window.print();setTimeout(function(){document.body.removeChild(d)},1500)};
+
+// ================= الإعدادات والربط =================
+A.settings=function(){if(!S)return;var linked=!!CFG.tok;
+ var h='<div class="row sp"><h3 style="margin:0">⚙️ الإعدادات</h3><button class="btn ghost sm" data-act="close">✕</button></div>';
+ h+='<div class="card"><b>🔗 الربط والمشاركة مع '+esc(nm(OT()))+'</b>';
+ if(!linked)h+='<p class="small">بيتنا الآن على هذا الجهاز فقط. لربطه بجهاز '+esc(nm(OT()))+' مرة واحدة:</p><ol class="small" style="padding-inline-start:1.2rem"><li>افتح <a href="'+TOKEN_URL+'" target="_blank" rel="noopener">صفحة إنشاء رمز في GitHub</a> (الحساب نفسه الذي عليه المنظومة). اترك صلاحية <b dir="ltr">gist</b> وحدها، واختر <b dir="ltr">No expiration</b>، ثم <b dir="ltr">Generate token</b>.</li><li>الصق الرمز هنا واضغط «اربط». (استعمل رمزًا جديدًا خاصًا ببيتنا، لا رمز مزامنة منظومتك.)</li></ol><div class="row"><input id="sTok" dir="ltr" placeholder="ghp_…" autocomplete="off" spellcheck="false" style="flex:1;min-width:12rem"><button class="btn" data-act="link">اربط</button></div>';
+ else h+='<p class="small" id="syMsg">'+esc(SY.msg||(CFG.last?'آخر مزامنة: '+new Date(CFG.last).toLocaleString('ar-LY'):''))+'</p><div class="row"><button class="btn sm" data-act="syncNow">زامن الآن</button><button class="btn warm sm" data-act="invite">💌 رابط الدعوة لـ'+esc(nm(OT()))+'</button></div>';
+ h+='<div class="lock" style="margin-top:.6rem">🔒 <b>الخصوصية:</b> صفحة «بيتنا» نفسها لا تحتوي أي بيانات. ما تكتبانه يُحفظ على جهازيكما، ويُرفع مشفّرًا (AES-256) بعبارة السر إلى ملف سري في حساب GitHub. رابط الدعوة وحده لا يفتح شيئًا دون عبارة السر، فأرسلا الرابط برسالة وقولا العبارة شفهيًا.</div>';
+ h+='<details style="margin-top:.6rem"><summary class="small">دون GitHub: نقل يدوي برسالة</summary><p class="small">انسخ «حزمة بيتنا» المشفّرة وأرسلها لـ'+esc(nm(OT()))+' عبر واتساب، فيلصقها في جهازه (بعبارة السر نفسها) فتُدمج.</p><div class="row"><button class="btn ghost sm" data-act="pack">نسخ الحزمة</button></div><textarea id="pIn" placeholder="الصق حزمة وصلتك هنا" style="margin-top:.4rem;min-height:60px" dir="ltr"></textarea><button class="btn ghost sm" data-act="unpack">دمج الحزمة</button></details></div>';
+ h+='<div class="card"><b>👨‍👩‍👦‍👦 أسرتنا</b><div class="grid2"><label class="f"><span>اسم الزوجة</span><input id="pW" value="'+esc(S.p.w)+'"></label><label class="f"><span>اسم الزوج</span><input id="pH" value="'+esc(S.p.h)+'"></label></div><label class="f"><span>الأطفال (بفاصلة)</span><input id="pK" value="'+esc((S.p.kids||[]).join('، '))+'"></label><div class="grid2"><label class="f"><span>يوم الجلسة الأسبوعية</span><select id="pD">'+['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'].map(function(d,i){return '<option value="'+i+'"'+(+S.p.meetDay===i?' selected':'')+'>'+d+'</option>'}).join('')+'</select></label><label class="f"><span>الوقت</span><input id="pT" value="'+esc(S.p.meetTime||'')+'"></label></div><label class="f"><span>عملة الميزانية</span><input id="pC" value="'+esc(S.p.cur||'')+'"></label><button class="btn sm" data-act="saveProf">حفظ</button></div>';
+ h+='<div class="card"><b>🎨 المظهر</b><div class="chips">'+[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(function(t){return '<button class="chip'+((localStorage.getItem('bayt-theme')||'auto')===t[0]?' on':'')+'" data-act="theme" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="row"><span class="small">حجم الخط</span><button class="btn ghost sm" data-act="fs" data-v="-1">أ−</button><button class="btn ghost sm" data-act="fs" data-v="1">أ+</button></div><p class="small muted">أنا على هذا الجهاز: <b>'+esc(nm(ME()))+'</b> <button class="chip" data-act="swapMe">تبديل</button></p></div>';
+ h+='<div class="card"><b>💾 نسخة احتياطية</b><p class="small">ملف على جهازك (غير مشفّر، احفظه في مكان آمن).</p><button class="btn ghost sm" data-act="backup">تنزيل نسخة</button> <button class="btn ghost sm" data-act="leave" style="color:var(--bad)">إزالة بيتنا من هذا الجهاز</button></div>';
+ sheet(h)};
+A.link=function(){var t=$('#sTok').value.trim();if(!/^(ghp_|github_pat_)\w{20,}$/.test(t)){toast('الرمز غير صحيح. يبدأ بـ ghp_');return}CFG.tok=t;dot('⟳ ربط…');
+ gh('/gists?per_page=100').then(function(l){var g=l.filter(function(x){return x.description===GD&&x.files&&x.files[GF]})[0];if(g){CFG.gid=g.id;saveCfg();return sync()}var f={};return encW(CFG.key,S).then(function(w){f[GF]={content:JSON.stringify({bayt:1,salt:CFG.salt,iv:w.iv,ct:w.ct})};return gh('/gists',{method:'POST',body:JSON.stringify({description:GD,public:false,files:f})})}).then(function(g){CFG.gid=g.id;CFG.last=Date.now();saveCfg();dot('✓ متزامن')})})
+ .then(function(){toast('تم الربط ✓ والآن أرسل رابط الدعوة');A.settings()},function(e){delete CFG.tok;saveCfg();toast(e==='auth'?'الرمز غير صالح':e==='perm'?'الرمز بلا صلاحية gist':'تعذّر الاتصال الآن')})};
+A.syncNow=function(){sync().then(function(){render()})};
+A.invite=function(){encW(CFG.key,{tok:CFG.tok,gid:CFG.gid,p:S.p}).then(function(w){var url=location.origin+location.pathname+'#join='+b64u(JSON.stringify({s:CFG.salt,iv:w.iv,ct:w.ct}));var ot=nm(OT());
+ var txt='🏡 دعوة إلى «بيتنا»، مساحتنا المشتركة للتشاور وخطة كندا والميزانية وأهداف الأسرة.\nافتح الرابط من هاتفك، واختر أنك '+(OT()==='h'?'الزوج':'الزوجة')+'، واكتب عبارة السر التي سأقولها لك:\n'+url;
+ sheet('<h3 style="margin-top:0">💌 دعوة '+esc(ot)+'</h3><ol class="small" style="padding-inline-start:1.2rem"><li>أرسل الرابط لـ'+esc(ot)+' (واتساب مثلًا).</li><li>قل له'+(OT()==='w'?'ا':'')+' عبارة السر شفهيًا، لا في الرسالة نفسها.</li><li>يفتح الرابط، يختار أنه '+(OT()==='h'?'الزوج':'الزوجة')+'، يكتب العبارة، فيصل كل شيء.</li><li>على الآيفون: زر المشاركة ← «إضافة إلى الشاشة الرئيسية» ليصير تطبيقًا يعمل دون إنترنت.</li></ol><textarea dir="ltr" readonly style="min-height:90px;font-size:.75rem">'+esc(url)+'</textarea><div class="row"><button class="btn" id="iS">مشاركة</button><button class="btn ghost" id="iC">نسخ</button><button class="btn ghost" data-act="settings">رجوع</button></div>',function(r){$('#iS',r).onclick=function(){shareTxt(txt,'بيتنا')};$('#iC',r).onclick=function(){copy(txt,'نُسخت الدعوة ✓')}})})};
+A.pack=function(){encW(CFG.key,S).then(function(w){copy('BAYT1.'+CFG.salt+'.'+w.iv+'.'+w.ct,'نُسخت الحزمة المشفّرة ✓')})};
+A.unpack=function(){var t=$('#pIn').value.trim().split('.');if(t[0]!=='BAYT1'||t.length<4){toast('الحزمة غير صالحة');return}var go_=function(raw){return decW(raw,{iv:t[2],ct:t.slice(3).join('.')}).then(function(R){var m=merge(S,R);S=m.s;persist();syncLater();close_();render();toast(m.changed?'تم الدمج ✓':'لا جديد')})};
+ (t[1]===CFG.salt?go_(CFG.key):deriveRaw(window.prompt('عبارة السر:')||'',t[1]).then(go_)).catch(function(){toast('تعذّر فك الحزمة: عبارة السر مختلفة')})};
+A.saveProf=function(){S.p.w=$('#pW').value.trim()||S.p.w;S.p.h=$('#pH').value.trim()||S.p.h;S.p.kids=$('#pK').value.split(/[،,]/).map(function(x){return x.trim()}).filter(Boolean);S.p.meetDay=+$('#pD').value;S.p.meetTime=$('#pT').value.trim();S.p.cur=$('#pC').value.trim();S.p.u=Date.now();save();close_();render();toast('حُفظ ✓')};
+A.theme=function(e){localStorage.setItem('bayt-theme',e.dataset.v);applyTheme();A.settings()};
+A.fs=function(e){UI.fsz=Math.max(14,Math.min(26,UI.fsz+ +e.dataset.v));localStorage.setItem('bayt-fs',UI.fsz);applyTheme()};
+A.swapMe=function(){CFG.me=OT();saveCfg();close_();render();toast('أنت الآن: '+nm(ME()))};
+A.backup=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='bayt-'+TODAY+'.json';a.click()};
+A.leave=function(){if(!confirm('إزالة بيتنا من هذا الجهاز؟ النسخة المشتركة تبقى عند شريكك وفي الملف المشفّر.'))return;if(!confirm('متأكد؟'))return;localStorage.removeItem(KEY);localStorage.removeItem(CFGK);S=null;CFG={};close_();render()};
+
+// ================= ربط الأحداث =================
+document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el)return;var f=A[el.dataset.act];if(!f)return;if(el.tagName==='A')e.preventDefault();if(el.dataset.act==='newTalk'&&el.dataset.cat)return A.newTalk(el,{cat:el.dataset.cat});f(el)});
+document.addEventListener('change',function(e){var t=e.target;
+ if(t.dataset.op){var a=S.c.agenda[t.dataset.op],op=a.op||{},me=ME();op[me]=op[me]||{};op[me].t=t.value.trim();patch('agenda',t.dataset.op,{op:op,st:a.st==='new'&&op[me].t?'talk':a.st});toast('حُفظ رأيك ✓');pend=true}
+ if(t.dataset.dec){patch('agenda',t.dataset.dec,{dec:t.value.trim()});toast('حُفظ ✓')}
+ if(t.dataset.cat){var id=t.dataset.cat;patch('ctask',id,{done:t.checked?TODAY:''});if(t.checked){sGood();toast('أحسنتما 🍁')}pend=true;setTimeout(function(){if(!typing()){pend=false;render()}},400)}});
+
+// ================= البدء =================
+applyTheme();
+if(S&&!CFG.key){/* بيانات بلا مفتاح: لا يحدث عادة */}
+render();
+if(S)setTimeout(function(){sync(true)},1200);
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});
+// اختبار: ?demo يملأ بيانات تجريبية على جهاز فارغ
+if(/[?&]demo/.test(location.search)&&!S){CFG={me:'w',salt:'demo',key:b64(new Uint8Array(32))};S=blank();S.p.w='الزوجة';S.p.h='الزوج';S.p.kids=['الأول','الثاني'];seed();persist();render()}
+})();
+</script>
+</body>
+</html>
