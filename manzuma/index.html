@@ -4395,6 +4395,329 @@ var _svRL=rLib;rLib=function(){_svRL();var el=$('#v-lib'),hero=$('.tjhero',el);v
 if(cur==='today')try{rToday()}catch(e){}
 (function(){var m=/[?&]sv=(\d+|all)/.exec(location.search);if(m)setTimeout(function(){m[1]==='all'?survLib():survOpen(+m[1])},500)})();
 
+// ================= 🚀 أدوات ذكية (8 ديسمبر 2026): يومي مع الصلاة، وضع التركيز، دفتر أخطائي، لوحة إنجازي، مختبر مخطط الأسنان =================
+(function(){var st=document.createElement('style');st.textContent=
+'.wwhub .tbbtn{background:color-mix(in srgb,var(--acc) 9%,var(--card))}'+
+'.wwstrip{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:.45rem .7rem;margin-top:.5rem;cursor:pointer;font-size:.9rem}'+
+'.wwstrip b{color:var(--acc)}'+
+'.wwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.5rem}'+
+'.wwtile{background:var(--soft);border-radius:12px;padding:.55rem;text-align:center}.wwtile b{display:block;font-size:1.35rem;color:var(--acc)}.wwtile small{color:var(--muted)}'+
+'.wwpt{display:flex;justify-content:space-between;align-items:center;padding:.45rem .2rem;border-bottom:1px solid var(--line)}.wwpt.now{background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:10px;padding-inline:.6rem;font-weight:800}'+
+'.wwopt{display:flex;gap:.4rem;flex-wrap:wrap}.wwopt button{flex:1;min-width:5.5rem}.wwopt button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}'+
+'#wwFocus{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 30%,#1f4f52,#0e2224 70%);color:#eaf4f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem;text-align:center}'+
+'#wwFocus .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}'+
+'.wwbreath{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#7fd1c7,#2b6f73);opacity:.85;animation:wwb 8s ease-in-out infinite}'+
+'@keyframes wwb{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}'+
+'.wwq .opt{display:block;width:100%;text-align:start;margin:.3rem 0;white-space:normal;justify-content:flex-start}'+
+'.wwq .opt.r{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 15%,var(--card))}.wwq .opt.w{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 12%,var(--card))}'+
+'.wwchip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:.25rem .75rem;font:inherit;font-size:.85rem;cursor:pointer;color:var(--ink);margin:.15rem}'+
+'.wwchip[aria-pressed=true]{color:#fff;border-color:transparent}'+
+'.wwtooth{cursor:pointer}.wwtooth:hover .cr{stroke-width:3}.wwtooth.sel .cr{stroke:#f2b134;stroke-width:4}'+
+'.wwfeed{font-size:.88rem;margin:.2rem 0}.wwfeed .ok{color:var(--ok)}.wwfeed .no{color:var(--bad)}'+
+'.wwphase select{font:inherit;padding:.3rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}'+
+'.wwphase .it{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}';
+document.head.appendChild(st)})();
+
+var wwStopFns=[];
+function wwStop(){wwStopFns.forEach(function(f){try{f()}catch(e){}});wwStopFns=[]}
+function wwOpen(title,html,after,ltr){var LVx=document.getElementById('lesson');
+ LVx.innerHTML='<div class="top"><button class="btn sm ghost" id="wwClose">→ رجوع</button><span class="tl">'+title+'</span></div><div class="wrap"'+(ltr?' dir="ltr" lang="en" style="text-align:left"':'')+'>'+html+'</div>';
+ LVx.classList.add('on');LVx.scrollTop=0;document.body.style.overflow='hidden';
+ document.getElementById('wwClose').onclick=function(){wwStop();if(window.speechSynthesis)speechSynthesis.cancel();LVx.classList.remove('on');document.body.style.overflow='';if(cur==='today')rToday()};
+ if(after)after(LVx)}
+function wwShuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+
+// =====================================================================
+// 1) 🕌 يومي مع الصلاة: مواقيت محسوبة على الجهاز دون إنترنت + ساعة اليوم
+// =====================================================================
+var WW_CITIES=[['طرابلس',32.8872,13.1913],['بنغازي',32.1167,20.0667],['مصراتة',32.3754,15.0925],['الزاوية',32.7522,12.7278],['زليتن',32.4674,14.5687],['الخمس',32.6486,14.2619],['غريان',32.1722,13.0203],['سرت',31.2089,16.5887],['أجدابيا',30.7554,20.2263],['البيضاء',32.7627,21.7551],['درنة',32.767,22.6367],['طبرق',32.0836,23.9764],['سبها',27.0377,14.4283]];
+var WW_METH=[['الهيئة المصرية العامة للمساحة',19.5,17.5,0],['رابطة العالم الإسلامي',18,17,0],['أم القرى',18.5,0,90]];
+var WW_PN=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
+function wwPset(){var p=S.set.pray;if(!p||typeof p!=='object')p={c:0,m:0,adj:[0,0,0,0,0,0]};if(!p.adj)p.adj=[0,0,0,0,0,0];return p}
+function wwLoc(){var p=wwPset();if(p.c===-1&&p.lat!=null)return {n:'موقعي',lat:p.lat,lng:p.lng};var c=WW_CITIES[p.c||0]||WW_CITIES[0];return {n:c[0],lat:c[1],lng:c[2]}}
+function wwPray(ds){var p=wwPset(),loc=wwLoc(),M=WW_METH[p.m||0]||WW_METH[0],d=parse(ds),lat=loc.lat,lng=loc.lng;
+ var R=Math.PI/180,sin=function(x){return Math.sin(x*R)},cos=function(x){return Math.cos(x*R)},tan=function(x){return Math.tan(x*R)},
+  asin=function(x){return Math.asin(x)/R},acos=function(x){return Math.acos(Math.max(-1,Math.min(1,x)))/R},atan2=function(y,x){return Math.atan2(y,x)/R},
+  fix=function(a,b){a=a-b*Math.floor(a/b);return a<0?a+b:a};
+ var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();if(m<=2){y--;m+=12}
+ var A=Math.floor(y/100),B=2-A+Math.floor(A/4),jd=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+dd+B-1524.5-lng/(15*24);
+ function sp(j){var D=j-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),L=fix(q+1.915*sin(g)+.02*sin(2*g),360),e=23.439-.00000036*D,
+  RA=atan2(cos(e)*sin(L),cos(L))/15;return {dec:asin(sin(e)*sin(L)),eqt:q/15-fix(RA,24)}}
+ function mid(t){return fix(12-sp(jd+t).eqt,24)}
+ function ang(a,t,ccw){var dc=sp(jd+t).dec,n=mid(t),v=acos((-sin(a)-sin(dc)*sin(lat))/(cos(dc)*cos(lat)))/15;return n+(ccw?-v:v)}
+ function asr(f,t){var dc=sp(jd+t).dec,a=-Math.atan(1/(f+tan(Math.abs(lat-dc))))/R;return ang(a,t)}
+ var t=[ang(M[1],5/24,1),ang(.833,6/24,1),mid(12/24),asr(1,13/24),ang(.833,18/24),0];
+ t=[ang(M[1],t[0]/24,1),ang(.833,t[1]/24,1),mid(t[2]/24),asr(1,t[3]/24),ang(.833,t[4]/24),0];
+ t[5]=M[3]?t[4]+M[3]/60:ang(M[2],t[4]/24);
+ var tz=-d.getTimezoneOffset()/60;d.setHours(12);tz=-d.getTimezoneOffset()/60;
+ var def=[0,0,2,0,2,0];// احتياط معتاد بدقيقتين للظهر والمغرب
+ return t.map(function(x,i){return x+tz-lng/15+(def[i]+(+p.adj[i]||0))/60})}
+function wwFmt(h){h=(h+48)%24;var H=Math.floor(h),mi=Math.round((h-H)*60);if(mi===60){H=(H+1)%24;mi=0}var ap=H<12?'ص':'م',h12=H%12||12;return h12+':'+('0'+mi).slice(-2)+' '+ap}
+function wwNowH(){var n=new Date();return n.getHours()+n.getMinutes()/60+n.getSeconds()/3600}
+function wwDur(h){var m=Math.max(0,Math.round(h*60));return m<60?m+' دقيقة':Math.floor(m/60)+' س '+(m%60?m%60+' د':'')}
+function wwNext(){var t=wwPray(ymd(new Date())),n=wwNowH();for(var i=0;i<6;i++){if(i===1)continue;if(t[i]>n)return {i:i,h:t[i],in:t[i]-n}}var t2=wwPray(addDays(ymd(new Date()),1));return {i:0,h:t2[0],in:t2[0]+24-n,tom:1}}
+// جدول الجلسات المقترح حول الصلوات
+function wwPlan(t){return [['quran',t[0]+.25,35,'بعد الفجر بربع ساعة'],['clin',t[2]+.75,35,'بعد الظهر وقت قيلولة الطفلين'],['english',t[3]+.4,35,'بعد العصر'],['shar',t[4]+.3,25,'بعد المغرب']]}
+function wwRing(ds){var t=wwPray(ds),now=ds===ymd(new Date())?wwNowH():null,cx=210,cy=210,W=420;
+ function A(h){return ((h-12)/24)*2*Math.PI-Math.PI/2}
+ function P(r,h){var a=A(h);return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+ function arc(r,h1,h2){var a=P(r,h1),b=P(r,h2),span=((h2-h1)%24+24)%24;return 'M'+a[0].toFixed(1)+','+a[1].toFixed(1)+' A'+r+','+r+' 0 '+(span>12?1:0)+' 1 '+b[0].toFixed(1)+','+b[1].toFixed(1)}
+ var s='<svg viewBox="-40 -6 '+(W+80)+' '+(W+12)+'" class="fig" style="max-width:460px;display:block;margin:auto" dir="ltr">';
+ s+='<defs><linearGradient id="wwDay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2b134"/></linearGradient><linearGradient id="wwNight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3e63"/><stop offset="1" stop-color="#1a2440"/></linearGradient></defs>';
+ s+='<path d="'+arc(168,t[1],t[4])+'" fill="none" stroke="url(#wwDay)" stroke-width="22" stroke-linecap="butt"/>';
+ s+='<path d="'+arc(168,t[4],t[1])+'" fill="none" stroke="url(#wwNight)" stroke-width="22"/>';
+ s+='<path d="'+arc(168,t[0],t[1])+'" fill="none" stroke="#7b8fc7" stroke-width="22" opacity=".85"/>';
+ for(var h=0;h<24;h++){var a=P(150,h),b=P(h%6?154:146,h);s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="var(--muted)" stroke-width="'+(h%6?1:2)+'"/>'}
+ [0,6,12,18].forEach(function(h){var q=P(130,h);s+='<text x="'+q[0]+'" y="'+(q[1]+5)+'" font-size="13" text-anchor="middle" fill="var(--muted)">'+(h===0?'12 ل':h===12?'12 ظ':h===6?'6 ص':'6 م')+'</text>'});
+ if(isStudy(ds))wwPlan(t).forEach(function(x){var tr=TR[x[0]];s+='<path d="'+arc(110,x[1],x[1]+x[2]/60)+'" fill="none" stroke="'+tr.color+'" stroke-width="18" stroke-linecap="round"/>';var q=P(86,x[1]+x[2]/120);s+='<text x="'+q[0]+'" y="'+(q[1]+7)+'" font-size="19" text-anchor="middle">'+tr.icon+'</text>'});
+ t.forEach(function(h,i){var q=P(168,h),l=P(196,h);s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(i===1?5:8)+'" fill="#fff" stroke="var(--acc)" stroke-width="3"/><text x="'+l[0]+'" y="'+(l[1]+5)+'" font-size="'+(i===1?12:14)+'" font-weight="800" text-anchor="middle" fill="var(--ink)">'+WW_PN[i]+'</text>'});
+ if(now!=null){var e=P(160,now);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#d1495b" stroke-width="4" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="7" fill="#d1495b"/>'}
+ var nx=wwNext();if(now!=null)s+='<text x="'+cx+'" y="'+(cy+40)+'" font-size="15" text-anchor="middle" fill="var(--muted)">'+WW_PN[nx.i]+' بعد</text><text x="'+cx+'" y="'+(cy+66)+'" font-size="22" font-weight="900" text-anchor="middle" fill="var(--acc)">'+wwDur(nx.in)+'</text>';
+ return s+'</svg>'}
+function wwDay(ds){ds=ds||ymd(new Date());var p=wwPset(),loc=wwLoc(),t=wwPray(ds),n=ds===ymd(new Date())?wwNowH():-1,nx=wwNext();
+ var h='<div class="card hero"><div style="font-size:1.2rem;font-weight:800">🕌 يومي مع الصلاة</div><div class="muted">'+fmtDate(ds)+' · '+hijri(ds)+' · '+esc(loc.n)+'</div><div class="small muted">المواقيت محسوبة على جهازك فلكيًا دون إنترنت.</div></div>';
+ h+='<div class="card">'+wwRing(ds)+'<p class="small muted" style="text-align:center">الحلقة الخارجية: النهار ذهبي والليل كحلي. الأقواس الداخلية: جلسات دراستك المقترحة. العقرب الأحمر: الآن.</p>'+
+  '<div class="row" style="justify-content:center"><button class="btn sm ghost" id="wwD-">→ أمس</button><button class="btn sm ghost" id="wwD0">اليوم</button><button class="btn sm ghost" id="wwD1">غدًا ←</button></div></div>';
+ h+='<div class="card"><b>المواقيت</b>'+t.map(function(x,i){var on=ds===ymd(new Date())&&i===nx.i&&!nx.tom;return '<div class="wwpt'+(on?' now':'')+'"><span>'+WW_PN[i]+(on?' · التالية':'')+'</span><span>'+wwFmt(x)+'</span></div>'}).join('')+'</div>';
+ if(isStudy(ds)){h+='<div class="card"><b>🗓️ جدول دراستك المقترح حول الصلوات</b><p class="small muted">مبني على أوقات اليوم الحقيقية، فيتحرك معكِ بين الشتاء والصيف.</p>'+wwPlan(t).map(function(x){var tr=TR[x[0]],a=at(x[0],Math.max(0,studyIdx(ds))),dn=a&&isDone(a.id);
+   return '<div class="card session'+(dn?' done':'')+'" style="--tc:'+tr.color+';margin:.4rem 0"><div class="ic">'+tr.icon+'</div><div class="body"><div class="slot">'+wwFmt(x[1])+' إلى '+wwFmt(x[1]+x[2]/60)+' · '+x[3]+'</div><div class="tt"'+(tr.en?' dir="ltr" style="text-align:left"':'')+'>'+(a?esc(a.l.t):tr.name)+'</div>'+(a&&!a.l.soon?'<div class="row"><button class="btn sm" data-open="'+a.id+'">افتحي الدرس</button><button class="btn sm ghost" data-focus="'+x[0]+'">🎧 جلسة تركيز</button></div>':'')+'</div></div>'}).join('')+'</div>'}
+ else h+='<div class="card">🌿 يوم راحة: لا دروس. صلاة في وقتها، ووقت للأسرة.</div>';
+ h+='<details class="card"><summary><b>⚙️ المدينة وطريقة الحساب</b></summary><label>المدينة<select id="wwCity">'+WW_CITIES.map(function(c,i){return '<option value="'+i+'"'+((p.c||0)===i?' selected':'')+'>'+c[0]+'</option>'}).join('')+'<option value="-1"'+(p.c===-1?' selected':'')+'>موقعي الحالي (GPS)</option></select></label>'+
+  '<label>طريقة الحساب<select id="wwMeth">'+WW_METH.map(function(m,i){return '<option value="'+i+'"'+((p.m||0)===i?' selected':'')+'>'+m[0]+'</option>'}).join('')+'</select></label>'+
+  '<p class="small"><b>ضبط بالدقائق</b> ليطابق أذان مسجدكم (قارنيه مرة واحدة):</p><div class="grid2">'+WW_PN.map(function(n,i){return '<label class="small">'+n+' <input type="number" step="1" min="-30" max="30" data-adj="'+i+'" value="'+(+p.adj[i]||0)+'"></label>'}).join('')+'</div>'+
+  '<p class="small muted">العصر على المذهب الجمهوري (المالكي): ظل الشيء مثله. أُضيفت دقيقتان احتياطًا للظهر والمغرب كما في التقاويم الرسمية.</p></details>';
+ wwOpen('يومي مع الصلاة',h,function(LVx){bindOpen(LVx);
+  $('#wwD-',LVx).onclick=function(){wwDay(addDays(ds,-1))};$('#wwD0',LVx).onclick=function(){wwDay()};$('#wwD1',LVx).onclick=function(){wwDay(addDays(ds,1))};
+  $$('[data-focus]',LVx).forEach(function(b){b.onclick=function(){wwFocus(b.dataset.focus)}});
+  function setP(f){var q=wwPset();f(q);S.set.pray=q;save();wwDay(ds)}
+  $('#wwCity',LVx).onchange=function(){var v=+this.value;if(v===-1){if(!navigator.geolocation){toast('الموقع غير متاح في هذا المتصفح');return}toast('جارٍ تحديد موقعك…');
+    navigator.geolocation.getCurrentPosition(function(po){setP(function(q){q.c=-1;q.lat=+po.coords.latitude.toFixed(4);q.lng=+po.coords.longitude.toFixed(4)});toast('تم ضبط موقعك')},function(){toast('لم يُسمح بالموقع؛ اختاري مدينة')},{timeout:15000})}
+   else setP(function(q){q.c=v})};
+  $('#wwMeth',LVx).onchange=function(){var v=+this.value;setP(function(q){q.m=v})};
+  $$('[data-adj]',LVx).forEach(function(inp){inp.onchange=function(){var i=+inp.dataset.adj,v=Math.max(-30,Math.min(30,Math.round(+inp.value||0)));setP(function(q){q.adj[i]=v})}});
+  var tm=setInterval(function(){if(ds===ymd(new Date())){var f=$('.fig',LVx);if(f)f.outerHTML=wwRing(ds)}},30000);wwStopFns.push(function(){clearInterval(tm)})})}
+function wwStrip(){try{var nx=wwNext(),loc=wwLoc();return '<div class="wwstrip" data-ww="pray">🕌 <span>'+WW_PN[nx.i]+' '+(nx.tom?'غدًا ':'')+'<b>'+wwFmt(nx.h)+'</b> · بعد '+wwDur(nx.in)+'</span><span class="small muted">'+esc(loc.n)+' ←</span></div>'}catch(e){return ''}}
+
+// =====================================================================
+// 2) 🎧 وضع التركيز: شاشة هادئة، أصوات طبيعية مولَّدة على الجهاز، تنفّس، منع إطفاء الشاشة
+// =====================================================================
+var WW_SND=[['silent','🔇','صمت'],['rain','🌧️','مطر'],['waves','🌊','أمواج'],['brown','🍃','همس هادئ']];
+var wwAud=null;
+function wwSoundStop(){if(wwAud){try{wwAud.ctx.close()}catch(e){}wwAud=null}}
+function wwSound(kind){wwSoundStop();if(kind==='silent')return;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ var ctx=new AC(),len=ctx.sampleRate*6,buf=ctx.createBuffer(2,len,ctx.sampleRate);
+ for(var ch=0;ch<2;ch++){var d=buf.getChannelData(ch),last=0;for(var i=0;i<len;i++){var w=Math.random()*2-1;if(kind==='rain')d[i]=w*.5;else{last=(last+.02*w)/1.02;d[i]=last*3.2}}
+  // وصل طرفي المقطع بسلاسة
+  for(var k=0;k<2000;k++){var f=k/2000;d[k]=d[k]*f+d[len-2000+k]*(1-f)}}
+ var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.loopEnd=(len-2000)/ctx.sampleRate;
+ var g=ctx.createGain();g.gain.value=0;var out=src;
+ if(kind==='rain'){var hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;src.connect(hp);hp.connect(lp);out=lp}
+ if(kind==='waves'){var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.09;lg.gain.value=.35;lfo.connect(lg);var wg=ctx.createGain();wg.gain.value=.5;lg.connect(wg.gain);src.connect(wg);out=wg;lfo.start()}
+ out.connect(g);g.connect(ctx.destination);src.start();g.gain.linearRampToValueAtTime(kind==='rain'?.22:.5,ctx.currentTime+3);
+ wwAud={ctx:ctx,g:g}}
+function wwBell(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var c=new AC();[528,792,1056].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.25/(i+1),c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+4);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+4.2)});setTimeout(function(){try{c.close()}catch(e){}},5000)}
+function wwFocusLog(min){S.focus=S.focus||{};var f=S.focus[TODAY]||{m:0,n:0};f.m=Math.round((f.m||0)+min);if(min>=10)f.n=(f.n||0)+1;S.focus[TODAY]=f;save();try{spCheckBadges()}catch(e){}}
+function wwFocusTotals(){var m=0,n=0;Object.keys(S.focus||{}).forEach(function(d){m+=S.focus[d].m||0;n+=S.focus[d].n||0});return {m:m,n:n}}
+function wwFocus(tk){var K=Math.max(0,studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY)));tk=tk||ORDER.filter(function(k){var a=at(k,K);return a&&!isDone(a.id)})[0]||'quran';
+ var cfg={tk:tk,min:TR[tk].min,snd:S.set.fsnd||'rain'},tot=wwFocusTotals(),td=(S.focus||{})[TODAY];
+ var h='<div class="card hero"><div style="font-size:1.2rem;font-weight:800">🎧 وضع التركيز</div><div class="muted">جلسة واحدة بلا مقاطعة: الشاشة تبقى مضاءة، وصوت طبيعي هادئ مولَّد على جهازك دون إنترنت، وجرس لطيف في النهاية.</div>'+
+  '<div class="stats"><div class="stat"><b>'+(td?td.m:0)+'</b>دقيقة اليوم</div><div class="stat"><b>'+Math.round(tot.m/6)/10+'</b>ساعة إجمالًا</div><div class="stat"><b>'+tot.n+'</b>جلسة مكتملة</div></div></div>';
+ h+='<div class="card"><b>1. المسار</b><div class="wwopt" style="margin-top:.4rem">'+ORDER.map(function(k){return '<button class="btn ghost sm" data-tk="'+k+'" aria-pressed="'+(k===tk)+'">'+TR[k].icon+' '+(k==='clin'?'طب الأسنان':TR[k].name)+'</button>'}).join('')+'</div><div id="wwLsn" class="small muted" style="margin-top:.4rem"></div></div>';
+ h+='<div class="card"><b>2. المدة</b><div class="wwopt" style="margin-top:.4rem">'+[35,25,15,10].map(function(m){return '<button class="btn ghost sm" data-min="'+m+'" aria-pressed="'+(m===cfg.min)+'">'+m+' د</button>'}).join('')+'</div></div>';
+ h+='<div class="card"><b>3. الصوت</b><div class="wwopt" style="margin-top:.4rem">'+WW_SND.map(function(s){return '<button class="btn ghost sm" data-snd="'+s[0]+'" aria-pressed="'+(s[0]===cfg.snd)+'">'+s[1]+' '+s[2]+'</button>'}).join('')+'</div><p class="small muted">اضغطي على صوت لتجربته. في الآيفون: ارفعي مفتاح الصامت جانب الهاتف ليُسمع.</p></div>';
+ h+='<div class="card"><button class="btn" id="wwGo" style="width:100%;font-size:1.1rem">ابدئي الجلسة ▶</button><p class="small muted">نصيحة: فعّلي «عدم الإزعاج» في الهاتف، وضعي الماء والدفتر بجانبك. تبدأ الجلسة بثلاثة أنفاس هادئة.</p></div>';
+ wwOpen('وضع التركيز',h,function(LVx){
+  function lsn(){var a=at(cfg.tk,K);$('#wwLsn',LVx).innerHTML=a?'درس اليوم: <span'+(TR[cfg.tk].en?' dir="ltr"':'')+'>'+esc(a.l.t)+'</span>':''}lsn();
+  function pr(attr,val){$$('['+attr+']',LVx).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute(attr)===String(val))})}
+  $$('[data-tk]',LVx).forEach(function(b){b.onclick=function(){cfg.tk=b.dataset.tk;cfg.min=TR[cfg.tk].min;pr('data-tk',cfg.tk);pr('data-min',cfg.min);lsn()}});
+  $$('[data-min]',LVx).forEach(function(b){b.onclick=function(){cfg.min=+b.dataset.min;pr('data-min',cfg.min)}});
+  $$('[data-snd]',LVx).forEach(function(b){b.onclick=function(){cfg.snd=b.dataset.snd;S.set.fsnd=cfg.snd;save();pr('data-snd',cfg.snd);wwSound(cfg.snd);clearTimeout(wwFocus._t);wwFocus._t=setTimeout(wwSoundStop,4000)}});
+  wwStopFns.push(wwSoundStop);
+  $('#wwGo',LVx).onclick=function(){clearTimeout(wwFocus._t);wwFocusRun(cfg)}})}
+function wwFocusRun(cfg){var tr=TR[cfg.tk],K=Math.max(0,studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY))),a=at(cfg.tk,K),total=cfg.min*60,el=0,paused=false,lock=null,phase='breath',bt=0;
+ var ov=document.createElement('div');ov.id='wwFocus';document.body.appendChild(ov);wwSound(cfg.snd);
+ function wl(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l},function(){})}catch(e){}}wl();
+ var vis=function(){if(document.visibilityState==='visible'&&!lock)wl()};document.addEventListener('visibilitychange',vis);
+ var C=2*Math.PI*120;
+ function draw(){if(phase==='breath'){ov.innerHTML='<div style="font-size:1.2rem;opacity:.85">خذي ثلاثة أنفاس هادئة</div><div class="wwbreath"></div><div id="wwBt" style="font-size:1.4rem;font-weight:800">شهيق…</div><div style="opacity:.75">«بسم الله، اللهم لا سهل إلا ما جعلته سهلًا»</div><button class="btn ghost sm" id="wwSkip">تخطّي ←</button>';$('#wwSkip',ov).onclick=function(){phase='run';draw()};return}
+  var left=total-el;ov.innerHTML='<div style="opacity:.8">'+tr.icon+' '+esc(tr.name)+'</div>'+(a?'<div style="font-weight:800;max-width:30rem"'+(tr.en?' dir="ltr"':'')+'>'+esc(a.l.t)+'</div>':'')+
+   '<svg viewBox="0 0 280 280" style="width:min(70vw,300px)"><circle cx="140" cy="140" r="120" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14"/><circle id="wwArc" cx="140" cy="140" r="120" fill="none" stroke="#7fd1c7" stroke-width="14" stroke-linecap="round" transform="rotate(-90 140 140)" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*el/total)+'"/><text id="wwClk" x="140" y="152" text-anchor="middle" font-size="46" font-weight="900" fill="#fff" font-family="Segoe UI,Roboto,sans-serif">'+Math.floor(left/60)+':'+('0'+left%60).slice(-2)+'</text></svg>'+
+   '<div class="row" style="justify-content:center"><button class="btn ghost" id="wwP">'+(paused?'▶ تابعي':'⏸ إيقاف مؤقت')+'</button>'+(a&&!a.l.soon?'<button class="btn ghost" id="wwL">📖 افتحي الدرس</button>':'')+'<button class="btn ghost" id="wwX">إنهاء</button></div><div class="small" style="opacity:.65">الشاشة تبقى مضاءة · '+WW_SND.filter(function(s){return s[0]===cfg.snd})[0][1]+'</div>';
+  $('#wwP',ov).onclick=function(){paused=!paused;if(paused)wwSoundStop();else wwSound(cfg.snd);draw()};
+  $('#wwX',ov).onclick=function(){finish(false)};
+  var lb=$('#wwL',ov);if(lb)lb.onclick=function(){ov.style.display='none';openLesson(cfg.tk,a.w,a.i);var back=document.createElement('button');back.className='btn';back.id='wwBack';back.textContent='🎧 '+Math.floor((total-el)/60)+' د · عودي للمؤقت';back.style.cssText='position:fixed;bottom:90px;left:12px;z-index:70;box-shadow:0 4px 14px rgba(0,0,0,.25)';back.onclick=function(){back.remove();ov.style.display='flex';draw()};document.body.appendChild(back)}}
+ draw();
+ var bph=['شهيق…','زفير…'];
+ var H=setInterval(function(){if(phase==='breath'){bt++;var b=$('#wwBt',ov);if(b)b.textContent=bt>=24?'لنبدأ':bph[Math.floor(bt/4)%2];if(bt>=25){phase='run';draw()}return}
+  if(paused)return;el++;var bk=document.getElementById('wwBack');if(bk&&el%15===0)bk.textContent='🎧 '+Math.ceil((total-el)/60)+' د · عودي للمؤقت';
+  var left=total-el,c=$('#wwClk',ov),ar=$('#wwArc',ov);if(c)c.textContent=Math.floor(left/60)+':'+('0'+left%60).slice(-2);if(ar)ar.setAttribute('stroke-dashoffset',C*el/total);
+  if(left<=0)finish(true)},1000);
+ function finish(full){clearInterval(H);wwSoundStop();document.removeEventListener('visibilitychange',vis);try{if(lock)lock.release()}catch(e){}var bk=document.getElementById('wwBack');if(bk)bk.remove();
+  var mins=el/60;if(mins>=1)wwFocusLog(mins);if(full){wwBell();if(navigator.vibrate)navigator.vibrate([300,150,300])}
+  ov.style.display='flex';ov.innerHTML='<div style="font-size:3rem">'+(full?'🌟':'🌿')+'</div><div style="font-size:1.4rem;font-weight:800">'+(full?'أتممتِ '+cfg.min+' دقيقة تركيز':'سُجّلت '+Math.round(mins)+' دقيقة')+'</div><div style="opacity:.8">'+(full?'«أحب الأعمال إلى الله أدومها وإن قلّ» متفق عليه.':'كل دقيقة تُحسب. أكمليها حين تستطيعين.')+'</div>'+
+   (a&&!a.l.soon&&!isDone(a.id)?'<button class="btn" id="wwMark">✓ أنهيتُ درس اليوم</button>':'')+'<button class="btn ghost" id="wwOk">رجوع</button>';
+  var mk=$('#wwMark',ov);if(mk)mk.onclick=function(){openLesson(cfg.tk,a.w,a.i);ov.remove();toast('اضغطي «أنهيتُ الدرس» في آخره بعد الاختبار')};
+  $('#wwOk',ov).onclick=function(){ov.remove()}}
+ }
+
+// =====================================================================
+// 3) 📕 دفتر أخطائي: كل سؤال أخطأتِ فيه يُجمع تلقائيًا ويعود بمراجعة متباعدة حتى يُتقن
+// =====================================================================
+var WW_MIV=[1,3,7,14];
+function wwQ(key){var p=key.split('#'),q=p[0].split('.'),l=L(q[0],+q[1],+q[2]);if(!l||!l.quiz)return null;var x=l.quiz[+p[1]];return x?{l:l,q:x,tk:q[0],id:p[0]}:null}
+function wwHarvest(){S.mist=S.mist||{};var n=0;Object.keys(S.quiz||{}).forEach(function(id){var r=S.quiz[id],p=id.split('.');if(!r||!r.a||!TR[p[0]])return;var l=L(p[0],+p[1],+p[2]);if(!l||!l.quiz)return;
+  r.a.forEach(function(v,qi){var k=id+'#'+qi;if(v!=null&&l.quiz[qi]&&v!==l.quiz[qi][2]&&!S.mist[k]){S.mist[k]={b:0,due:TODAY,from:TODAY};n++}})});if(n)save();return n}
+function wwMistDue(){return Object.keys(S.mist||{}).filter(function(k){var m=S.mist[k];return m.b<4&&m.due<=TODAY&&wwQ(k)})}
+function wwMistStats(){var a=Object.keys(S.mist||{}).filter(wwQ),m=a.filter(function(k){return S.mist[k].b>=4}).length;return {all:a.length,mast:m,due:wwMistDue().length}}
+function wwRecall(n){var pool=[];Object.keys(S.done).forEach(function(id){var p=id.split('.');if(!TR[p[0]]||diffDays(S.done[id].d,TODAY)<2)return;var l=L(p[0],+p[1],+p[2]);if(l&&l.quiz)l.quiz.forEach(function(_,qi){var k=id+'#'+qi;if(!(S.mist||{})[k])pool.push(k)})});return wwShuffle(pool).slice(0,n)}
+function wwMist(){wwHarvest();var st=wwMistStats(),rec=wwRecall(5);
+ var h='<div class="card hero"><div style="font-size:1.2rem;font-weight:800">📕 دفتر أخطائي الذكي</div><div class="muted">كل سؤال أخطأتِ فيه في أي اختبار يُجمع هنا تلقائيًا، ويعود إليكِ بعد 1 ثم 3 ثم 7 ثم 14 يومًا حتى يثبت. هكذا يتحول الخطأ إلى أقوى ما تعرفين.</div>'+
+  '<div class="stats"><div class="stat"><b>'+st.due+'</b>للمراجعة اليوم</div><div class="stat"><b>'+(st.all-st.mast)+'</b>قيد التثبيت</div><div class="stat"><b>'+st.mast+'</b>أُتقن ✓</div></div></div>';
+ h+='<div class="card"><div class="row"><button class="btn" id="wwM1"'+(st.due?'':' disabled')+'>ابدئي مراجعة الأخطاء ('+st.due+')</button><button class="btn ghost" id="wwM2"'+(rec.length?'':' disabled')+'>🧠 5 أسئلة استرجاع من دروسك</button></div>'+
+  (st.all?'':'<p class="small muted" style="margin-top:.5rem">لا أخطاء محفوظة بعد. ستظهر هنا تلقائيًا بعد أي اختبار درس.</p>')+'<p class="small muted">أسئلة الاسترجاع تأتي عشوائيًا من دروس أنهيتِها قبل يومين أو أكثر؛ تذكّر المعلومة بعد أن تبدأ في النسيان هو أقوى طريقة علميًا لتثبيتها.</p></div><div id="wwMA"></div>';
+ if(st.all){var by={};Object.keys(S.mist).filter(wwQ).forEach(function(k){var t=k.split('.')[0];by[t]=(by[t]||0)+1});h+='<div class="card"><b>أين تقع أخطائي؟</b>'+ORDER.filter(function(k){return by[k]}).map(function(k){return '<div style="--tc:'+TR[k].color+';margin:.3rem 0"><div class="row" style="justify-content:space-between"><span>'+TR[k].icon+' '+TR[k].name+'</span><b>'+by[k]+'</b></div><div class="bar"><i style="width:'+Math.round(by[k]/st.all*100)+'%"></i></div></div>'}).join('')+'</div>'}
+ wwOpen('دفتر أخطائي',h,function(LVx){$('#wwM1',LVx).onclick=function(){wwQuiz(LVx,wwShuffle(wwMistDue()).slice(0,12),true)};$('#wwM2',LVx).onclick=function(){wwQuiz(LVx,rec,false)}})}
+function wwQuiz(LVx,keys,isMist){var box=$('#wwMA',LVx),i=0,ok=0;box.scrollIntoView({behavior:'smooth'});
+ function show(){if(i>=keys.length){box.innerHTML='<div class="card" style="text-align:center"><div style="font-size:2rem">'+(ok===keys.length?'🎯':'🌿')+'</div><b>'+ok+' من '+keys.length+' صحيحة</b><p class="small muted">'+(isMist?'ما أخطأتِ فيه عاد إلى الغد، وما أصبتِ فيه ابتعد موعده.':'ما أخطأتِ فيه أُضيف إلى دفتر أخطائك.')+'</p><button class="btn" id="wwAgain">رجوع للدفتر</button></div>';$('#wwAgain',box).onclick=wwMist;try{spCheckBadges()}catch(e){}return}
+  var k=keys[i],x=wwQ(k),en=x.l.en,opts=wwShuffle(x.q[1].map(function(o,j){return [o,j]}));
+  box.innerHTML='<div class="card wwq"'+(en?' dir="ltr" style="text-align:left"':'')+'><div class="small muted"><span dir="rtl">'+(i+1)+' / '+keys.length+' · '+TR[x.tk].icon+'</span> '+esc(x.l.t)+'</div><div style="font-weight:800;margin:.4rem 0">'+esc(x.q[0])+'</div>'+
+   opts.map(function(o){return '<button class="btn ghost opt" data-j="'+o[1]+'">'+esc(o[0])+'</button>'}).join('')+'<div id="wwFb"></div></div>';
+  $$('.opt',box).forEach(function(b){b.onclick=function(){var j=+b.dataset.j,right=j===x.q[2];$$('.opt',box).forEach(function(z){z.disabled=true;if(+z.dataset.j===x.q[2])z.classList.add('r')});if(!right)b.classList.add('w');
+   S.mist=S.mist||{};var m=S.mist[k];
+   if(right){ok++;if(m){m.b=Math.min(4,m.b+1);m.due=addDays(TODAY,WW_MIV[Math.min(3,m.b-1)]);S.mist[k]=m}}
+   else{S.mist[k]={b:0,due:addDays(TODAY,1),from:(m&&m.from)||TODAY}}save();
+   $('#wwFb',box).innerHTML='<p class="'+(right?'okline':'warnline')+'">'+(right?(en?'✓ Correct. ':'✓ صحيح. '):(en?'✗ Answer: ':'✗ الصحيح: ')+'<b>'+esc(x.q[1][x.q[2]])+'</b>. ')+(x.q[3]?esc(x.q[3]):'')+(right&&m&&m.b>=4?(en?' 🌟 Mastered.':' 🌟 أُتقن ويخرج من الدفتر.'):'')+'</p><div class="row"><button class="btn" id="wwN">'+(en?'Next →':'التالي ←')+'</button><button class="btn ghost sm" data-open="'+x.id+'">'+(en?'Open lesson':'افتحي الدرس')+'</button></div>';
+   $('#wwN',box).onclick=function(){i++;show()};bindOpen(box)}})}
+ show()}
+
+// =====================================================================
+// 4) 📈 لوحة إنجازي: خريطة السنة الحرارية، الإيقاع والتوقع، آخر 8 أسابيع
+// =====================================================================
+function wwStats(){var st=startDate(),byDay={},tot=0,qs=0,qn=0;Object.keys(S.done).forEach(function(id){var p=id.split('.');if(!TR[p[0]])return;var d=S.done[id].d;byDay[d]=(byDay[d]||0)+1;tot++;if(S.done[id].n){qs+=S.done[id].s;qn+=S.done[id].n}});
+ var foc=S.focus||{},ft=wwFocusTotals();
+ // الخريطة الحرارية
+ var s0=addDays(st,-parse(st).getDay()),cols=53,cw=15,W=cols*cw+60,H=7*cw+34,svg='<svg viewBox="0 0 '+W+' '+H+'" class="fig" dir="ltr" style="min-width:640px">',lastM=-1;
+ for(var c=0;c<cols;c++)for(var r=0;r<7;r++){var d=addDays(s0,c*7+r),v=(byDay[d]||0)+((foc[d]&&foc[d].m)?Math.min(2,Math.floor(foc[d].m/20)):0),fut=d>TODAY,pre=d<st;
+  if(r===0){var mo=parse(d).getMonth();if(mo!==lastM){lastM=mo;svg+='<text x="'+(W-50-c*cw)+'" y="12" font-size="12" text-anchor="end" fill="var(--muted)">'+parse(d).toLocaleDateString('ar-LY',{month:'short'})+'</text>'}}
+  var op=pre?0:v===0?0:v<2?.3:v<4?.55:v<6?.8:1;
+  svg+='<rect x="'+(W-50-(c+1)*cw+3)+'" y="'+(18+r*cw)+'" width="'+(cw-3)+'" height="'+(cw-3)+'" rx="3" fill="'+(v?'var(--acc)':'var(--soft)')+'" fill-opacity="'+(v?op:pre?.25:fut?.45:1)+'"'+(d===TODAY?' stroke="#f2b134" stroke-width="2"':'')+'><title>'+d+': '+(byDay[d]||0)+' درس'+(foc[d]?' · '+foc[d].m+' د تركيز':'')+'</title></rect>'}
+ ['ح','ث','ء'].forEach(function(t,i){svg+='<text x="'+(W-44)+'" y="'+(29+[0,2,4][i]*cw)+'" font-size="11" text-anchor="start" fill="var(--muted)">'+['الأحد','الثلاثاء','الخميس'][i]+'</text>'});
+ svg+='</svg>';
+ // الإيقاع والتوقع
+ var K=TODAY<st?0:studyIdx(isStudy(TODAY)?addDays(TODAY,1):nextStudy(TODAY)),exp=0;ORDER.forEach(function(k){exp+=Math.min(K,totalOf(k))});
+ var all=0;ORDER.forEach(function(k){all+=totalOf(k)});var pace=exp?tot/exp:0,fc='';
+ if(K>=3&&tot>0){var need=Math.ceil((all-tot)/(tot/K)),fin=studyDate(K+need);fc='بإيقاعك الحالي ('+tot+' درسًا في '+K+' يوم دراسة) تنهين السنة كاملة في <b>'+fmtDate(fin)+'</b>'+(pace>=.95?'، أي في موعدها أو قبله. ممتاز.':'. ولتعودي إلى الموعد: أكملي '+(exp-tot)+' '+(exp-tot>2&&exp-tot<11?'دروس':'درسًا')+' فائتة بدرس إضافي واحد يوميًا.')}
+ else fc='يظهر التوقع بعد 3 أيام دراسة.';
+ // أفضل يوم
+ var wd=[0,0,0,0,0];Object.keys(byDay).forEach(function(d){var g=parse(d).getDay();if(g<5)wd[g]+=byDay[d]});var bw=wd.indexOf(Math.max.apply(null,wd));
+ // آخر 8 أسابيع
+ var cw0=Math.max(0,weekOf(TODAY)),from=Math.max(0,cw0-7),bars='<svg viewBox="0 0 640 234" class="fig" dir="ltr">',bwid=60;
+ for(var w=from;w<=cw0;w++){var x=640-30-bwid-(w-from)*75,y=200;ORDER.forEach(function(k){var d=0;for(var j=0;j<5;j++){var a=at(k,w*5+j);if(a&&isDone(a.id))d++}var hh=d*8.5;if(hh){bars+='<rect x="'+x+'" y="'+(y-hh)+'" width="'+bwid+'" height="'+hh+'" fill="'+TR[k].color+'" rx="2"/>';y-=hh+1}});
+  bars+='<text x="'+(x+bwid/2)+'" y="224" font-size="20" text-anchor="middle" fill="var(--muted)">أ'+(w+1)+'</text>'}
+ bars+='<line x1="25" y1="30" x2="620" y2="30" stroke="var(--line)" stroke-dasharray="4 4"/><text x="620" y="22" font-size="18" text-anchor="start" direction="rtl" fill="var(--muted)">خط الأسبوع الكامل: 20 درسًا</text></svg>';
+ var h='<div class="card hero"><div style="font-size:1.2rem;font-weight:800">📈 لوحة إنجازي</div><div class="muted">صورة سنتك كلها في شاشة واحدة.</div></div>';
+ h+='<div class="card"><div class="wwgrid"><div class="wwtile"><b>'+tot+'</b><small>درسًا منجزًا</small></div><div class="wwtile"><b>'+streak()+'</b><small>أيام متتالية</small></div><div class="wwtile"><b>'+(qn?Math.round(qs/qn*100)+'%':'-')+'</b><small>متوسط الاختبارات</small></div><div class="wwtile"><b>'+Math.round(ft.m/6)/10+'</b><small>ساعة تركيز</small></div><div class="wwtile"><b>'+Object.keys(S.badges||{}).length+'</b><small>وسامًا</small></div><div class="wwtile"><b>'+wwMistStats().mast+'</b><small>خطأ صار إتقانًا</small></div></div></div>';
+ h+='<div class="card"><b>🗓️ خريطة سنتي</b><p class="small muted">كل مربع يوم؛ كلما اشتد اللون زاد إنجازك (الدروس + دقائق التركيز). المربع المؤطَّر بالذهبي هو اليوم.</p><div style="overflow-x:auto">'+svg+'</div></div>';
+ h+='<div class="card"><b>🔮 الإيقاع والتوقع</b><div class="bar" style="height:14px;margin:.6rem 0"><i style="width:'+Math.min(100,Math.round(pace*100))+'%;background:'+(pace>=.85?'var(--ok)':pace>=.6?'var(--warn)':'var(--bad)')+'"></i></div><p class="small">المطلوب حتى نهاية اليوم: <b>'+exp+'</b> · المنجز: <b>'+tot+'</b> ('+Math.round(pace*100)+'%)</p><p>'+fc+'</p>'+(tot?'<p class="small muted">أكثر أيامك إنجازًا: <b>'+DAYN[bw]+'</b>.</p>':'')+'</div>';
+ h+='<div class="card"><b>📊 آخر 8 أسابيع</b><div class="row small" style="margin:.3rem 0">'+ORDER.map(function(k){return '<span><span style="display:inline-block;width:.8rem;height:.8rem;border-radius:3px;background:'+TR[k].color+'"></span> '+TR[k].name+'</span>'}).join('')+'</div>'+bars+'</div>';
+ wwOpen('لوحة إنجازي',h)}
+
+// =====================================================================
+// 5) 🦷 Charting Lab: odontogram FDI/Universal بحالات واقعية + ترتيب خطة العلاج
+// =====================================================================
+var WW_ST=[['caries','Caries','#d1495b'],['filling','Restoration','#3f7cc4'],['sealant','Sealant','#3a9a5b'],['rct','Root filled','#c0392b'],['crown','Crown','#c99a2e'],['implant','Implant','#7a8691'],['missing','Missing','#8b8b8b'],['extract','For extraction','#8e2b8e']];
+var WW_PH=['1 · Urgent care','2 · Disease control','3 · Re-evaluation','4 · Definitive / rehabilitation','5 · Maintenance'];
+var WW_PERM=[[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38]];
+var WW_MIX=[[16,55,54,53,12,11,21,22,63,64,65,26],[46,85,84,83,42,41,31,32,73,74,75,36]];
+var WW_CASES=[
+ {t:'Case 1 · Mrs Salma, 41 · new-patient examination',mix:0,
+  story:'<p>Medically fit. Complains of a “throbbing” lower right back tooth since 3 days, worse at night.</p><ul><li><b>Upper right first molar:</b> large MOD amalgam, margins intact.</li><li><b>Upper right second premolar:</b> disto-occlusal cavity, soft brown dentine.</li><li><b>Upper left first molar:</b> extracted 5 years ago.</li><li><b>Lower left first molar:</b> root-canal treated, restored with a full-coverage crown.</li><li><b>Lower right second molar:</b> deep distal caries, TTP +, periapical radiolucency on the radiograph.</li><li>All four <b>third molars</b> are absent (extracted).</li><li>Every other tooth is sound.</li></ul>',
+  key:{16:['filling'],15:['caries'],26:['missing'],36:['rct','crown'],47:['caries'],18:['missing'],28:['missing'],38:['missing'],48:['missing']},
+  plan:[['Extirpate the pulp of 47 and relieve the pain',0],['Oral hygiene instruction, scale & polish',1],['Composite restoration of 15',1],['Complete the root canal treatment of 47',1],['Review gingival health and caries activity',2],['Cuspal-coverage crown/onlay on 47',3],['Implant to replace 26',3],['Recall examination every 6–12 months',4]],
+  teach:'Pain first, then disease control (caries, endo, hygiene), then <i>prove</i> stability before expensive work. A root-filled molar needs cuspal coverage, but only after the RCT is sound.'},
+ {t:'Case 2 · Mr Adam, 58 · brings an old American chart',mix:0,
+  story:'<p>His previous dentist in the USA used the <b>Universal</b> system. Convert every number to FDI before you chart.</p><ul><li><b>#3</b>: full crown.</li><li><b>#8</b>: mesial composite restoration.</li><li><b>#14</b>: missing.</li><li><b>#19</b>: root canal treatment and crown.</li><li><b>#30</b>: implant-supported crown.</li></ul><p><b>Today you also find:</b> cervical caries on the buccal of the <b>lower left canine</b>; the <b>upper left second premolar</b> is a non-restorable retained root. BPE: generalised code 3.</p>',
+  key:{16:['crown'],11:['filling'],26:['missing'],36:['rct','crown'],46:['implant'],33:['caries'],25:['extract']},
+  plan:[['Extraction of the retained root of 25',1],['Restore 33 cervical lesion (GIC or composite)',1],['Non-surgical periodontal therapy (RSD), with OHI',1],['Re-chart pockets 8–12 weeks after RSD',2],['Replace 25–26 (implants or bridge) once perio is stable',3],['Supportive periodontal care every 3 months',4]],
+  teach:'Universal: 1→16 runs from the upper right third molar to the upper left third molar; 17→32 from the lower left third molar to the lower right third molar. So #3 = 16, #8 = 11, #14 = 26, #19 = 36, #30 = 46. No implant or bridge before periodontal stability is proven at re-evaluation.'},
+ {t:'Case 3 · Rania, 8 · mixed dentition',mix:1,
+  story:'<p>Brought by her mother: swelling “like a pimple” on the gum, lower right, and night pain last week. High caries risk (frequent juice).</p><ul><li><b>Lower right second primary molar:</b> large occluso-distal cavity, buccal sinus tract, non-restorable.</li><li><b>Upper left first primary molar:</b> preformed metal (stainless steel) crown, intact.</li><li><b>Lower left first permanent molar:</b> deep occlusal caries.</li><li><b>Upper first permanent molars (both):</b> fissure sealants present.</li><li><b>Upper left primary canine:</b> exfoliated; the permanent canine is not yet visible.</li></ul>',
+  key:{85:['caries','extract'],64:['crown'],36:['caries'],16:['sealant'],26:['sealant'],63:['missing']},
+  plan:[['Analgesia, then extraction of 85',0],['Restore 36 (and consider pulp status)',1],['Fluoride varnish 22,600 ppm every 3 months + diet advice',1],['Review caries risk and hygiene at 3 months',2],['Space maintainer (band-and-loop) for the 85 space',3],['3-monthly recall while high risk',4]],
+  teach:'Primary teeth in FDI use quadrants 5–8 (55 = upper right second primary molar). A primary molar with a sinus and non-restorable crown is extracted; losing the second primary molar early lets the first permanent molar drift mesially, so plan space maintenance.'}];
+function wwUni(n){var q=Math.floor(n/10),d=n%10;return q===1?9-d:q===2?8+d:q===3?25-d:q===4?24+d:q===5?'ABCDE'[5-d]:q===6?'FGHIJ'[d-1]:q===7?'KLMNO'[5-d]:'PQRST'[d-1]}
+function wwTName(n){var q=Math.floor(n/10),d=n%10,pr=q>4,side=['upper right','upper left','lower left','lower right'][(q-1)%4];
+ return (pr?'primary ':'')+side+' '+(pr?['central incisor','lateral incisor','canine','first molar','second molar']:['central incisor','lateral incisor','canine','first premolar','second premolar','first molar','second molar','third molar'])[d-1]}
+function wwTooth(n,x,up,sts,num,sel){var d=n%10,pr=n>50,mol=pr?d>=4:d>=6,pm=!pr&&(d===4||d===5),w=pr?(mol?36:26):mol?40:pm?32:d===3?30:28,ch=pr?30:38,rl=pr?34:(d===3?54:46);
+ var y0=up?96:204,cx=x,dir=up?-1:1,top=up?y0:y0,has=function(s){return sts.indexOf(s)>=0},miss=has('missing');
+ var crownY=up?y0:y0, cy1=up?y0:y0, cy2=up?y0+ch:y0+ch;// crown occupies y0..y0+ch for both, roots extend away from occlusal plane
+ // occlusal plane between rows is y=150; upper crown y 112..150 roots above, lower crown 150..188? use explicit
+ var cT=up?150-ch:162,cB=up?150:162+ch,rB=up?cT:cB,rE=up?cT-rl:cB+rl;
+ var g='<g class="wwtooth'+(sel?' sel':'')+'" data-n="'+n+'"'+(miss?' opacity=".35"':'')+'><rect x="'+(cx-w/2-3)+'" y="'+Math.min(rE,cT)+'" width="'+(w+6)+'" height="'+(Math.abs(rE-cT)+ch+4)+'" fill="transparent"/>';
+ var roots=mol?(pr?[-w/4,w/4]:[-w/4,w/4]):[0],rw=mol?w/3.2:w/2.4;
+ if(has('implant')){g+='<rect x="'+(cx-7)+'" y="'+Math.min(rB,rE)+'" width="14" height="'+(rl-4)+'" rx="4" fill="#aeb6bd" stroke="#6a737b"/>';for(var k=1;k<6;k++){var yy=rB+dir*k*rl/6.5;g+='<line x1="'+(cx-8)+'" y1="'+yy+'" x2="'+(cx+8)+'" y2="'+(yy+dir*3)+'" stroke="#6a737b" stroke-width="2"/>'}}
+ else roots.forEach(function(o){var bx=cx+o;g+='<path d="M'+(bx-rw/2)+','+rB+' Q'+(bx-rw/3)+','+(rB+dir*rl*.7)+' '+bx+','+rE+' Q'+(bx+rw/3)+','+(rB+dir*rl*.7)+' '+(bx+rw/2)+','+rB+' Z" fill="var(--card)" stroke="var(--muted)" stroke-width="1.5"/>';
+  if(has('rct'))g+='<line x1="'+bx+'" y1="'+rB+'" x2="'+bx+'" y2="'+(rE-dir*5)+'" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>'});
+ g+='<rect class="cr" x="'+(cx-w/2)+'" y="'+cT+'" width="'+w+'" height="'+ch+'" rx="'+(mol?9:12)+'" fill="'+(has('crown')?'#e7c15a':'var(--card)')+'" stroke="'+(has('crown')?'#9c7416':'var(--ink)')+'" stroke-width="2"/>';
+ var occ=up?cB:cT;
+ if(has('sealant'))g+='<line x1="'+(cx-w/2+5)+'" y1="'+(occ-dir*4)+'" x2="'+(cx+w/2-5)+'" y2="'+(occ-dir*4)+'" stroke="#3a9a5b" stroke-width="5" stroke-linecap="round"/>';
+ if(has('filling'))g+='<rect x="'+(cx-w/4)+'" y="'+(cT+ch*.3)+'" width="'+(w/2)+'" height="'+(ch*.4)+'" rx="3" fill="#3f7cc4"/>';
+ if(has('caries'))g+='<circle cx="'+(cx+w/5)+'" cy="'+(cT+ch/2+(has('filling')?0:0))+'" r="'+(pr?6:7)+'" fill="#d1495b"/>';
+ if(has('extract'))g+='<line x1="'+(cx-w/2-2)+'" y1="'+(rB+dir*rl*.35)+'" x2="'+(cx+w/2+2)+'" y2="'+(rB+dir*rl*.55)+'" stroke="#8e2b8e" stroke-width="4"/><line x1="'+(cx-w/2-2)+'" y1="'+(rB+dir*rl*.55)+'" x2="'+(cx+w/2+2)+'" y2="'+(rB+dir*rl*.75)+'" stroke="#8e2b8e" stroke-width="4"/>';
+ if(miss)g+='<line x1="'+(cx-w/2)+'" y1="'+cT+'" x2="'+(cx+w/2)+'" y2="'+(cT+ch)+'" stroke="var(--ink)" stroke-width="4"/><line x1="'+(cx+w/2)+'" y1="'+cT+'" x2="'+(cx-w/2)+'" y2="'+(cT+ch)+'" stroke="var(--ink)" stroke-width="4"/>';
+ if(num)g+='<text x="'+cx+'" y="'+(up?Math.min(rE,cT)-6:Math.max(rE,cB)+16)+'" font-size="13" font-weight="700" text-anchor="middle" fill="var(--muted)">'+n+'</text>';
+ return g+'</g>'}
+function wwChartSVG(lay,marks,num,sel,fb){var n=lay[0].length,sw=46,W=n*sw+40,s='<svg viewBox="0 0 '+W+' 310" class="fig" dir="ltr" style="background:var(--card);border-radius:14px;touch-action:manipulation">';
+ s+='<line x1="'+(W/2)+'" y1="8" x2="'+(W/2)+'" y2="302" stroke="var(--line)" stroke-dasharray="5 5"/><line x1="10" y1="156" x2="'+(W-10)+'" y2="156" stroke="var(--line)"/>';
+ s+='<text x="14" y="150" font-size="11" fill="var(--muted)">R</text><text x="'+(W-22)+'" y="150" font-size="11" fill="var(--muted)">L</text>';
+ lay.forEach(function(row,ri){row.forEach(function(t,i){var x=20+sw/2+i*sw+(i>=n/2?0:0);s+=wwTooth(t,x,ri===0,marks[t]||[],num,sel===t);
+  if(fb&&fb[t]!=null)s+='<circle cx="'+x+'" cy="'+(ri===0?14:296)+'" r="8" fill="'+(fb[t]?'var(--ok)':'var(--bad)')+'"/>'})});
+ return s+'</svg>'}
+function wwChart(ci){S.chart=S.chart||{};if(ci==null){
+  var h='<div class="card hero"><div style="font-size:1.2rem;font-weight:800">🦷 Charting Lab</div><div class="muted">Chart real-style patients on an interactive odontogram (FDI), convert old Universal charts, then sequence the treatment plan like a clinician.</div></div>';
+  h+=WW_CASES.map(function(c,i){var b=S.chart[i];return '<div class="card session" style="--tc:var(--c-dental)"><div class="ic">'+(i===2?'🧒':'🧑')+'</div><div class="body"><div class="tt">'+c.t+'</div>'+(b!=null?'<span class="badge ok">Best '+b+'%</span>':'')+'<div class="row" style="margin-top:.4rem"><button class="btn sm" data-ci="'+i+'">'+(b!=null?'Chart again':'Start')+'</button></div></div></div>'}).join('');
+  h+='<div class="card small"><b>Legend</b><div style="margin-top:.3rem">'+WW_ST.map(function(s){return '<span class="wwchip" style="background:'+s[2]+';color:#fff;border-color:transparent">'+s[1]+'</span>'}).join('')+'</div><p class="muted">Tap a tooth, then tap every finding that applies. Teeth you leave untouched count as sound.</p></div>';
+  wwOpen('Charting Lab',h,function(LVx){$$('[data-ci]',LVx).forEach(function(b){b.onclick=function(){wwChart(+b.dataset.ci)}})},true);return}
+ var c=WW_CASES[ci],lay=c.mix?WW_MIX:WW_PERM,marks={},sel=null,num=true,checked=false,plan={};
+ var h='<div class="card"><b>'+c.t+'</b>'+c.story+'</div><div class="card"><div class="row" style="justify-content:space-between"><b>Odontogram'+(c.mix?' · mixed dentition':'')+'</b><label class="small"><input type="checkbox" id="wwNum" checked> show numbers</label></div><div style="overflow-x:auto"><div id="wwSvg" style="min-width:'+(c.mix?480:600)+'px"></div></div><div id="wwSel" class="small" style="margin-top:.4rem"></div></div>';
+ h+='<div class="card wwphase"><b>Sequence the treatment plan</b><p class="small muted">Assign each item to its phase.</p>'+c.plan.map(function(p,i){return '<div class="it"><span>'+p[0]+'</span><select data-pi="'+i+'"><option value="">choose phase…</option>'+WW_PH.map(function(ph,j){return '<option value="'+j+'">'+ph+'</option>'}).join('')+'</select><span class="small" data-pf="'+i+'"></span></div>'}).join('')+'</div>';
+ h+='<div class="card"><div class="row"><button class="btn" id="wwCheck">Check my chart</button><button class="btn ghost" id="wwBackC">All cases</button></div><div id="wwRes"></div></div>';
+ wwOpen('Charting Lab',h,function(LVx){var fb=null;
+  function draw(){$('#wwSvg',LVx).innerHTML=wwChartSVG(lay,marks,num,sel,fb);$$('.wwtooth',LVx).forEach(function(g){g.onclick=function(){sel=+g.dataset.n;draw();panel()}})}
+  function panel(){if(sel==null){$('#wwSel',LVx).innerHTML='<span class="muted">Tap a tooth to chart it.</span>';return}var m=marks[sel]||[];
+   $('#wwSel',LVx).innerHTML='<b>'+sel+'</b> · Universal <b>#'+wwUni(sel)+'</b> · '+wwTName(sel)+'<div>'+WW_ST.map(function(s){var on=m.indexOf(s[0])>=0;return '<button class="wwchip" data-s="'+s[0]+'" aria-pressed="'+on+'"'+(on?' style="background:'+s[2]+'"':'')+'>'+s[1]+'</button>'}).join('')+'<button class="wwchip" data-s="clear">Sound ↺</button></div>';
+   $$('[data-s]',LVx).forEach(function(b){b.onclick=function(){var s=b.dataset.s,m=marks[sel]||[];if(s==='clear')m=[];else{var i=m.indexOf(s);if(i>=0)m.splice(i,1);else m.push(s)}if(m.length)marks[sel]=m;else delete marks[sel];fb=null;draw();panel()}})}
+  draw();panel();
+  $('#wwNum',LVx).onchange=function(){num=this.checked;draw()};
+  $$('[data-pi]',LVx).forEach(function(s){s.onchange=function(){plan[s.dataset.pi]=s.value}});
+  $('#wwBackC',LVx).onclick=function(){wwChart()};
+  $('#wwCheck',LVx).onclick=function(){var teeth={},good=0,bad=0,keyN=0,lines=[];fb={};
+   Object.keys(c.key).concat(Object.keys(marks)).forEach(function(t){teeth[t]=1});
+   Object.keys(teeth).forEach(function(t){var k=c.key[t]||[],m=marks[t]||[],ok=k.filter(function(x){return m.indexOf(x)>=0}).length,ex=m.filter(function(x){return k.indexOf(x)<0}).length;keyN+=k.length;good+=ok;bad+=ex;
+    var right=ok===k.length&&!ex;fb[t]=right;if(!right)lines.push('<div class="wwfeed"><span class="no">✗ '+t+' (#'+wwUni(+t)+')</span>: expected <b>'+(k.length?k.map(function(x){return WW_ST.filter(function(s){return s[0]===x})[0][1]}).join(' + '):'sound')+'</b>'+(m.length?', you charted '+m.map(function(x){return WW_ST.filter(function(s){return s[0]===x})[0][1]}).join(' + '):', you left it unmarked')+'.</div>')});
+   var cp=keyN?good/(keyN+bad):0,pg=0;c.plan.forEach(function(p,i){var v=plan[i],ok=v!==''&&v!=null&&+v===p[1];if(ok)pg++;var e=$('[data-pf="'+i+'"]',LVx);e.innerHTML=ok?'<span class="okline">✓</span>':'<span class="warnline">→ '+WW_PH[p[1]]+'</span>'});
+   var pp=pg/c.plan.length,tot=Math.round((cp*.7+pp*.3)*100);S.chart[ci]=Math.max(S.chart[ci]||0,tot);save();try{spCheckBadges()}catch(e){}draw();
+   $('#wwRes',LVx).innerHTML='<div class="score">Chart '+Math.round(cp*100)+'% · Plan '+pg+'/'+c.plan.length+' · <b>Total '+tot+'%</b></div>'+(lines.length?lines.join(''):'<p class="okline">✓ Every tooth charted correctly.</p>')+'<div class="tip" style="margin-top:.5rem"><b>Teaching point.</b> '+c.teach+'</div>'+(ci<WW_CASES.length-1?'<button class="btn" id="wwNext" style="margin-top:.5rem">Next case →</button>':'');
+   var nb=$('#wwNext',LVx);if(nb)nb.onclick=function(){wwChart(ci+1)}}},true)}
+
+// =====================================================================
+// الربط: لوحة «أدواتي الذكية» في اليوم، أوسمة جديدة، روابط اختبار ?ww=
+// =====================================================================
+try{SP_BADGES.push(
+ ['focus5','🎧','تركيز عميق','5 جلسات تركيز مكتملة',function(){return wwFocusTotals().n>=5}],
+ ['mist10','📕','أتعلم من أخطائي','10 أخطاء صارت إتقانًا',function(){return wwMistStats().mast>=10}],
+ ['chart3','🦷','مخطِّطة ماهرة','80% فأكثر في حالات Charting Lab الثلاث',function(){var c=S.chart||{};return [0,1,2].every(function(i){return (c[i]||0)>=80})}])}catch(e){}
+function wwHub(){var ms=wwMistStats(),td=(S.focus||{})[TODAY],cb=Object.keys(S.chart||{}).length;
+ return '<div class="card sphub wwhub"><b>🚀 أدواتي الذكية</b>'+wwStrip()+'<div class="tbgrid" style="margin-top:.5rem">'+
+ [['pray','🕌','يومي مع الصلاة','المواقيت وجدول الدراسة'],['focus','🎧','وضع التركيز',td?td.m+' د اليوم':'35 د بلا مقاطعة'],['mist','📕','دفتر أخطائي',ms.due?ms.due+' للمراجعة اليوم':ms.all?ms.mast+' أُتقن':'يُجمع تلقائيًا'],['stats','📈','لوحة إنجازي','خريطة السنة والتوقع'],['chart','🦷','Charting Lab',cb?cb+' / 3 cases':'Odontogram cases']]
+ .map(function(x){return '<button class="tbbtn" data-ww="'+x[0]+'"><span class="e">'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></button>'}).join('')+'</div></div>'}
+function wwGo(k){({pray:function(){wwDay()},focus:function(){wwFocus()},mist:wwMist,stats:wwStats,chart:function(){wwChart()}})[k]()}
+var _wwRT=rToday;rToday=function(){_wwRT();var el=$('#v-today');try{wwHarvest()}catch(e){}
+ var anchor=$('.sphub',el)||$('.hero',el);if(anchor)anchor.insertAdjacentHTML('afterend',wwHub());
+ $$('[data-ww]',el).forEach(function(b){b.onclick=function(){wwGo(b.dataset.ww)}})};
+if(cur==='today')try{rToday()}catch(e){}
+(function(){var m=/[?&]ww=(\w+)/.exec(location.search);if(m)setTimeout(function(){if(/^chart\d$/.test(m[1]))wwChart(+m[1].slice(5));else if(m[1]==='run')wwFocusRun({tk:'quran',min:1,snd:'silent'});else wwGo(m[1])},400)})();
+
 })();
 
 </script>
