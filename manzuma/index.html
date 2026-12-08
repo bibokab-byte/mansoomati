@@ -5017,6 +5017,7 @@ var CA_DOCS=[
 ['d13','شهادات حسن السيرة من الشرطة (عند الدعوة فقط)'],
 ['d14','صور شخصية بالمقاس المطلوب'],
 ['d15','سجل تطعيمات الطفلين (تطلبه المدارس في كندا)']];
+function caActiveTasks(){return CA_TASKS}
 function caTaskDone(id){return !!S.caT[id]}
 function caTasksStat(){var all=CA_TASKS.concat(CA_DOCS),d=all.filter(function(x){return caTaskDone(x[0])}).length;return {d:d,n:all.length}}
 function caNextTask(){for(var i=0;i<CA_TASKS.length;i++)if(!caTaskDone(CA_TASKS[i][0]))return CA_TASKS[i];return null}
@@ -5238,12 +5239,12 @@ function caJobs(){var J=[['🦷','مساعدة طبيب أسنان (Dental Assis
 // =====================================================================
 function caTasks(){var t=caTasksStat();
  var h='<div class="card"><b>✅ مهامي بالتواريخ</b><div class="cameter"><i style="width:'+Math.round(t.d/t.n*100)+'%"></i></div><div class="small muted">'+t.d+' من '+t.n+' (مهام ووثائق). التواريخ مقترحة؛ لو تأخرتِ في واحدة لا بأس، المهم التسلسل.</div></div><div class="card">';
- var grp='';CA_TASKS.forEach(function(x){var dn=caTaskDone(x[0]),late=!dn&&x[1]<TODAY;h+='<label class="catask'+(dn?' ok':'')+(late?' late':'')+'"><input type="checkbox" data-ct="'+x[0]+'"'+(dn?' checked':'')+'><div><span class="dt">'+caDate(x[1])+' · '+x[2]+(late?' · متأخرة':'')+(dn?' · أُنجزت '+S.caT[x[0]]:'')+'</span><br><b>'+x[3]+'</b></div></label>'});
+ var grp='';caActiveTasks().forEach(function(x){var dn=caTaskDone(x[0]),late=!dn&&x[1]&&x[1]<TODAY;h+='<label class="catask'+(dn?' ok':'')+(late?' late':'')+'"><input type="checkbox" data-ct="'+x[0]+'"'+(dn?' checked':'')+'><div><span class="dt">'+caDate(x[1])+' · '+x[2]+(late?' · متأخرة':'')+(dn?' · أُنجزت '+S.caT[x[0]]:'')+'</span><br><b>'+x[3]+'</b></div></label>'});
  h+='</div><div class="card"><b>📁 وثائقي</b><p class="small muted">علّمي كل وثيقة صارت جاهزة (أصل + ترجمة معتمدة إن لزم + نسخة رقمية).</p>';
  CA_DOCS.forEach(function(x){var dn=caTaskDone(x[0]);h+='<label class="catask'+(dn?' ok':'')+'"><input type="checkbox" data-ct="'+x[0]+'"'+(dn?' checked':'')+'><div><b>'+x[1]+'</b></div></label>'});
  h+='</div><div class="card"><button class="btn ghost" id="caCopy">📋 نسخ قائمة المتبقي (لإرسالها لزوجك)</button></div>';
  caPage('مهامي ووثائقي',h,function(LV){$$('[data-ct]',LV).forEach(function(c){c.onchange=function(){if(c.checked)S.caT[c.dataset.ct]=TODAY;else delete S.caT[c.dataset.ct];save();caCheckBadges();var row=c.closest('.catask');row.classList.toggle('ok',c.checked)}});
-  $('#caCopy',LV).onclick=function(){var L=['🇨🇦 المتبقي في طريق كندا:'];CA_TASKS.forEach(function(x){if(!caTaskDone(x[0]))L.push('- ('+x[1]+') '+x[3])});L.push('الوثائق الناقصة:');CA_DOCS.forEach(function(x){if(!caTaskDone(x[0]))L.push('- '+x[1])});var s=L.join('\n');try{navigator.clipboard.writeText(s).then(function(){toast('نُسخت ✓')},function(){prompt('انسخي:',s)})}catch(e){prompt('انسخي:',s)}}})}
+  $('#caCopy',LV).onclick=function(){var L=['🇨🇦 المتبقي في طريق كندا:'];caActiveTasks().forEach(function(x){if(!caTaskDone(x[0]))L.push('- ('+(x[1]||'عند حدوثه')+') '+x[3])});L.push('الوثائق الناقصة:');CA_DOCS.forEach(function(x){if(!caTaskDone(x[0]))L.push('- '+x[1])});var s=L.join('\n');try{navigator.clipboard.writeText(s).then(function(){toast('نُسخت ✓')},function(){prompt('انسخي:',s)})}catch(e){prompt('انسخي:',s)}}})}
 
 // =====================================================================
 // 10) الميزانية
@@ -5258,7 +5259,7 @@ function caCost(){var R=[['NDEB: التحقق من الوثائق',900],['NDEB: 
 // الربط: أوسمة، بطاقة في اليوم، روابط ?ca=
 // =====================================================================
 try{SP_BADGES.push(
- ['ca1','🍁','بداية الطريق','3 مهام في طريق كندا',function(){return CA_TASKS.filter(function(x){return caTaskDone(x[0])}).length>=3}],
+ ['ca1','🍁','بداية الطريق','3 مهام في طريق كندا',function(){return caActiveTasks().filter(function(x){return caTaskDone(x[0])}).length>=3}],
  ['ca2','📚','جاهزة لـ AFK','5 دروس AFK بنسبة 75% فأكثر',function(){return caAfkStat().pass>=5}],
  ['ca3','🎙️','صوتي بالإنجليزية','5 بطاقات تحدث IELTS',function(){return Object.keys(S.caSp).length>=5}])}catch(e){}
 function caCheckBadges(){try{spCheckBadges()}catch(e){}}
@@ -5268,6 +5269,76 @@ function caCard(){var r=caReady(),nx=caNextTask();
 var _caRT=rToday;rToday=function(){_caRT();var el=$('#v-today');var anchor=$('.wwhub',el)||$('.sphub',el)||$('.hero',el);if(anchor){anchor.insertAdjacentHTML('afterend',caCard());caBind(el)}};
 if(cur==='today')try{rToday()}catch(e){}
 (function(){var m=/[?&]ca=(\w+)/.exec(location.search);if(m)setTimeout(function(){if(/^afk\d+$/.test(m[1]))caAfkLesson(+m[1].slice(3));else if(m[1]==='mock')caMock();else caGo(m[1])},500)})();
+
+// ================= 🕊️ طريق المفوضية (UNHCR) إلى كندا — 8 ديسمبر 2026 =================
+// يُحقن بعد canada.js. يجعل إعادة التوطين الطريق الأول، وExpress Entry طريقًا ثانويًا. معلومات للتخطيط لا استشارة قانونية.
+if(!S.caX.route)S.caX.route='ref';
+function caRoute(){return S.caX.route==='ee'?'ee':'ref'}
+var CA_TASKS_R=[
+['r1','2026-12-15','المفوضية','تأكدي أن ملف الأسرة لدى المفوضية محدّث: كل الأفراد مسجلون (ومنهم الطفلان)، العنوان والهاتف الحاليان، والوثائق سارية. للتواصل في ليبيا: الخط 1504 أو واتساب المفوضية. لا وسطاء.'],
+['r2','2026-12-31','الوثائق','صوّري كل الوثائق واحفظي 3 نسخ آمنة (هاتف وسحابة، فلاشة، ونسخة ورقية عند قريب)، ومعها وثائق المفوضية ورقم الملف.'],
+['r3','2027-01-15','المقابلات','اكتبي «سيرة الأسرة» بتواريخ دقيقة: الدراسة، الامتياز، العمل، السكن في السودان، تاريخ الخروج وطريقه، والسكن في ليبيا. يراجعها زوجك معك. المقابلات تسأل عنها، والصدق والاتساق أهم شيء.'],
+['r4','2027-01-31','المهنة','ما أمكن من الجامعة والمجلس الطبي السوداني (الكشف، الشهادة، الامتياز، حسن السيرة). وإن تعذّر فاحتفظي بأي إثبات (بطاقة جامعية، صور شهادات، كشوف قديمة)، لأن لـ NDEB مسارًا للوثائق البديلة.'],
+['r5','2027-01-31','الخبرة','رسائل خبرة من أماكن عملك السابقة، ولو بصيغة بسيطة موقعة ومختومة.'],
+['r6','2027-02-28','الكفالة','قائمة بمن تعرفون في كندا (أقارب، أصدقاء، مسجد، جمعية سودانية). الكفالة الخاصة يتقدم بها الكفيل من كندا عبر جهة معتمدة (SAH) أو مجموعة كفلاء، وقد تكون طريقًا إضافيًا.'],
+['r7','2027-03-01','التعلم','استمري في الكورس السريري والإنجليزية ودروس AFK: كل ما تتعلمينه الآن يختصر سنة بعد الوصول.'],
+['r8','','المقابلة','عند الاتصال بكم لمقابلة إعادة التوطين: يحضر كل أفراد الأسرة ومعهم كل الوثائق. أجيبي بصدق واتساق، ولا تدفعي مالًا لأي أحد.'],
+['r9','','السفر','بعد القبول: الفحص الطبي وتحضير السفر عبر المنظمة الدولية للهجرة (IOM). تكلفة السفر قرض حكومي يبدأ سداده بعد 12 شهرًا من الوصول.'],
+['r10','','الوصول','الأسبوع الأول: رقم SIN، البطاقة الصحية، حساب بنكي، تسجيل الطفلين في المدرسة، إعانة الأطفال CCB، ومتابعة مقدم خدمة RAP.'],
+['r11','','الوصول','الشهر الأول: تقييم اللغة ودروس LINC المجانية، وطلب برنامج دعم المهنيين الدوليين في وكالة الاستقرار.'],
+['r12','','NDEB','الأشهر 1-3: فتح ملف NDEB والتحقق من الوثائق (مع مسار الوثائق البديلة إن لزم)، وعمل مؤقت في عيادة أسنان.'],
+['r13','','AFK','السنة الأولى: AFK في فبراير أو أغسطس داخل كندا. اختبار IELTS لهيئة الترخيص قرب موعد التقديم، لأن صلاحيته سنتان. وقرض Windmill للرسوم إن لزم.'],
+['r14','','الترخيص','السنتان 2-3: ACJ ثم NDECC ثم شهادة NDEB وترخيص المقاطعة.']];
+CA_DOCS.push(['d16','وثائق المفوضية لكل فرد في الأسرة (وثيقة التسجيل/اللجوء) ورقم الملف، مع صور منها'],['d17','ما يثبت الإقامة في ليبيا والتنقل منذ مغادرة السودان (عقود سكن، إقامات، تواريخ)']);
+caActiveTasks=function(){return caRoute()==='ref'?CA_TASKS_R:CA_TASKS};
+caTasksStat=function(){var all=caActiveTasks().concat(CA_DOCS),d=all.filter(function(x){return caTaskDone(x[0])}).length;return {d:d,n:all.length}};
+caNextTask=function(){var T=caActiveTasks();for(var i=0;i<T.length;i++)if(!caTaskDone(T[i][0]))return T[i];return null};
+var _caDate=caDate;caDate=function(s){return s?_caDate(s):'عند حدوثه'};
+CA_TILES.unshift(['ref','🕊️','طريق المفوضية','إعادة التوطين: الطريق الأول']);
+CA_TILES.forEach(function(t){if(t[0]==='imm'){t[2]='الهجرة الاقتصادية';t[3]='Express Entry: خيار ثانٍ'}});
+var CA_FRAUD='<div class="cawarn">🛑 <b>تحذير من الاحتيال:</b> إعادة التوطين <b>مجانية تمامًا</b>، ولا يمكن شراؤها أو «تسريعها». المفوضية لا تقبل طلبات مباشرة لإعادة التوطين، وكندا لا تأخذ مالًا مقابلها. من يطلب مالًا، أو يعد بملف أو مقابلة أو «قائمة كندا»، أو يتواصل عبر صفحات وأرقام غير رسمية، فهو محتال. لا تعطي وثائقك الأصلية أو رقم ملفك لأحد. بلّغي المفوضية عبر قنواتها الرسمية.</div>';
+
+function caRef(){var h=CA_WARN+CA_FRAUD+
+ '<div class="card"><b>🕊️ كيف تجري إعادة التوطين إلى كندا؟</b><ol class="small"><li><b>لا يوجد طلب مباشر.</b> المفوضية تحدد من تحيلهم بناءً على الحاجة والهشاشة، ويجب أن تكونوا مسجلين لديها.</li><li><b>الإحالة:</b> ترسل المفوضية الملف إلى دولة إعادة توطين، وهي تختار الدولة لا أنتم.</li><li><b>كندا تقرر:</b> ضابط تأشيرات كندي يجري مقابلة، ثم فحص طبي وأمني وجنائي.</li><li><b>السفر:</b> تنظمه المنظمة الدولية للهجرة (IOM)، وتكلفته قرض حكومي يُسدد بعد الوصول.</li><li><b>الوصول بإقامة دائمة:</b> تصلون مقيمين دائمين، فتبدئين مسار NDEB والعمل فورًا.</li></ol><p class="small muted">المدة لا يمكن التنبؤ بها، من أشهر إلى سنوات، والإحالة ليست مضمونة. احتياجات إعادة التوطين في العالم أكبر بكثير من الأماكن المتاحة، والمفوضية في ليبيا تقول إن الفرص في تراجع.</p></div>'+
+ '<div class="card"><b>🇨🇦 برامج كندا الثلاثة</b><table class="catbl"><tr><th>البرنامج</th><th>كيف</th><th>الدعم</th></tr><tr><td><b>GAR</b> لاجئون بمساعدة الحكومة</td><td>إحالة من المفوضية</td><td>دخل شهري من الحكومة حتى سنة (برنامج RAP) + سكن مؤقت + مساعدة في الاستقرار</td></tr><tr><td><b>BVOR</b> المختلط</td><td>إحالة من المفوضية + كفلاء من كندا</td><td>دعم مالي مشترك 6 أشهر، ودعم اجتماعي من الكفلاء 12 شهرًا</td></tr><tr><td><b>PSR</b> الكفالة الخاصة</td><td>جهة معتمدة SAH (مساجد وجمعيات كثيرة منها) أو مجموعة من 5 مواطنين/مقيمين أو كفيل مجتمعي، تتقدم هي من كندا</td><td>الكفلاء يتكفلون بالمال والدعم 12 شهرًا عادة</td></tr></table>'+
+ '<p class="small"><b>أرقام 2026-2028 (كل سنة):</b> 13,250 لاجئًا بمساعدة الحكومة، 16,000 بالكفالة الخاصة، 50 للمختلط. ولخصوص السودان: خططت كندا لإعادة توطين 4,000 سوداني وعائلاتهم حتى نهاية 2026، وأضافت 350 مكانًا لكفالة الجهات المعتمدة في 2025. أما سياسة «مجموعات الخمسة» الخاصة بالسودانيين (دون اشتراط وثيقة لجوء) فأُغلقت في 31 ديسمبر 2025.</p><p class="small muted">في الكفالة الخاصة غالبًا يشترط الاعتراف بصفة اللاجئ (من المفوضية أو دولة) لمجموعات الخمسة والكفلاء المجتمعيين، لا للجهات المعتمدة SAH.</p>'+
+ caL('https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-outside-canada.html','IRCC: إعادة التوطين')+caL('https://www.canada.ca/en/immigration-refugees-citizenship/services/sudan2023/resettlement.html','كندا والسودان')+caL('https://help.unhcr.org/canada/','UNHCR Canada')+'</div>'+
+ '<div class="card"><b>✋ ما بيدكما وما ليس بيدكما</b><table class="catbl"><tr><th>بيدكما ✅</th><th>ليس بيدكما ⏳</th></tr><tr><td><ul class="small"><li>تحديث الملف لدى المفوضية (أفراد، عنوان، هاتف)</li><li>الرد على الاتصالات وحضور المواعيد</li><li>حفظ الوثائق ونسخها</li><li>الصدق والاتساق في المقابلات</li><li>البحث عن كفيل خاص عبر المعارف</li><li>الإنجليزية وطب الأسنان من الآن</li><li>الادخار والاستعداد النفسي للأطفال</li></ul></td><td><ul class="small"><li>هل تُحال الأسرة أم لا</li><li>إلى أي دولة تكون الإحالة</li><li>توقيت المقابلات والقرار</li><li>عدد الأماكن المتاحة كل سنة</li></ul></td></tr></table><p class="small">لذلك الخطة الذكية: نستعد لكل شيء بيدنا، ونترك ما ليس بيدنا لله، ونُبقي Express Entry خيارًا ثانيًا مفتوحًا.</p></div>'+
+ '<div class="card"><b>📁 وثائق احفظيها جيدًا</b><ul class="small"><li>وثائق المفوضية لكل فرد ورقم الملف.</li><li>الجوازات (ولو منتهية) وشهادات الميلاد وعقد الزواج.</li><li>شهادة طب الأسنان والكشف والامتياز وأي إثبات للترخيص في السودان.</li><li>رسائل الخبرة، وسجل تطعيمات الطفلين، والتقارير الطبية المهمة.</li><li>ما يثبت تاريخ الخروج من السودان والإقامة في ليبيا.</li></ul><button class="btn sm" data-cago="tasks">✅ قائمة المهام والوثائق</button></div>'+
+ '<div class="card"><b>🏠 بعد الوصول: الدعم المتاح</b><ul class="small"><li><b>RAP:</b> للاجئين بمساعدة الحكومة: استقبال في المطار، سكن مؤقت، مساعدة في إيجاد سكن، أساسيات البيت، ودخل شهري حتى سنة أو حتى الاستقلال المالي.</li><li><b>قرض الهجرة:</b> يغطي النقل إلى كندا، ويبدأ سداده بعد 12 شهرًا بأقساط، ويمكن مراجعة الخطة عند العجز.</li><li><b>الإنجليزية مجانًا:</b> تقييم اللغة ثم دروس LINC المجانية للمقيمين الدائمين واللاجئين، وكثير منها بحضانة للأطفال.</li><li><b>دعم المهنيين:</b> وكالات الاستقرار المجانية تقدم إرشادًا مهنيًا وبرامج جسرية للمهن الصحية، وبعض المقاطعات لها برامج للعاملين الصحيين المدربين دوليًا.</li><li><b>تمويل المعادلة:</b> قروض Windmill Microlending للمهاجرين واللاجئين المهرة حتى 15,000 دولار بفائدة ثابتة نحو 6.7% للاختبارات والدورات ورسوم الترخيص.</li><li><b>إعانة الأطفال CCB</b> والتأمين الصحي الحكومي، وخطة صحية مؤقتة فيدرالية (IFHP) للاجئين المعاد توطينهم حتى يبدأ تأمين المقاطعة.</li><li><b>NDEB:</b> لا تشترط الإقامة، ولها مسار للوثائق البديلة لمن تعذّر عليه الحصول على وثائقه بسبب الظروف.</li></ul>'+caL('https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/financial.html','الدعم المالي للاجئين')+caL('https://windmillmicrolending.org/','Windmill')+'</div>'+
+ '<div class="card"><b>🔁 الطريق الثاني يبقى مفتوحًا</b><p class="small">Express Entry (الهجرة الاقتصادية) لا يتعارض مع ملف المفوضية، ويعتمد على النقاط واللغة والخبرة. احتفظنا بكل أدواته (الحاسبة وIELTS والمسارات).</p><button class="btn sm ghost" data-cago="imm">🛂 الهجرة الاقتصادية</button> <button class="btn sm ghost" data-cago="crs">🧮 حاسبة النقاط</button></div>'+
+ '<div class="card small muted">⚖️ هذه معلومات عامة للتخطيط، وليست استشارة قانونية ولا تقييمًا لحالتكم. لأي سؤال عن ملفكم: المفوضية عبر قنواتها الرسمية فقط، أو محامٍ أو مستشار مرخّص (سجل CICC).</div>';
+ caPage('طريق المفوضية',h)}
+
+// خارطة الطريق حسب الطريق المختار
+var _caRoadEE=caRoad;
+caRoad=function(){if(caRoute()==='ee')return _caRoadEE();
+ var P=[['الآن ← مارس 2027','ترتيب ما بيدنا','تحديث ملف المفوضية، حفظ الوثائق، كتابة «سيرة الأسرة»، رسائل الخبرة، والبحث عن كفيل خاص محتمل. الكورس السريري والإنجليزية مستمران.',['r1','r2','r3','r4','r5','r6']],
+ ['الانتظار (مدة غير معروفة)','الاستعداد الهادئ','نستثمر الانتظار: الكورس السريري ودروس AFK والإنجليزية بانتظام. ونعيد النظر كل 6 أشهر في Express Entry خيارًا ثانيًا.',['r7']],
+ ['إن جاءت الإحالة','المقابلة والسفر','مقابلة الضابط الكندي، الفحص الطبي، الفحص الأمني، ثم السفر عبر IOM.',['r8','r9']],
+ ['الأشهر الأولى في كندا','الاستقرار','RAP، السكن، المدارس، CCB، LINC المجانية، ثم عمل مؤقت في عيادة.',['r10','r11']],
+ ['السنة الأولى','بداية المعادلة','ملف NDEB، ثم AFK داخل كندا دون تأشيرة سفر، ثم IELTS للترخيص.',['r12','r13']],
+ ['السنتان 2-3','الترخيص','ACJ وNDECC، أو برنامج تأهيل جامعي أو BTDPC، ثم الترخيص.',['r14']]];
+ var h=CA_WARN+'<div class="card"><b>🗺️ الطريق في سطر (طريق المفوضية):</b> نرتب ما بيدنا ← ننتظر ونحن نتعلم ← المقابلة والسفر إن جاءت الإحالة ← الاستقرار ← NDEB وAFK ← الترخيص.<p class="small muted">لا أحد يعرف موعد الإحالة، لذلك الخطة لا تعتمد عليه: كل ما نتعلمه الآن يفيد في أي بلد.</p><button class="btn sm ghost" id="caSwEE">عرض خارطة Express Entry بدلًا منها</button></div><div class="card"><div class="catl">';
+ P.forEach(function(p){var ds=p[3].filter(caTaskDone).length,dn=ds===p[3].length;h+='<div class="ph'+(dn?' done':'')+'"><div class="small muted">'+p[0]+'</div><b>'+p[1]+'</b><div>'+p[2]+'</div><div class="small muted">المهام: '+ds+' / '+p[3].length+(dn?' ✓':'')+'</div></div>'});
+ h+='</div></div><div class="card small"><b>ماذا تغيّر في طريق المفوضية؟</b><ul><li>AFK يصير بعد الوصول داخل كندا، فلا حاجة لتأشيرة زيارة.</li><li>IELTS لا يلزم للهجرة هنا، بل لهيئة الترخيص، فيُؤجَّل لقرب التقديم لأن صلاحيته سنتان، وتوفّرين رسومه الآن.</li><li>الإنجليزية نفسها تبقى أولوية: المقابلة والاستقرار والعمل.</li></ul></div>';
+ caPage('خارطة الطريق',h,function(LV){$('#caSwEE',LV).onclick=function(){S.caX.route='ee';save();caRoad()}})};
+var _caRoadEE0=_caRoadEE;_caRoadEE=function(){_caRoadEE0();var LV=document.getElementById('lesson'),w=LV.querySelector('.wrap');if(w){w.insertAdjacentHTML('afterbegin','<div class="card"><button class="btn sm ghost" id="caSwRef">🕊️ العودة لخارطة طريق المفوضية (الأولى)</button></div>');$('#caSwRef',LV).onclick=function(){S.caX.route='ref';save();caRoad()}}};
+
+// صفحة المهام حسب الطريق
+var _caTasksBase=caTasks;
+caTasks=function(){_caTasksBase();
+ var LV=document.getElementById('lesson'),w=LV.querySelector('.wrap');if(w){w.insertAdjacentHTML('afterbegin','<div class="card"><div class="wwopt">'+[['ref','🕊️ مهام طريق المفوضية'],['ee','🛂 مهام Express Entry']].map(function(o){return '<button class="btn sm ghost" data-rt="'+o[0]+'" aria-pressed="'+(caRoute()===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>');
+  $$('[data-rt]',LV).forEach(function(b){b.onclick=function(){S.caX.route=b.dataset.rt;save();caTasks()}})}};
+
+// اللوحة: سطر الطريق المختار + حقائق طريق المفوضية
+var _caHubBase=caHub;
+caHub=function(){_caHubBase();var LV=document.getElementById('lesson'),w=LV.querySelector('.wrap');if(!w)return;var hero=w.querySelector('.cahero');
+ var sw='<div class="card"><b>طريقي الأول:</b><div class="wwopt" style="margin-top:.35rem">'+[['ref','🕊️ المفوضية (إعادة التوطين)'],['ee','🛂 الهجرة الاقتصادية']].map(function(o){return '<button class="btn sm ghost" data-rt="'+o[0]+'" aria-pressed="'+(caRoute()===o[0])+'">'+o[1]+'</button>'}).join('')+'</div><div class="small muted" style="margin-top:.3rem">يغيّر الخارطة والمهام. الطريق الآخر يبقى متاحًا.</div></div>';
+ if(hero)hero.insertAdjacentHTML('afterend',sw);
+ if(caRoute()==='ref'){var facts=w.querySelector('ol.canote');if(facts)facts.insertAdjacentHTML('afterbegin','<li><b>إعادة التوطين لا تُطلب ولا تُشترى:</b> المفوضية تحيل وكندا تقرر. ما بيدك: ملف محدّث، وثائق محفوظة، مقابلة صادقة، وتعلّم مستمر. ومن يطلب مالًا فهو محتال.</li><li><b>تصلين بإقامة دائمة:</b> فتبدئين NDEB وAFK داخل كندا فورًا، مع دخل RAP سنة ودروس إنجليزية مجانية وقروض للمعادلة.</li>');var hd=facts&&facts.parentNode.querySelector('b');if(hd)hd.textContent='🔑 أهم الحقائق التي اكتشفتها لكِ'}
+ $$('[data-rt]',LV).forEach(function(b){b.onclick=function(){S.caX.route=b.dataset.rt;save();caHub()}});caBind(w)};
+var _caGoBase=caGo;caGo=function(k){if(k==='ref')return caRef();return _caGoBase(k)};
 
 })();
 
