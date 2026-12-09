@@ -429,6 +429,53 @@ a.btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;bo
 @media (max-width:700px){.zbbands{grid-template-columns:repeat(2,minmax(0,1fr))}.zbhero{flex-direction:column;text-align:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.top .theme,nav.tabs,button,.deposit,.timer{display:none!important}.view{display:none!important}.view.on{display:block!important}}
+/* ===== مدرسة المحاسبة: عناصر الشرح المبسّط ===== */
+.ax-box{border-radius:14px;padding:12px 16px;margin:14px 0;border:1px solid var(--line)}
+.ax-box>b:first-child{display:block;font-family:var(--disp);margin-bottom:4px}
+.ax-goals{background:color-mix(in srgb,var(--teal) 7%,var(--bg));border-color:color-mix(in srgb,var(--teal) 30%,transparent)}
+.ax-story{background:color-mix(in srgb,var(--amber) 9%,var(--bg));border-color:color-mix(in srgb,var(--amber) 35%,transparent)}
+.ax-story>b:first-child{color:var(--amber)}
+.ax-trap{background:color-mix(in srgb,var(--warn) 7%,var(--bg));border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.ax-trap>b:first-child{color:var(--warn)}
+.ax-sum{background:var(--panel)}
+.ax-key{background:color-mix(in srgb,var(--blue) 7%,var(--bg));border-color:color-mix(in srgb,var(--blue) 30%,transparent)}
+.ax-vis{margin:16px 0;text-align:center;overflow-x:auto}
+.ax-vis svg{max-width:100%;height:auto}
+.ax-vis .cap{font-size:14px;color:var(--mute);margin-top:4px}
+.ax-work{border:2px solid color-mix(in srgb,var(--teal) 40%,transparent);border-radius:14px;padding:12px 16px;margin:18px 0}
+.ax-work .ax-q{font-weight:500}
+.ax-work .ax-q b{color:var(--teal);font-family:var(--disp)}
+.ax-work details{border-top:1px dashed var(--line);padding:6px 0}
+.ax-work summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:40px;display:flex;align-items:center}
+.ax-work summary::marker{color:var(--teal)}
+.ax-work details.ans summary{color:var(--ok)}
+.ax-t{display:inline-table;border-collapse:collapse;margin:6px;min-width:250px;font-size:14.5px;vertical-align:top}
+.ax-t caption{font-weight:700;padding:2px 0;border-bottom:2px solid var(--ink)}
+.ax-t td{padding:2px 8px;border:none}
+.ax-t td.dr{border-left:2px solid var(--ink)}
+.ax-t td.n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ax-t tr.tot td{border-top:1px solid var(--ink);font-weight:700}
+.ax-t th{font-size:12px;color:var(--mute);background:none!important;font-weight:500}
+.ax-j{border-collapse:collapse;font-size:15px;margin:8px 0}
+.ax-j td,.ax-j th{padding:4px 10px;border-bottom:1px solid var(--line)}
+.ax-j td.n{text-align:left;font-variant-numeric:tabular-nums}
+.ax-j td.cr{padding-right:34px}
+.ax-fs{border-collapse:collapse;font-size:15px;margin:8px 0;min-width:280px}
+.ax-fs td{padding:3px 10px;border:none}
+.ax-fs td.n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ax-fs tr.h td{font-weight:700;padding-top:10px}
+.ax-fs tr.t td{border-top:1px solid var(--ink);font-weight:700}
+.ax-fs tr.tt td{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700}
+.ax-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:12px 0}
+.ax-flow span{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14.5px}
+.ax-flow i{font-style:normal;color:var(--teal);font-weight:700}
+.ax-chip{display:inline-block;border-radius:8px;padding:0 8px;font-size:14px;font-weight:600}
+.ax-dr{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.ax-cr{background:color-mix(in srgb,var(--plum) 14%,transparent);color:var(--plum)}
+.ax-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.ax-grid>div{background:var(--panel);border-radius:12px;padding:10px 12px;border:1px solid var(--line);font-size:15.5px}
+.ax-grid>div b{display:block;font-family:var(--disp);color:var(--teal)}
+.lesbody .en,.ax-en{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -494,7 +541,7 @@ a.btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;bo
   </div>
   <div class="view" id="v-lessons">
    <div id="lesListBox">
-    <div class="vhead"><h2>الدروس</h2><p>شرح، ثم 5 أسئلة بأسلوب الامتحان تُصحَّح فورًا، ثم مهمة تطبقها في عملك. مصطلحات كل درس تنتقل إلى البطاقات تلقائيًا. <span id="lesCount"></span></p></div>
+    <div class="vhead"><h2>الدروس</h2><p>شرح، ثم أسئلة بأسلوب الامتحان تُصحَّح فورًا، ثم مهمة تطبقها في عملك. مصطلحات كل درس تنتقل إلى البطاقات تلقائيًا. <span id="lesCount"></span></p></div>
     <div class="filters" id="lesFilters"><button data-f="all" class="on">الكل</button><button data-f="en">الإنجليزية</button><button data-f="acc">المحاسبة</button><button data-f="phase">Excel</button></div>
     <div id="lesList"></div>
    </div>
@@ -2144,8 +2191,8 @@ const PHASES={"1":"الانطلاق","2":"CAMS وFFA","3":"الإثبات","4":"
 const PH_ITEMS={"1":["Excel وامتحان MO-211 (الأسبوع 9)","تأسيس محاسبي على ACCA-X ثم التحضير لـ FFA","السيرة الذاتية وLinkedIn","وضع رمضان: الأسابيع 10–14 بحمل 60%"],"2":["امتحان FFA (الأسبوع 16)","منهج CAMS وامتحانه (الأسبوع 25)","بداية FMA"],"3":["امتحان FMA (الأسبوع 30) ووحدة FiP قبل منتصف يوليو","تحضير IELTS General Training وامتحانه","Power BI وSQL يوم السبت"],"4":["CAPM (الأسبوع 50)","K3 قانون الأعمال نحو Higher Diploma","محفظة الأعمال والتقديم للوظائف"]};
 const GATES={"1":"IELTS GT تجريبي 6.5 (استماع 7)، وMO-211، وFFA تجريبي 60%","2":"اجتياز CAMS وFFA","3":"IELTS GT: استماع 8 والباقي 7، وإتمام FMA وFiP","4":"CAPM، ومحفظة منشورة، و10 طلبات"};
 const W1=[
- {d:"الأحد 6 ديسمبر",items:[["06:00","en",60,"اختبار المستوى: القواعد، والمفردات، والقراءة"],["19:30","acc",45,"التسجيل في ACCA-X على edX بالبريد نفسه في حساب ACCA، ثم الدرس A1"],["20:15","phase",30,"تثبيت المنظومة على الحاسوب والهاتف، وتنزيل أول نسخة احتياطية"],["20:45","ar",15,"الموقف 1: مذكرة للمدير العام"]]},
- {d:"الاثنين 7 ديسمبر",items:[["06:00","en",60,"اختبار المستوى: الاستماع، والكتابة (بريد رسمي)"],["19:30","acc",45,"أسئلة الدرس A1 ومهمته العملية، ثم أول وحدة في دورة FA1"],["20:15","phase",30,"إنشاء مشروع Claude «01 — اللغات المهنية» ولصق تعليماته"],["20:45","ar",15,"الموقف 2: خطاب لمصرف ليبيا المركزي"]]},
+ {d:"الأحد 6 ديسمبر",items:[["06:00","en",60,"اختبار المستوى: القواعد، والمفردات، والقراءة"],["19:30","acc",45,"التسجيل في ACCA-X على edX بالبريد نفسه في حساب ACCA، ثم دروس المحاسبة AC01 إلى AC03"],["20:15","phase",30,"تثبيت المنظومة على الحاسوب والهاتف، وتنزيل أول نسخة احتياطية"],["20:45","ar",15,"الموقف 1: مذكرة للمدير العام"]]},
+ {d:"الاثنين 7 ديسمبر",items:[["06:00","en",60,"اختبار المستوى: الاستماع، والكتابة (بريد رسمي)"],["19:30","acc",45,"الدرس AC02: قوانين المحاسبة وأعرافها، ثم أول وحدة في ACCA-X"],["20:15","phase",30,"إنشاء مشروع Claude «01 — اللغات المهنية» ولصق تعليماته"],["20:45","ar",15,"الموقف 2: خطاب لمصرف ليبيا المركزي"]]},
  {d:"الثلاثاء 8 ديسمبر",items:[["06:00","en",60,"اختبار المستوى: المحادثة، ثم إرسال الملخص لـ Claude"],["19:30","acc",45,"دورة FA1: وحدة النظام المصرفي ووسائل الدفع"],["20:15","phase",30,"إنشاء مشروع «02 — المحاسبة وExcel»"],["20:45","ar",15,"الموقف 3: رد على مساهم"]]},
  {d:"الأربعاء 9 ديسمبر",items:[["06:00","en",60,"مراجعة نتيجة الاختبار مع Claude، ثم الدرس E1"],["19:30","acc",45,"القيد المزدوج: المعاملات 1–10، تمهيدًا لدرس الأسبوع 2"],["20:15","phase",30,"إنشاء مشروع «03 — CAMS»"],["20:45","ar",15,"الموقف 4: تعميم داخلي"]]},
  {d:"الخميس 10 ديسمبر",items:[["06:00","en",60,"مهمة الدرس E1 (8 جمل)، ومراجعة البطاقات المستحقة"],["19:30","acc",45,"دورة FA1: الوحدة التالية، وتلخيص 10 مصطلحات"],["20:15","phase",30,"إنشاء مشروع «04 — CAPM والملف المهني» ورفع السيرة الذاتية"],["20:45","ar",15,"الموقف 5: محضر اجتماع"]]},
@@ -2243,14 +2290,880 @@ function showFb(prefix,qs){qs.forEach((q,qi)=>{const k=prefix+qi,v=S.ans[k],fb=$
 function clearFb(name){document.querySelectorAll('input[name="'+name+'"]').forEach(i=>i.closest("label").classList.remove("right","wrong"));const f=$("fb-"+name);if(f)f.innerHTML=""}
 document.addEventListener("change",e=>{const t=e.target;if(t.type==="radio"&&t.name){S.ans[t.name]=+t.value;save();clearFb(t.name)}});
 
+/* ===== مدرسة المحاسبة: أدوات بناء الدروس المبسّطة ===== */
+var ACC_LESSONS=[];
+function axN(n){if(n===""||n==null)return "";if(typeof n==="string")return n;return n<0?"("+Math.abs(n).toLocaleString("en-US")+")":n.toLocaleString("en-US")}
+/* حساب على شكل T: المدين يسار والدائن يمين كما في امتحان ACCA */
+function axT(name,dr,cr,tot){const n=Math.max(dr.length,cr.length);let h='<table class="ax-t" dir="ltr"><caption>'+name+'</caption><tr><th>مدين Dr</th><th></th><th>دائن Cr</th><th></th></tr>';
+ for(let i=0;i<n;i++){const d=dr[i]||["",""],c=cr[i]||["",""];h+='<tr><td dir="rtl">'+d[0]+'</td><td class="n dr">'+axN(d[1])+'</td><td dir="rtl">'+c[0]+'</td><td class="n">'+axN(c[1])+'</td></tr>'}
+ if(tot)h+='<tr class="tot"><td></td><td class="n dr">'+axN(tot)+'</td><td></td><td class="n">'+axN(tot)+'</td></tr>';return h+'</table>'}
+/* قيد يومية: [["d"|"c",الحساب,المبلغ]] */
+function axJ(rows,note){let h='<table class="ax-j"><tr><th>الحساب</th><th>مدين</th><th>دائن</th></tr>';rows.forEach(r=>{h+=r[0]==="d"?'<tr><td>من حـ/ '+r[1]+'</td><td class="n">'+axN(r[2])+'</td><td></td></tr>':'<tr><td class="cr">إلى حـ/ '+r[1]+'</td><td></td><td class="n">'+axN(r[2])+'</td></tr>'});return h+'</table>'+(note?'<p class="small mute">'+note+'</p>':'')}
+/* قائمة مالية: [نوع,البند,عمود1,عمود2]؛ النوع: h عنوان، t مجموع، tt مجموع نهائي */
+function axFS(rows,title){let h=(title?'<p><b>'+title+'</b></p>':'')+'<table class="ax-fs">';rows.forEach(r=>{h+='<tr class="'+(r[0]||"")+'"><td>'+r[1]+'</td><td class="n">'+axN(r[2])+'</td><td class="n">'+axN(r[3])+'</td></tr>'});return h+'</table>'}
+function axV(svg,cap){return '<div class="ax-vis">'+svg+(cap?'<div class="cap">'+cap+'</div>':'')+'</div>'}
+function axFLOW(a){return '<div class="ax-flow">'+a.map((x,i)=>(i?'<i>←</i>':'')+'<span>'+x+'</span>').join("")+'</div>'}
+function axGRID(a){return '<div class="ax-grid">'+a.map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join("")+'</div>'}
+function axKEY(t,h){return '<div class="ax-box ax-key"><b>'+t+'</b>'+h+'</div>'}
+var axDR='<span class="ax-chip ax-dr">مدين</span>',axCR='<span class="ax-chip ax-cr">دائن</span>';
+function axW(q,steps,ans){return '<div class="ax-work"><div class="ax-q"><b>مسألة محلولة خطوة بخطوة: </b>'+q+'</div><p class="tiny mute">حلّها على ورقة أولًا، ثم افتح الخطوات واحدة بعد الأخرى وقارن.</p>'+
+ steps.map((s,i)=>'<details><summary>الخطوة '+(i+1)+': '+s[0]+'</summary>'+s[1]+'</details>').join("")+(ans?'<details class="ans"><summary>الجواب النهائي</summary>'+ans+'</details>':'')+'</div>'}
+function axACC(o){const b=[];
+ if(o.goals)b.push('<div class="ax-box ax-goals"><b>بعد هذا الدرس ستستطيع أن:</b><ul>'+o.goals.map(g=>'<li>'+g+'</li>').join("")+'</ul></div>');
+ if(o.story)b.push('<div class="ax-box ax-story"><b>الفكرة بمثال من حياتك</b>'+o.story+'</div>');
+ if(o.body)b.push(o.body);
+ (o.worked||[]).forEach(w=>b.push(axW(w[0],w[1],w[2])));
+ if(o.traps)b.push('<div class="ax-box ax-trap"><b>فخاخ الامتحان: انتبه لها</b><ul>'+o.traps.map(t=>'<li>'+t+'</li>').join("")+'</ul></div>');
+ if(o.sum)b.push('<div class="ax-box ax-sum"><b>الخلاصة التي تحفظها</b><ol>'+o.sum.map(t=>'<li>'+t+'</li>').join("")+'</ol></div>');
+ ACC_LESSONS.push({id:o.id,week:o.week,track:"acc",dir:"rtl",minutes:o.min||60,title:o.title,body:b.join(""),qs:o.qs,task:o.task,terms:o.terms||[]})}
+
+/* ===== الجزء الأول: الأساس من الصفر (الأسابيع 1–6) ===== */
+axACC({id:"AC01",week:1,min:40,title:"الأساس 1: ما المحاسبة؟ أنواعها ومن يستخدمها",
+goals:["تشرح المحاسبة لطفل في العاشرة بجملة واحدة","تميّز بين ثمانية أنواع من المحاسبة","تعرف من يقرأ القوائم المالية ولماذا","تعرف الفرق بين مسك الدفاتر والمحاسبة"],
+story:`<p>تخيّل الحاج سالم، صاحب محل مواد غذائية في سوق الجمعة بطرابلس. يكتب كل مساء في كراسة: «بعت اليوم بـ 900 دينار، دفعت للمورّد 400، والزبون فلان عليه 150». بعد سنة يسأله ابنه: «يا بابا، هل ربحنا؟ وكم يساوي المحل الآن؟». الكراسة وحدها لا تجيب. المحاسبة هي الطريقة المنظّمة التي تحوّل تلك الكتابات المبعثرة إلى جواب واضح عن سؤالين فقط: <b>كم ربحنا؟</b> و<b>ماذا نملك وماذا علينا؟</b></p>`,
+body:`<h4>التعريف في سطر</h4><p><b>المحاسبة (Accounting)</b> هي تسجيل الأحداث المالية وتبويبها وتلخيصها، ثم عرضها في تقارير تساعد الناس على اتخاذ قرارات. لذلك تُسمّى <b>لغة الأعمال</b>: من لا يقرؤها لا يفهم ما يجري في أي شركة أو مصرف.</p>`+
+axFLOW(["حدث مالي (بيع، شراء، دفع)","مستند يثبته","تسجيل في الدفاتر","تبويب في حسابات","تلخيص في قوائم","قرار"])+
+`<h4>مسك الدفاتر أم المحاسبة؟</h4><p><b>مسك الدفاتر (Bookkeeping)</b> هو الجزء الأول فقط: التسجيل اليومي الدقيق. <b>المحاسبة</b> أوسع: تشمل مسك الدفاتر، ثم إعداد القوائم، وتحليلها، وتفسيرها. مثل الفرق بين من يجمع مكونات الطبخة ومن يطبخها ويقدّمها.</p>
+<h4>أنواع المحاسبة الثمانية</h4>`+axGRID([
+["المحاسبة المالية (Financial)","تقارير لمن هم <i>خارج</i> المنشأة: المساهمين والمصارف والضرائب. تتبع معايير ملزمة (IFRS). هذه مادة <b>FFA</b>."],
+["المحاسبة الإدارية (Management)","تقارير لمن هم <i>داخل</i> المنشأة: المدير الذي يقرر السعر أو يفتح فرعًا. لا تُلزمها معايير، المهم أن تفيد. هذه مادة <b>FMA</b>."],
+["محاسبة التكاليف (Cost)","تحسب كم تكلّف كل وحدة أو خدمة: كم يكلّف المصرف فتح حساب واحد؟ جزء من FMA."],
+["المحاسبة الضريبية (Tax)","تحسب الضريبة المستحقة وفق قانون الدولة."],
+["المراجعة والتدقيق (Audit)","فحص مستقل للقوائم: هل هي صادقة وعادلة؟ المراجع الخارجي يعطي رأيًا للمساهمين."],
+["المحاسبة الحكومية (Public sector)","حسابات الوزارات والهيئات، وتركّز على الميزانية العامة والصرف وفق الاعتمادات."],
+["المحاسبة الجنائية (Forensic)","تتبع الاحتيال وغسل الأموال بالأرقام. قريبة جدًا من عملك في الامتثال وCAMS."],
+["المحاسبة الإسلامية","تطبّق الأحكام الشرعية على العقود: المرابحة والإجارة والمضاربة، ولها معايير هيئة AAOIFI التي تتبعها مصارف إسلامية كثيرة."]])+
+`<h4>من يقرأ القوائم المالية؟</h4><table><tr><th>المستخدم</th><th>ماذا يريد أن يعرف؟</th></tr>
+<tr><td>المساهمون والمستثمرون</td><td>هل الشركة تربح؟ هل ستوزع أرباحًا؟ هل أبيع أسهمي أم أشتري؟</td></tr>
+<tr><td>المصارف والمموّلون</td><td>هل تستطيع الشركة سداد التمويل وأقساطه في موعدها؟</td></tr>
+<tr><td>الموردون</td><td>هل أبيعها آجلًا وأنا مطمئن أنها ستدفع؟</td></tr>
+<tr><td>العملاء</td><td>هل ستستمر الشركة لتخدمني وتضمن ما بعتني؟</td></tr>
+<tr><td>الموظفون</td><td>هل وظيفتي آمنة؟ هل هناك مكافآت؟</td></tr>
+<tr><td>الحكومة ومصلحة الضرائب</td><td>كم الضريبة؟ هل تلتزم الشركة بالقانون؟</td></tr>
+<tr><td>الإدارة</td><td>كل شيء، وبتفصيل أكبر، لتتخذ القرار (وهذه محاسبة إدارية).</td></tr></table>
+<h4>أشكال المنشآت التي ستقابلها في المنهج</h4><ul><li><b>المنشأة الفردية (Sole trader)</b>: يملكها شخص واحد، مثل محل الحاج سالم. يسحب منها لنفسه «مسحوبات».</li><li><b>شركة الأشخاص (Partnership)</b>: شريكان أو أكثر يتقاسمون الربح.</li><li><b>الشركة ذات المسؤولية المحدودة (Limited company)</b>: يملكها مساهمون، ومسؤولية كل مساهم محدودة بما دفعه في أسهمه. المصرف الذي تعمل فيه من هذا النوع، ولذلك يحتاج «سجل مساهمين».</li></ul>`,
+traps:["المحاسبة المالية ≠ المحاسبة الإدارية: الأولى للخارج وتُلزمها المعايير، والثانية للداخل ولا تُلزمها.","«الإدارة» مستخدم داخلي، أما المساهمون فخارجيون حتى لو كانوا ملّاك الشركة.","المسؤولية المحدودة تخص الشركة المساهمة، لا المنشأة الفردية: التاجر الفرد مسؤول بأمواله الشخصية كلها."],
+sum:["المحاسبة تجيب عن سؤالين: كم ربحنا؟ وماذا نملك وماذا علينا؟","مسك الدفاتر = التسجيل، والمحاسبة = التسجيل والتلخيص والتفسير.","FFA = محاسبة مالية للخارج، وFMA = محاسبة إدارية للداخل."],
+qs:[["Which type of accounting produces reports mainly for external users such as shareholders and banks?",["Management accounting","Financial accounting","Cost accounting","Forensic accounting"],1,"المحاسبة المالية تخدم المستخدمين الخارجيين وتلتزم بالمعايير."],
+["الفرق بين مسك الدفاتر والمحاسبة هو أن مسك الدفاتر:",["أوسع من المحاسبة","يقتصر على التسجيل اليومي للمعاملات","يهتم بالضرائب فقط","لا يحتاج إلى مستندات"],1,"مسك الدفاتر هو مرحلة التسجيل، والمحاسبة تشمله وتزيد عليه."],
+["A bank considering whether to give a loan is most interested in the company's:",["ability to repay","number of employees","marketing plan","dividend history only"],0,"المموّل يهمه السداد في الموعد."],
+["Which of these is an internal user of accounting information?",["A supplier","The tax authority","The managing director","A shareholder"],2,"المدير داخل المنشأة، والبقية من خارجها."],
+["The owner of a limited company is liable for its debts:",["without any limit","only up to the amount invested in shares","never","only if he is a director"],1,"هذه معنى «المسؤولية المحدودة»."],
+["تتبّع أموال مشبوهة عبر حسابات وشركات وهمية هو عمل:",["المحاسبة الضريبية","المحاسبة الجنائية","المحاسبة الحكومية","محاسبة التكاليف"],1,"المحاسبة الجنائية تكشف الاحتيال وغسل الأموال بالأرقام."]],
+task:"اكتب في «الملخص» فقرة من 5 أسطر تشرح فيها لزوجتك أو لصديق: ما المحاسبة، ولماذا يحتاجها المصرف الذي تعمل فيه، ومن يقرأ قوائمه. إن استطعت شرحها ببساطة فقد فهمتها.",
+terms:[["accounting","المحاسبة"],["bookkeeping","مسك الدفاتر"],["financial accounting","المحاسبة المالية"],["management accounting","المحاسبة الإدارية"],["users","مستخدمو القوائم"],["sole trader","منشأة فردية"],["partnership","شركة أشخاص"],["limited liability","مسؤولية محدودة"]]});
+
+axACC({id:"AC02",week:1,min:60,title:"الأساس 2: قوانين المحاسبة وأعرافها ومبادئها (الفروض والمبادئ والقيود)",
+goals:["تعرّف كل مفهوم محاسبي أساسي وتعطي مثالًا عليه من الحياة","تصنّف «قوانين المحاسبة» إلى فروض ومبادئ وأعراف (قيود)","تعرف مصادر هذه القواعد: IFRS وIASB وAAOIFI والقانون المحلي","تحل أسئلة الامتحان التي تصف موقفًا وتسأل: أي مبدأ هذا؟"],
+story:`<p>كرة القدم لها قانون مكتوب (التسلل، ضربة الجزاء) وأعراف غير مكتوبة (ترمي الكرة خارج الملعب إذا أصيب لاعب). المحاسبة كذلك: لها <b>معايير مكتوبة ملزمة</b>، ولها <b>مفاهيم وأعراف</b> اتفق عليها المحاسبون منذ مئات السنين حتى صارت هي «روح القانون». حين لا تجد معيارًا يجيب عن سؤالك، ترجع إلى هذه المفاهيم.</p><p>بدونها، يستطيع كل تاجر أن يكتب ربحه كما يشتهي: واحد يقيّم محله بسعر اليوم، وآخر بسعر الشراء، وثالث يضيف سيارة بيته إلى أصول المحل. فلا يمكن مقارنة أحد بأحد.</p>`,
+body:`<h4>الخريطة: ثلاث طبقات</h4>`+axGRID([["1. الفروض (Assumptions)","أرضية نقف عليها ونفترض صحتها دون إثبات: الوحدة المستقلة، الاستمرارية، وحدة القياس النقدي، الفترة المحاسبية."],["2. المبادئ (Principles)","قواعد التسجيل والقياس: التكلفة التاريخية، الاستحقاق، تحقق الإيراد، مقابلة المصروف بالإيراد، القيد المزدوج، الموضوعية."],["3. الأعراف أو القيود (Conventions / Constraints)","ضوابط تحكم التطبيق: الثبات، الحيطة والحذر، الأهمية النسبية، الإفصاح الكامل، الجوهر قبل الشكل."]])+
+`<p class="small mute">في كتب ACCA تُذكر كلها تحت اسم واحد: <b>Accounting concepts and conventions</b>. والإطار المفاهيمي لمجلس IASB يجعل «الاستمرارية» الفرض الأساسي الوحيد، و«الاستحقاق» أساس الإعداد. ستدرس الإطار بالتفصيل في الأسبوع 7.</p>
+<h4>أولًا: الفروض</h4>
+<table><tr><th>المفهوم</th><th>معناه ببساطة</th><th>مثال من الحياة</th></tr>
+<tr><td><b>الوحدة المحاسبية المستقلة</b><br><span class="ax-en">Business entity</span></td><td>المنشأة شخص مستقل عن صاحبها. نسجل أموال المحل فقط، لا أموال بيت صاحبه.</td><td>إذا أخذ الحاج سالم 500 دينار من الخزينة لمصروف البيت، فهي «مسحوبات» تُنقص حقه، وليست مصروفًا على المحل.</td></tr>
+<tr><td><b>الاستمرارية</b><br><span class="ax-en">Going concern</span></td><td>نفترض أن المنشأة ستستمر في العمل في المستقبل المنظور، فلا نقيّم أصولها بسعر البيع العاجل (الحراج).</td><td>نسجل ثلاجات المحل بتكلفتها ناقص إهلاكها، لا بما ستجلبه لو بيعت غدًا في المزاد. إذا تقرر إغلاق المحل يسقط الفرض، فنقيّم بسعر التصفية.</td></tr>
+<tr><td><b>وحدة القياس النقدي</b><br><span class="ax-en">Money measurement</span></td><td>لا نسجل إلا ما يمكن قياسه بالنقود.</td><td>مهارة موظف ممتاز أو سمعة المحل الطيبة لا تظهر في الدفاتر (إلا إذا اشتُريت بثمن، كما في الشهرة عند شراء شركة).</td></tr>
+<tr><td><b>الفترة المحاسبية</b><br><span class="ax-en">Accounting period</span></td><td>نقسم حياة المنشأة إلى فترات متساوية، غالبًا سنة، لنقيس ربح كل فترة.</td><td>السنة المالية للمصرف من 1 يناير إلى 31 ديسمبر، والمساهمون ينتظرون قوائم كل سنة.</td></tr></table>
+<h4>ثانيًا: المبادئ</h4>
+<table><tr><th>المبدأ</th><th>معناه ببساطة</th><th>مثال</th></tr>
+<tr><td><b>التكلفة التاريخية</b><br><span class="ax-en">Historical cost</span></td><td>نسجل الأصل بما دفعناه فعلًا يوم شرائه، لأنه رقم موضوعي له مستند.</td><td>أرض اشتُريت بـ 100,000 عام 2015 وتساوي اليوم 300,000 تبقى بـ 100,000، ما لم تختر المنشأة نموذج إعادة التقييم الذي يسمح به المعيار.</td></tr>
+<tr><td><b>الاستحقاق</b><br><span class="ax-en">Accruals (matching)</span></td><td>نسجل الإيراد والمصروف في الفترة التي حدثا فيها، بغض النظر عن متى قُبض النقد أو دُفع. ونقابل كل مصروف بالإيراد الذي ساعد في تحقيقه.</td><td>فاتورة كهرباء ديسمبر تصل في يناير: هي مصروف ديسمبر. وراتب ديسمبر الذي يُدفع في 5 يناير مصروف ديسمبر.</td></tr>
+<tr><td><b>تحقق الإيراد</b><br><span class="ax-en">Realisation / revenue recognition</span></td><td>الإيراد يُسجل حين نؤدي ما وعدنا به للعميل (تنتقل السيطرة على البضاعة أو تُقدَّم الخدمة)، لا حين نستلم الطلب ولا بالضرورة حين نقبض.</td><td>زبون دفع عربونًا لكعكة عرس تُسلَّم الشهر القادم: العربون ليس إيرادًا بعد، بل التزام علينا حتى نسلّم.</td></tr>
+<tr><td><b>القيد المزدوج</b><br><span class="ax-en">Duality / dual aspect</span></td><td>لكل معاملة أثران متساويان: من أين جاء المال وإلى أين ذهب.</td><td>شراء طابعة نقدًا: زادت المعدات ونقص النقد بالمبلغ نفسه.</td></tr>
+<tr><td><b>الموضوعية</b><br><span class="ax-en">Objectivity</span></td><td>القيود تُبنى على أدلة يمكن التحقق منها، لا على رأي شخصي.</td><td>لا نسجل شراء بلا فاتورة أو عقد أو إيصال.</td></tr></table>
+<h4>ثالثًا: الأعراف (القيود)</h4>
+<table><tr><th>العرف</th><th>معناه ببساطة</th><th>مثال</th></tr>
+<tr><td><b>الثبات</b><br><span class="ax-en">Consistency</span></td><td>نطبق الطريقة نفسها من سنة لأخرى حتى نقارن التفاح بالتفاح. التغيير مسموح فقط إذا أعطى صورة أفضل، مع الإفصاح عنه.</td><td>إذا أهلكت السيارات بالقسط الثابت هذه السنة، لا تنتقل إلى القسط المتناقص السنة القادمة لتُجمّل الربح.</td></tr>
+<tr><td><b>الحيطة والحذر</b><br><span class="ax-en">Prudence</span></td><td>عند عدم التأكد لا نبالغ في الأصول والأرباح ولا نقلل الالتزامات والخسائر. الحذر لا يعني إخفاء أرباح أو تكوين احتياطيات سرية.</td><td>زبون أفلس وعليه 2,000: نعترف بالخسارة الآن، ولا نسجل ربحًا متوقعًا من صفقة لم تتم.</td></tr>
+<tr><td><b>الأهمية النسبية</b><br><span class="ax-en">Materiality</span></td><td>المعلومة «مهمة» إذا كان حذفها أو الخطأ فيها يغير قرار قارئ القوائم. الصغير جدًا لا يستحق معاملة معقدة.</td><td>دبّاسة بـ 15 دينارًا تعيش سنوات، لكننا نعاملها مصروفًا لا أصلًا. أما خطأ بمليون في مصرف صغير فجوهري.</td></tr>
+<tr><td><b>الجوهر قبل الشكل</b><br><span class="ax-en">Substance over form</span></td><td>نسجل الحقيقة الاقتصادية للمعاملة، لا شكلها القانوني فقط.</td><td>سيارة بإجارة منتهية بالتمليك: قانونًا ملك المصرف، لكنها اقتصاديًا تحت سيطرة المستأجر طوال عمرها، فتظهر أصلًا في دفاتره.</td></tr>
+<tr><td><b>الإفصاح الكامل</b><br><span class="ax-en">Full disclosure</span></td><td>نذكر في الإيضاحات كل معلومة مهمة يحتاجها القارئ.</td><td>قضية مرفوعة على الشركة قد تكلّفها كثيرًا تُذكر في الإيضاحات.</td></tr>
+<tr><td><b>عدم المقاصة</b><br><span class="ax-en">No offsetting</span></td><td>لا نطرح الأصل من الالتزام أو الإيراد من المصروف ونعرض الصافي، إلا إذا سمح المعيار.</td><td>رصيد لك في مصرف وتمويل عليك في مصرف آخر يظهران منفصلين.</td></tr></table>
+<h4>من أين تأتي القواعد المكتوبة؟ (الإطار التنظيمي)</h4>
+<ul><li><b>مجلس معايير المحاسبة الدولية (IASB)</b>: يصدر المعايير الدولية للتقرير المالي <b>IFRS</b> (والقديمة منها اسمها IAS). منهج FFA مبني عليها.</li>
+<li><b>الإطار المفاهيمي (Conceptual Framework)</b>: «الدستور» الذي تُبنى عليه المعايير. ليس معيارًا، لكنه يوجّه.</li>
+<li><b>هيئة المحاسبة والمراجعة للمؤسسات المالية الإسلامية (AAOIFI)</b>: معايير للمصارف الإسلامية في المرابحة والإجارة والمضاربة والزكاة.</li>
+<li><b>القانون المحلي والجهات الرقابية</b>: مثل القانون التجاري الليبي، وتعليمات مصرف ليبيا المركزي للمصارف.</li></ul>`+
+axKEY("حيلة للحفظ: «وَحْدة، استمرار، نقود، فترة»","الفروض الأربعة تجيب عن: <b>مَن</b> (الوحدة المستقلة)، <b>إلى متى</b> (الاستمرارية)، <b>بماذا نقيس</b> (النقود)، <b>كل كم</b> (الفترة). ثم المبادئ تجيب: <b>بكم نسجل</b> (التكلفة) و<b>متى نسجل</b> (الاستحقاق والتحقق) و<b>كيف</b> (القيد المزدوج). ثم الأعراف تضبط: <b>ثابت، حذر، مهم، حقيقي، واضح</b>."),
+worked:[["في كل حالة: ما المفهوم أو العرف المطبّق؟ (أ) صاحب مخبز يدفع أقساط سيارة عائلته من حساب المخبز، والمحاسب يسجلها مسحوبات. (ب) فاتورة صيانة ديسمبر وصلت في 10 يناير فسُجلت مصروفًا لديسمبر. (ج) شركة ستُغلق بعد شهرين، فقُيّمت أصولها بسعر البيع العاجل. (د) محاسب يرفض تسجيل أرباح «متوقعة» من عقد لم يُوقّع. (هـ) ممحاة وأقلام بـ 30 دينارًا سُجلت مصروفًا لا أصلًا.",
+[["اسأل نفسك: ماذا يحمي المحاسب في كل حالة؟","في (أ) يفصل بين مال المخبز ومال البيت. في (ب) يضع المصروف في شهره الصحيح. في (ج) يتعامل مع شركة لن تستمر. في (د) يرفض المبالغة في الربح. في (هـ) يتجاهل التعقيد لمبلغ تافه."],
+["طابق كل حالة بمفهومها","(أ) <b>الوحدة المستقلة</b>. (ب) <b>الاستحقاق</b>. (ج) سقوط فرض <b>الاستمرارية</b>، فيُستعمل أساس التصفية. (د) <b>الحيطة والحذر</b>، ومعه <b>تحقق الإيراد</b>: لا إيراد قبل أداء الالتزام. (هـ) <b>الأهمية النسبية</b>."]],
+"أ: الوحدة المستقلة · ب: الاستحقاق · ج: الاستمرارية (سقوطها) · د: الحيطة والتحقق · هـ: الأهمية النسبية."]],
+traps:["الحيطة والحذر لا تعني تخفيض الأرباح عمدًا أو تكوين احتياطيات سرية: هذا يُفسد «الحياد» ويُعد تضليلًا.","الاستحقاق ليس «أساس النقد»: موعد دفع النقد لا يحدد الفترة. السؤال دائمًا: متى استُهلكت الخدمة أو تحقق الإيراد؟","الثبات لا يمنع التغيير مطلقًا: يُسمح به إن أعطى صورة أوضح، أو إذا فرضه معيار جديد.","المسحوبات ليست مصروفًا: لا تظهر في قائمة الدخل أبدًا بل تُطرح من رأس المال."],
+sum:["الفروض: الوحدة المستقلة، الاستمرارية، القياس النقدي، الفترة المحاسبية.","المبادئ: التكلفة التاريخية، الاستحقاق، التحقق، القيد المزدوج، الموضوعية.","الأعراف: الثبات، الحيطة، الأهمية النسبية، الجوهر قبل الشكل، الإفصاح، عدم المقاصة."],
+qs:[["The owner takes goods from the shop for family use. Recording them as drawings applies which concept?",["Going concern","Business entity","Materiality","Consistency"],1,"المنشأة مستقلة عن صاحبها، فما يأخذه لنفسه مسحوبات."],
+["Electricity used in December but billed in January is an expense of December. This is the:",["Accruals concept","Prudence concept","Money measurement concept","Historical cost concept"],0,"الاستحقاق: المصروف يتبع فترة الاستهلاك لا فترة الدفع."],
+["Which concept assumes the business will continue to operate for the foreseeable future?",["Consistency","Realisation","Going concern","Entity"],2,"الاستمرارية."],
+["A company changes its depreciation method every year to show higher profit. Which convention does it break?",["Consistency","Duality","Money measurement","Materiality"],0,"الثبات يضمن قابلية المقارنة بين السنوات."],
+["A finance lease is shown as an asset of the lessee although legal title stays with the lessor. This applies:",["Prudence","Substance over form","Going concern","Historical cost"],1,"الجوهر الاقتصادي قبل الشكل القانوني."],
+["The skill of a company's workforce is not recorded as an asset because of:",["the accruals concept","the money measurement concept","the realisation concept","the consistency concept"],1,"لا يُسجل إلا ما يُقاس بالنقود بشكل موثوق."],
+["Information is material if:",["it is larger than 1,000","its omission or misstatement could influence users' decisions","the auditor says so","it relates to cash"],1,"تعريف الأهمية النسبية مرتبط بأثرها في قرار المستخدم، لا برقم ثابت."],
+["Which statement about prudence is correct?",["It allows hidden reserves","It means deliberately understating profit","It means caution under uncertainty, without overstating assets or understating liabilities","It requires all assets at market value"],2,"الحذر حياد مع تحفّظ عند عدم التأكد، لا تلاعب."]],
+task:"من عملك في المصرف أو من بيتك، اكتب مثالًا حقيقيًا لكل واحد من: الوحدة المستقلة، الاستحقاق، الحيطة والحذر، الأهمية النسبية، الجوهر قبل الشكل. استعمل أرقامًا وهمية، وأرسلها إليّ لأصححها.",
+terms:[["accounting concepts","المفاهيم المحاسبية"],["conventions","الأعراف المحاسبية"],["business entity","الوحدة المحاسبية المستقلة"],["going concern","الاستمرارية"],["money measurement","القياس النقدي"],["accounting period","الفترة المحاسبية"],["historical cost","التكلفة التاريخية"],["accruals","الاستحقاق"],["realisation","تحقق الإيراد"],["duality","القيد المزدوج"],["consistency","الثبات"],["prudence","الحيطة والحذر"],["materiality","الأهمية النسبية"],["substance over form","الجوهر قبل الشكل"],["offsetting","المقاصة"]]});
+
+axACC({id:"AC03",week:1,min:60,title:"الأساس 3: المعادلة المحاسبية: الميزان الذي لا يميل",
+goals:["تحفظ المعادلة: الأصول = الالتزامات + حقوق الملكية، وتفهم سببها","تميّز الأصل والالتزام ورأس المال والإيراد والمصروف والمسحوبات","تتبع أثر أي معاملة على المعادلة وتبقيها متوازنة","تحسب الربح من تغير حقوق الملكية"],
+story:`<p>كل شيء في المحل جاء من مكان ما. الثلاجة والبضاعة والنقد في الدرج (<b>الأصول</b>) إما جاءت من جيب الحاج سالم (<b>حقوق الملكية</b>) أو من أموال غيره: مورّد لم يُدفع له بعد، أو تمويل من المصرف (<b>الالتزامات</b>). فإذا جمعت «ما عندنا» وجدته يساوي تمامًا «من أين جاء». هذا ليس قانونًا اخترعه المحاسبون، بل حقيقة: كل دينار في يدك له مصدر.</p>`,
+body:axV(`<svg viewBox="0 0 420 190" width="420" role="img" aria-label="ميزان: الأصول في كفة والالتزامات وحقوق الملكية في الكفة الأخرى"><g fill="none" stroke="currentColor" stroke-width="3"><line x1="210" y1="30" x2="210" y2="165"/><line x1="60" y1="55" x2="360" y2="55"/><line x1="150" y1="170" x2="270" y2="170"/><path d="M60 55 L25 115 H95 Z"/><path d="M360 55 L325 115 H395 Z"/></g><circle cx="210" cy="30" r="7" fill="currentColor"/><text x="360" y="140" text-anchor="middle" font-size="16" fill="currentColor" font-weight="700">الأصول</text><text x="360" y="160" text-anchor="middle" font-size="12" fill="currentColor">ما نملكه</text><text x="60" y="140" text-anchor="middle" font-size="15" fill="currentColor" font-weight="700">الالتزامات + الملكية</text><text x="60" y="160" text-anchor="middle" font-size="12" fill="currentColor">من أين جاء</text></svg>`,"الكفتان متساويتان دائمًا، بعد كل معاملة")+
+`<h4>العناصر الخمسة وتعريفها البسيط</h4>`+axGRID([["الأصل (Asset)","شيء تسيطر عليه المنشأة وسيجلب لها نفعًا: نقد، مبانٍ، بضاعة، ديون لنا على الزبائن (ذمم مدينة)."],["الالتزام (Liability)","دين على المنشأة يجب أن تدفعه: موردون (ذمم دائنة)، تمويل مصرفي، رواتب مستحقة."],["حقوق الملكية (Capital / Equity)","ما تبقى للمالك بعد سداد كل الديون: الأصول − الالتزامات. تزيد بالربح وبما يضعه المالك، وتنقص بالخسارة والمسحوبات."],["الإيراد (Income)","ما يزيد حقوق الملكية من نشاط المنشأة: المبيعات، العمولات."],["المصروف (Expense)","ما ينقص حقوق الملكية في سبيل تحقيق الإيراد: الإيجار، الرواتب، الكهرباء."]])+
+`<p><b>المعادلة الموسّعة</b> التي تربط كل شيء:</p>`+axKEY("المعادلة الكاملة","الأصول = الالتزامات + رأس المال الافتتاحي + رأس المال الإضافي + الربح − المسحوبات<br>والربح = الإيرادات − المصروفات")+
+`<p>لذلك إذا عرفت رأس المال في أول السنة وآخرها، استطعت حساب الربح حتى لو ضاعت الدفاتر: <b>الربح = التغير في صافي الأصول + المسحوبات − رأس المال الإضافي</b>. هذا سؤال مشهور في FFA.</p>`,
+worked:[["الحاج سالم يفتح محلًا. تتبّع المعادلة بعد كل معاملة: (1) يودع 20,000 نقدًا رأس مال. (2) يشتري رفوفًا بـ 5,000 نقدًا. (3) يشتري بضاعة آجلًا بـ 8,000. (4) يبيع بضاعة تكلفتها 3,000 بـ 4,500 نقدًا. (5) يدفع للمورّد 2,000. (6) يأخذ 500 لبيته.",
+[["المعاملة 1 و2","(1) النقد +20,000 | رأس المال +20,000 ← <b>20,000 = 0 + 20,000</b><br>(2) أصل مقابل أصل: الرفوف +5,000 والنقد −5,000. المجموع لم يتغير ← <b>20,000 = 0 + 20,000</b>"],
+["المعاملة 3: الشراء الآجل","البضاعة (أصل) +8,000، والموردون (التزام) +8,000 ← <b>28,000 = 8,000 + 20,000</b>"],
+["المعاملة 4: البيع بربح (هنا يظهر الربح)","النقد +4,500 والبضاعة −3,000، فالأصول زادت 1,500. هذه الزيادة هي <b>الربح</b>، وتضاف لحقوق الملكية.<br>الأصول: نقد 19,500 + رفوف 5,000 + بضاعة 5,000 = 29,500 ← <b>29,500 = 8,000 + 21,500</b>"],
+["المعاملة 5 و6","(5) النقد −2,000 والموردون −2,000 ← <b>27,500 = 6,000 + 21,500</b><br>(6) النقد −500 والمسحوبات تنقص الملكية 500 ← <b>27,000 = 6,000 + 21,000</b>"]],
+axFS([["","نقد 17,000 + رفوف 5,000 + بضاعة 5,000","27,000"],["","الموردون","6,000"],["","رأس المال 20,000 + ربح 1,500 − مسحوبات 500","21,000"],["tt","الالتزامات + الملكية","27,000"]])+"<p>المعادلة متوازنة بعد كل خطوة.</p>"],
+["سؤال امتحان: رأس مال تاجر في أول السنة 40,000 وفي آخرها 52,000. أضاف خلال السنة 5,000 من ميراث، وسحب 9,000. ما الربح؟",
+[["اكتب العلاقة","رأس المال الختامي = الافتتاحي + الإضافي + الربح − المسحوبات"],["عوّض","52,000 = 40,000 + 5,000 + الربح − 9,000 ← 52,000 = 36,000 + الربح"]],"الربح = <b>16,000</b>"]],
+traps:["الشراء الآجل لا يمس رأس المال: أصل يزيد والتزام يزيد.","تحويل نقد من الخزينة إلى المصرف لا يغير المجموع: أصل مقابل أصل.","في سؤال «حساب الربح من رأس المال»: المسحوبات تُضاف والإضافات تُطرح. اكتب المعادلة دائمًا ولا تحفظ الإشارات."],
+sum:["الأصول = الالتزامات + حقوق الملكية، بعد كل معاملة.","الإيراد يرفع الملكية، والمصروف والمسحوبات تخفضها.","الربح = الملكية الختامية − الافتتاحية + المسحوبات − الإضافات."],
+qs:[["ما الذي يمثل أصلًا (Asset)؟",["قرض من المصرف","مبلغ مستحق لنا على زبون","رواتب مستحقة للموظفين","رأس المال"],1,"الذمة المدينة حق لنا سيجلب نقدًا، فهي أصل."],
+["Assets 90,000 and liabilities 35,000. What is capital?",["125,000","55,000","35,000","90,000"],1,"رأس المال = 90,000 − 35,000 = 55,000."],
+["شراء بضاعة آجلًا بـ 4,000 يؤدي إلى:",["زيادة الأصول وزيادة رأس المال","زيادة الأصول وزيادة الالتزامات","نقص الأصول ونقص الالتزامات","لا أثر"],1,"البضاعة (أصل) والموردون (التزام) يزيدان معًا."],
+["Opening capital 30,000, closing capital 38,000, drawings 6,000, no new capital. Profit is:",["2,000","8,000","14,000","44,000"],2,"38,000 = 30,000 + الربح − 6,000، فالربح 14,000."],
+["Which transaction does NOT change total assets?",["Buying a computer for cash","Paying a supplier","Receiving a bank loan","Owner withdraws cash"],0,"أصل يزيد وأصل ينقص بالمبلغ نفسه."],
+["Opening capital 50,000, closing 47,000, drawings 12,000, capital introduced 4,000. Profit or loss?",["Profit 5,000","Loss 3,000","Profit 9,000","Loss 11,000"],0,"47,000 = 50,000 + 4,000 + ر − 12,000 ← ر = 5,000 ربح."]],
+task:"اختر مشروعًا صغيرًا تعرفه (محل، مكتب، مشروع منزلي). اكتب 6 معاملات وهمية له، وارسم بعد كل معاملة جدول المعادلة: الأصول = الالتزامات + الملكية. تأكد أن الطرفين متساويان كل مرة.",
+terms:[["accounting equation","المعادلة المحاسبية"],["asset","أصل"],["liability","التزام"],["capital / equity","رأس المال / حقوق الملكية"],["income","إيراد"],["expense","مصروف"],["drawings","مسحوبات"],["net assets","صافي الأصول"],["receivable","ذمة مدينة"],["payable","ذمة دائنة"]]});
+
+axACC({id:"AC04",week:2,min:60,title:"الأساس 4: القيد المزدوج: المدين والدائن بلا خوف",
+goals:["تفهم أن «مدين» و«دائن» مجرد جهتين: يسار ويمين","تحفظ قاعدة DEAD CLIC وتطبقها على أي معاملة","تكتب قيد يومية صحيحًا لأي معاملة بسيطة بثلاث أسئلة","تتعامل مع معاملات المصارف الإسلامية من جهة العميل"],
+story:`<p>كلمة «مدين» تخيف المبتدئ لأنه يربطها بـ«الدَّين». انسَ هذا تمامًا. في المحاسبة <b>المدين (Debit, Dr) = الجهة اليسرى</b> من الحساب، و<b>الدائن (Credit, Cr) = الجهة اليمنى</b>. لا أكثر.</p><p>فكّر في كل معاملة كأنها <b>رحلة للمال</b>: يخرج من مكان (هذا هو الدائن، «المُعطي») ويدخل مكانًا (هذا هو المدين، «الآخذ»). اشتريت سيارة بتحويل مصرفي؟ السيارة <b>أخذت</b> القيمة فهي مدينة، والمصرف <b>أعطى</b> فهو دائن.</p>`,
+body:`<h4>القاعدة الذهبية: DEAD CLIC</h4>`+axV(`<svg viewBox="0 0 440 170" width="440" role="img" aria-label="DEAD على جهة المدين وCLIC على جهة الدائن"><g stroke="currentColor" stroke-width="3"><line x1="40" y1="40" x2="400" y2="40"/><line x1="220" y1="40" x2="220" y2="160"/></g><text x="130" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1f4fd1">DEAD = مدين ↑</text><text x="310" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#7a2f6b">CLIC = دائن ↑</text><g font-size="15" fill="currentColor" text-anchor="middle"><text x="130" y="70">D: Debit</text><text x="130" y="95">E: Expenses مصروفات</text><text x="130" y="120">A: Assets أصول</text><text x="130" y="145">D: Drawings مسحوبات</text><text x="310" y="70">C: Credit</text><text x="310" y="95">L: Liabilities التزامات</text><text x="310" y="120">I: Income إيرادات</text><text x="310" y="145">C: Capital رأس المال</text></g></svg>`,"الزيادة تُسجل في الجهة التي ينتمي إليها الحساب، والنقص في الجهة المعاكسة")+
+`<table><tr><th>نوع الحساب</th><th>يزيد بـ</th><th>ينقص بـ</th></tr><tr><td>أصل، مصروف، مسحوبات</td><td>${axDR}</td><td>${axCR}</td></tr><tr><td>التزام، إيراد، رأس مال</td><td>${axCR}</td><td>${axDR}</td></tr></table>`+
+axKEY("طريقة الأسئلة الثلاثة لأي معاملة","1. ما الحسابان المتأثران؟ (اسأل: ماذا دخل؟ ماذا خرج؟)<br>2. ما نوع كل منهما؟ (أصل؟ التزام؟ إيراد؟...)<br>3. هل زاد أم نقص؟ ثم طبّق الجدول أعلاه.<br>وتحقّق: مجموع المدين = مجموع الدائن دائمًا.")+
+`<h4>لماذا النقد «مدين» حين يزيد؟</h4><p>لأن النقد أصل (A في DEAD). هذا يخالف ما تراه في كشف حسابك من المصرف حيث «دائن» تعني أن لك مالًا. السبب: الكشف مكتوب من وجهة نظر المصرف، ورصيدك عنده التزام عليه (أي دائن في دفاتره). ستعود لهذه الفكرة في التسوية المصرفية.</p>`,
+worked:[["سجّل القيود التالية لشركة «النخلة للتجارة»: (1) شراء بضاعة نقدًا 6,000. (2) بيع بضاعة آجلًا لعميل 9,000. (3) دفع إيجار 1,500 بتحويل مصرفي. (4) العميل يسدد 4,000 بتحويل. (5) الشركة تشتري سيارة توصيل بالمرابحة من مصرف إسلامي: سعر المرابحة 72,000 يُسدد على أقساط.",
+[["المعاملة 1: شراء بضاعة نقدًا","دخلت بضاعة (المشتريات: مصروف ↑ مدين)، وخرج نقد (أصل ↓ دائن).",],
+["المعاملة 2: البيع الآجل","دخل حق على العميل (ذمم مدينة: أصل ↑ مدين)، وتحقق إيراد (مبيعات ↑ دائن)."],
+["المعاملة 3 و4","(3) الإيجار مصروف ↑ مدين، والمصرف أصل ↓ دائن.<br>(4) المصرف أصل ↑ مدين، والذمم المدينة أصل ↓ دائن: تحوّل حق إلى نقد."],
+["المعاملة 5: المرابحة من جهة الشركة","الشركة تملك السيارة (أصل ↑ مدين)، وصار عليها دين للمصرف بثمن المرابحة (التزام ↑ دائن). في التطبيق العملي يُفصل ربح المصرف المؤجل ليُحمَّل مصروفًا على مدة الأقساط، لكن الفكرة الأساسية: أصل مقابل التزام."]],
+axJ([["d","المشتريات",6000],["c","النقدية",6000]])+axJ([["d","الذمم المدينة",9000],["c","المبيعات",9000]])+axJ([["d","مصروف الإيجار",1500],["c","المصرف",1500]])+axJ([["d","المصرف",4000],["c","الذمم المدينة",4000]])+axJ([["d","السيارات",72000],["c","دائنو المرابحة",72000]],"تبسيط تعليمي: في المعيار تُسجّل السيارة بتكلفتها، ويُعامل ربح المرابحة تكلفة تمويل تُوزع على المدة.")]],
+traps:["«المشتريات» حساب للبضاعة المعدّة للبيع فقط. شراء حاسوب للمكتب يُسجل «معدات» (أصل ثابت)، وهذا من أكثر الأسئلة تكرارًا.","المسحوبات مدينة لأنها تنقص رأس المال (والنقص في رأس المال مدين).","لا تخلط بين «مدين» في دفاترك و«دائن» في كشف المصرف: هي المرآة نفسها من الجهتين."],
+sum:["مدين = يسار، دائن = يمين، ولا علاقة لهما بالخير والشر.","DEAD تزيد بالمدين، وCLIC تزيد بالدائن.","كل معاملة: مدين = دائن بالمبلغ نفسه."],
+qs:[["شراء أثاث مكتبي نقدًا. القيد:",["مدين الأثاث، دائن النقدية","مدين النقدية، دائن الأثاث","مدين المشتريات، دائن النقدية","مدين الأثاث، دائن رأس المال"],0,"الأثاث أصل يزيد (مدين)، والنقد أصل ينقص (دائن)."],
+["Which accounts increase with a credit entry?",["Assets and expenses","Liabilities, income and capital","Drawings and assets","Expenses and income"],1,"CLIC."],
+["Owner takes 800 cash for personal use. The entry is:",["Dr Cash 800, Cr Drawings 800","Dr Drawings 800, Cr Cash 800","Dr Wages 800, Cr Cash 800","Dr Capital 800, Cr Drawings 800"],1,"المسحوبات تزيد (مدين) والنقد ينقص (دائن)."],
+["Goods sold on credit to a customer for 2,500:",["Dr Sales, Cr Receivables","Dr Receivables, Cr Sales","Dr Cash, Cr Sales","Dr Receivables, Cr Purchases"],1,"حق على العميل (مدين) وإيراد (دائن)."],
+["A supplier is paid 3,000 by bank transfer:",["Dr Payables, Cr Bank","Dr Bank, Cr Payables","Dr Purchases, Cr Bank","Dr Payables, Cr Purchases"],0,"الالتزام ينقص (مدين)، والمصرف ينقص (دائن)."],
+["A business receives a bank loan of 20,000 into its account:",["Dr Loan, Cr Bank","Dr Bank, Cr Capital","Dr Bank, Cr Loan","Dr Capital, Cr Loan"],2,"المصرف أصل يزيد (مدين)، والتمويل التزام يزيد (دائن)."]],
+task:"افتح «تمرين القيد المزدوج» في التطبيق وأنجز 10 معاملات صحيحة. ثم اكتب 5 معاملات من حياتك اليومية (شراء خبز، دفع فاتورة، استلام راتب) كأنك منشأة، وسجّل لكل منها قيدًا.",
+terms:[["double entry","القيد المزدوج"],["debit (Dr)","مدين"],["credit (Cr)","دائن"],["journal entry","قيد يومية"],["purchases","المشتريات"],["sales","المبيعات"],["drawings","المسحوبات"],["murabaha payable","دائنو المرابحة"]]});
+
+axACC({id:"AC05",week:2,min:60,title:"الأساس 5: حسابات T والترحيل والترصيد",
+goals:["ترسم حساب T وترحّل إليه القيود","ترصّد الحساب (Balancing off) وتعرف معنى رصيد مرحّل ورصيد منقول","تعرف أي الأرصدة تبقى للسنة القادمة وأيها يُقفل"],
+story:`<p>حساب T يشبه <b>كيسين معلقين على مسمار</b>: كيس يسار يجمع كل ما «دخل» الحساب (المدين)، وكيس يمين يجمع كل ما «خرج» منه (الدائن). في آخر الشهر تزن الكيسين: الفرق بينهما هو <b>الرصيد</b>، ويكون في جهة الكيس الأثقل.</p>`,
+body:`<h4>الترحيل (Posting)</h4><p>كل قيد يومية يُنقل إلى حسابين: المبلغ المدين يُكتب في الجهة اليسرى من حسابه، ويُكتب بجانبه اسم الحساب <b>المقابل</b> (حتى تعرف من أين جاء). والمبلغ الدائن يُكتب في الجهة اليمنى من حسابه، وبجانبه اسم الحساب المقابل أيضًا.</p>
+<h4>الترصيد في خمس حركات</h4><ol><li>اجمع الجهتين.</li><li>اكتب المجموع الأكبر في <b>كلتا</b> الجهتين في سطر المجموع.</li><li>الفرق يُكتب في الجهة الأخف باسم <b>رصيد مُرحَّل (Balance c/d, carried down)</b> ليتساوى المجموعان.</li><li>تحت المجموع، في الجهة المعاكسة، يُكتب الرصيد نفسه باسم <b>رصيد منقول (Balance b/d, brought down)</b>: هذا رصيد أول الفترة القادمة.</li><li>رصيد مدين = الحساب «مدين» (غالبًا أصل أو مصروف)، ورصيد دائن = «دائن».</li></ol>
+<h4>ماذا يحدث في نهاية السنة؟</h4><ul><li><b>الأصول والالتزامات ورأس المال</b>: تُرصّد وتنتقل أرصدتها للسنة القادمة (تظهر في قائمة المركز المالي).</li><li><b>الإيرادات والمصروفات</b>: تُقفل في حساب الأرباح والخسائر (تظهر في قائمة الدخل) وتبدأ السنة الجديدة من صفر.</li><li><b>المسحوبات</b>: تُقفل في حساب رأس المال.</li></ul>`,
+worked:[["رحّل حركات النقدية التالية لمحل الحاج سالم ثم رصّد الحساب: رأس مال 20,000، مبيعات نقدية 4,500، شراء رفوف 5,000، سداد للمورّد 2,000، مسحوبات 500.",
+[["حدد الجهة لكل حركة في حساب النقدية","النقد يزيد (مدين): رأس المال 20,000، المبيعات 4,500.<br>النقد ينقص (دائن): الرفوف 5,000، الموردون 2,000، المسحوبات 500."],
+["اجمع الجهتين","المدين = 24,500. الدائن = 7,500."],
+["أكمل الجهة الأخف بالرصيد المرحّل","الفرق = 24,500 − 7,500 = 17,000 يُكتب في الجهة الدائنة «رصيد مرحّل c/d»."],
+["الشكل النهائي",axT("حـ/ النقدية",[["رأس المال",20000],["المبيعات",4500],["",""],["",""]],[["الرفوف",5000],["الموردون",2000],["المسحوبات",500],["رصيد مرحّل c/d",17000]],24500)+"<p>ثم يبدأ الشهر الجديد: مدين «رصيد منقول b/d» 17,000.</p>"]],
+"رصيد النقدية <b>17,000 مدين</b>: يطابق ما وجدناه في درس المعادلة المحاسبية."]],
+traps:["الرصيد المرحّل c/d يُكتب في الجهة الأخف، لكن «طبيعة» الرصيد تُسمّى باسم الجهة الأثقل. حساب رصيده المرحّل في الدائن هو حساب «مدين».","اسم الحساب المكتوب بجانب المبلغ هو الحساب المقابل، لا الحساب نفسه.","الإيرادات والمصروفات لا تُنقل أرصدتها للسنة القادمة."],
+sum:["الترحيل: كل قيد يظهر في حسابين، وبجانب كل مبلغ اسم الحساب المقابل.","الترصيد: الفرق يوضع في الجهة الأخف (c/d) ويُنقل للجهة الأخرى (b/d).","الأصول والالتزامات تستمر، والإيرادات والمصروفات تُقفل."],
+qs:[["A receivables account shows debits of 15,000 and credits of 9,000. The balance b/d is:",["6,000 debit","6,000 credit","24,000 debit","9,000 credit"],0,"المدين أثقل بـ 6,000، فالرصيد مدين."],
+["In balancing off, the 'balance c/d' is written on:",["the heavier side","the lighter side","both sides","neither side"],1,"يُكمل الجهة الأخف ليتساوى المجموعان."],
+["Which account balance is carried forward to the next year?",["Sales","Rent expense","Payables","Wages"],2,"الالتزامات تستمر، والإيرادات والمصروفات تُقفل."],
+["حساب الموردين له رصيد مرحّل في الجهة المدينة 3,000. ماذا يعني؟",["المنشأة لها 3,000 على الموردين","على المنشأة 3,000 للموردين","خطأ في الحساب","لا شيء"],1,"الرصيد المرحّل في المدين يعني أن الجهة الدائنة أثقل، فهو رصيد دائن: التزام على المنشأة."],
+["When posting Dr Rent, Cr Bank, the name written beside the amount in the rent account is:",["Rent","Bank","Capital","Cash"],1,"نكتب الحساب المقابل."],
+["At the year end, drawings are transferred to:",["The statement of profit or loss","The capital account","The bank account","Sales"],1,"المسحوبات تُقفل في رأس المال، وليست مصروفًا."]],
+task:"خذ القيود الخمسة التي كتبتها في الدرس السابق، ورحّلها إلى حسابات T على ورقة، ثم رصّد كل حساب. صوّر الورقة وأرسلها إليّ إن أردت تصحيحها.",
+terms:[["T-account","حساب على شكل T"],["posting","الترحيل"],["ledger","دفتر الأستاذ"],["balance c/d","رصيد مرحّل"],["balance b/d","رصيد منقول"],["balancing off","ترصيد الحساب"]]});
+
+axACC({id:"AC06",week:3,min:60,title:"الأساس 6: المستندات ودفاتر القيد الأولي والخصومات وضريبة المبيعات",
+goals:["ترتّب دورة المستندات في البيع والشراء الآجل","تعرف دفاتر القيد الأولي السبعة وما يُسجل في كل منها","تعالج الخصم التجاري وخصم تعجيل الدفع صحيحًا","تسجل ضريبة المبيعات في قيد الشراء والبيع"],
+story:`<p>المحاسب لا يسجل شيئًا «لأن أحدهم قال له». يسجل لأن أمامه <b>ورقة</b> تثبت ما حدث، تمامًا كما لا يصرف أمين الصندوق في المصرف مبلغًا دون صك أو إذن صرف. ولأن المعاملات كثيرة، لا نرحّل كل فاتورة إلى دفتر الأستاذ مباشرة، بل نجمعها أولًا في «دفاتر يومية متخصصة» (دفاتر القيد الأولي)، كما يجمع موظف الصندوق إيصالات اليوم ثم يرحّل مجموعها.</p>`,
+body:`<h4>دورة المستندات في الشراء الآجل</h4>`+axFLOW(["عرض سعر (Quotation) من المورّد","أمر شراء (Purchase order) من المشتري","إذن تسليم (Delivery note)","إذن استلام (Goods received note)","فاتورة (Invoice)","إشعار دائن (Credit note) عند الإرجاع","كشف حساب (Statement)","إشعار سداد (Remittance advice)","إيصال (Receipt)"])+
+`<h4>دفاتر القيد الأولي (Books of prime entry)</h4><table><tr><th>الدفتر</th><th>ماذا يُسجل فيه؟</th><th>المستند</th></tr>
+<tr><td>يومية المبيعات (Sales day book)</td><td>المبيعات <b>الآجلة</b> فقط</td><td>فواتير البيع</td></tr><tr><td>يومية المشتريات (Purchase day book)</td><td>المشتريات <b>الآجلة</b></td><td>فواتير الموردين</td></tr>
+<tr><td>يومية مردودات المبيعات</td><td>بضاعة أعادها العملاء</td><td>إشعارات دائنة صادرة</td></tr><tr><td>يومية مردودات المشتريات</td><td>بضاعة أعدناها للموردين</td><td>إشعارات دائنة مستلمة</td></tr>
+<tr><td>دفتر النقدية (Cash book)</td><td>كل المقبوض والمدفوع بالمصرف أو النقد، ومنه المبيعات النقدية</td><td>الإيصالات، كعوب الصكوك، كشف المصرف</td></tr><tr><td>دفتر النثرية (Petty cash book)</td><td>المصروفات الصغيرة اليومية</td><td>إذونات صرف النثرية</td></tr>
+<tr><td>اليومية العامة (Journal)</td><td>كل ما ليس له دفتر: التصحيحات، الإهلاك، شراء الأصول الآجل</td><td>مذكرة داخلية</td></tr></table>
+<p><b>النثرية بنظام السلفة المستديمة (Imprest)</b>: يبدأ الصندوق بمبلغ ثابت مثل 500. في آخر الأسبوع تُعوّضه بما صُرف بالضبط، فيعود إلى 500.</p>
+<h4>الخصمان: الفرق المهم</h4>`+axGRID([["الخصم التجاري (Trade discount)","تخفيض على السعر لأنك عميل كبير. يُطرح في الفاتورة نفسها، ولا يُسجل في أي حساب أبدًا. نسجل الصافي فقط."],["خصم تعجيل الدفع (Settlement discount)","يُعرض مقابل السداد المبكر. <b>للمشتري</b>: يُسجل «خصم مكتسب» (إيراد) فقط حين يأخذه فعلًا. <b>للبائع</b> (حسب IFRS 15): إذا توقّع أن يأخذه العميل، يسجل الإيراد بالصافي من البداية."]])+
+`<h4>ضريبة المبيعات (Sales tax)</h4><p>المنشأة المسجلة <b>تجمع</b> الضريبة من زبائنها نيابة عن الدولة، و<b>تسترد</b> ما دفعته على مشترياتها. فالضريبة ليست إيرادًا ولا مصروفًا لها، بل حساب واحد مع مصلحة الضرائب: الضريبة على المبيعات (التزام) − الضريبة على المشتريات (حق) = ما تدفعه للدولة. السعر «شامل الضريبة» (Gross) يساوي الصافي × (1 + النسبة).</p>`,
+worked:[["مصرف يشتري من شركة توريد 20 طابعة، سعر القائمة 1,000 د.ل للطابعة. خصم تجاري 10%. ضريبة مبيعات 20%. الشراء آجل. المورّد مسجّل للضريبة. احسب الفاتورة واكتب قيد الشراء في دفاتر المشتري (الطابعات للاستخدام، لا للبيع).",
+[["اطرح الخصم التجاري أولًا","20 × 1,000 = 20,000. الخصم 10% = 2,000. الصافي = <b>18,000</b>."],["احسب الضريبة على الصافي","18,000 × 20% = <b>3,600</b>. إجمالي الفاتورة = 21,600."],["القيد",axJ([["d","المعدات (الطابعات)",18000],["d","ضريبة المبيعات (قابلة للاسترداد)",3600],["c","الذمم الدائنة",21600]],"المعدات بالصافي، لأن الضريبة تُسترد. والمورّد نطالبه بالإجمالي.")]],"الفاتورة 21,600: منها 18,000 تكلفة الطابعات و3,600 ضريبة قابلة للاسترداد."],
+["سؤال امتحان: سعر بيع شامل الضريبة 4,800، والنسبة 20%. كم الضريبة؟",[["الشامل = الصافي × 1.2","الصافي = 4,800 ÷ 1.2 = 4,000."],["الضريبة","4,800 − 4,000 = 800. (خطأ شائع: 4,800 × 20% = 960)."]],"الضريبة <b>800</b>، أي 20/120 من السعر الشامل."]],
+traps:["المبيعات النقدية لا تُسجل في يومية المبيعات بل في دفتر النقدية.","لا يوجد قيد للخصم التجاري أبدًا.","الضريبة من سعر شامل = السعر × 20/120، لا × 20%.","شراء أصل آجلًا لا يُسجل في يومية المشتريات (فهي للبضاعة)، بل في اليومية العامة."],
+sum:["كل قيد يبدأ بمستند.","دفاتر القيد الأولي تجمع المعاملات المتشابهة، ثم يُرحّل مجموعها.","الخصم التجاري يُطرح ولا يُسجل؛ خصم التعجيل يُعالج حسب من يعرضه."],
+qs:[["Which document does a customer issue to order goods?",["Invoice","Purchase order","Delivery note","Credit note"],1,"أمر الشراء يصدره المشتري."],
+["Cash sales are first recorded in the:",["Sales day book","Cash book","Journal","Purchase day book"],1,"كل نقد يمر عبر دفتر النقدية."],
+["List price 5,000, trade discount 20%, sales tax 15%. Invoice total?",["4,600","5,750","4,000","4,750"],0,"5,000 × 80% = 4,000؛ والضريبة 600؛ المجموع 4,600."],
+["A price including sales tax at 20% is 1,800. The sales tax is:",["360","300","1,500","216"],1,"1,800 × 20/120 = 300."],
+["An imprest petty cash float of 300 has 85 left at week end. The top-up is:",["85","215","300","385"],1,"نعوّض ما صُرف: 300 − 85 = 215."],
+["Which item is recorded in the journal rather than a day book?",["Credit sale","Correction of an error","Cash received from a customer","Credit purchase of goods for resale"],1,"اليومية العامة لما ليس له دفتر متخصص."],
+["A trade discount is recorded:",["as an expense","as income","nowhere: the invoice shows the net amount","in the journal"],2,"يُطرح في الفاتورة نفسها ولا يُسجل."]],
+task:"اجمع من بيتك أو عملك 4 مستندات مختلفة (فاتورة، إيصال، كشف حساب، إشعار). لكل مستند: ما اسمه بالإنجليزية؟ من أصدره؟ وفي أي دفتر قيد أولي يُسجل؟ (احجب الأسماء والأرقام الحقيقية).",
+terms:[["books of prime entry","دفاتر القيد الأولي"],["sales day book","يومية المبيعات"],["cash book","دفتر النقدية"],["petty cash","النثرية"],["imprest system","نظام السلفة المستديمة"],["trade discount","خصم تجاري"],["settlement discount","خصم تعجيل الدفع"],["sales tax","ضريبة المبيعات"],["credit note","إشعار دائن"],["remittance advice","إشعار سداد"]]});
+
+axACC({id:"AC07",week:4,min:60,title:"الأساس 7: حسابات المراقبة (Control accounts)",
+goals:["تفهم لماذا يوجد حساب إجمالي للعملاء وآخر للموردين","تعد حساب مراقبة الذمم المدينة والدائنة من البيانات","تفرّق بين خطأ يؤثر على حساب المراقبة وخطأ يؤثر على قائمة الأرصدة","تسوي الفرق بين الحساب وقائمة الأرصدة"],
+story:`<p>في المصرف حساب إجمالي اسمه «ودائع العملاء» يظهر في الميزانية، وخلفه آلاف الحسابات الفردية للعملاء. لو جمعت أرصدة كل الحسابات الفردية لوجب أن تساوي الحساب الإجمالي. هذا بالضبط <b>حساب المراقبة</b>: رقم واحد في دفتر الأستاذ العام يراقب دفترًا مساعدًا كاملًا. إذا اختلفا فهناك خطأ، وعليك أن تجده.</p>`,
+body:`<h4>من أين يأتي كل رقم في حساب مراقبة المدينين؟</h4>`+axT("حساب مراقبة الذمم المدينة",[["رصيد أول المدة","✔"],["المبيعات الآجلة (يومية المبيعات)","✔"],["صكوك مرتجعة (Dishonoured)","✔"]],[["المتحصلات من العملاء (دفتر النقدية)","✔"],["مردودات المبيعات","✔"],["ديون معدومة (Irrecoverable)","✔"],["مقاصة مع الموردين (Contra)","✔"],["رصيد آخر المدة c/d","؟"]])+
+`<p><b>لا تدخله أبدًا</b>: المبيعات النقدية، ومخصص الديون المشكوك فيها (Allowance)، لأنه حساب مستقل.</p>
+<p>حساب <b>مراقبة الدائنين</b> صورة معكوسة: الرصيد والمشتريات الآجلة في الدائن، والمدفوعات والمردودات والمقاصة في المدين.</p>
+<h4>المقاصة (Contra)</h4><p>شركة تبيع لنا ونبيع لها. بدل أن يدفع كل طرف للآخر، نقاص الدينين. القيد: <b>مدين مراقبة الدائنين، دائن مراقبة المدينين</b>.</p>
+<h4>أين الخطأ؟</h4><table><tr><th>الخطأ</th><th>يؤثر على</th></tr><tr><td>خطأ في جمع يومية المبيعات</td><td>حساب المراقبة فقط (لأنه يُرحّل مجموع اليومية)</td></tr><tr><td>فاتورة رُحّلت لحساب عميل خطأ، أو رصيد عميل أُغفل من القائمة، أو حُسب مرتين</td><td>قائمة الأرصدة فقط</td></tr><tr><td>فاتورة لم تُسجل في اليومية أصلًا</td><td>الاثنين معًا، فلا يكشفها التطابق</td></tr></table>`,
+worked:[["المعلومات: رصيد المدينين أول المدة 12,000؛ مبيعات آجلة 40,000؛ مبيعات نقدية 5,000؛ متحصلات من العملاء 35,000؛ مردودات مبيعات 1,500؛ ديون معدومة 800؛ مقاصة مع الدائنين 600. مجموع قائمة أرصدة العملاء 14,700. وُجد أن: (أ) رصيد عميل 420 كُتب في القائمة مرتين، (ب) إشعار دائن 180 سُجل في اليومية لكنه لم يُرحّل لحساب العميل.",
+[["أعد حساب المراقبة",axT("مراقبة المدينين",[["رصيد أول",12000],["مبيعات آجلة",40000],["",""],["",""],["",""]],[["متحصلات",35000],["مردودات",1500],["ديون معدومة",800],["مقاصة",600],["رصيد آخر c/d",14100]],52000)+"<p>المبيعات النقدية 5,000 لا تدخل: لم تنشأ عنها ذمة.</p>"],
+["صحّح قائمة الأرصدة","14,700 − 420 (المكرر) − 180 (الإشعار غير المرحّل) = <b>14,100</b>."]],"حساب المراقبة = القائمة المصححة = <b>14,100</b>، والفرق انتهى."]],
+traps:["المبيعات النقدية لا تظهر في حساب المراقبة.","المخصص (Allowance for receivables) لا يدخل حساب المراقبة؛ أما الدين المعدوم (Irrecoverable debt) فيدخل.","المقاصة: مدين الدائنين ودائن المدينين، لا العكس.","الصك المرتجع يعيد الدين على العميل: مدين المدينين."],
+sum:["حساب المراقبة = مجموع الحسابات الفردية، ويكشف الأخطاء.","خطأ في المجاميع يمس المراقبة، وخطأ في حساب فردي يمس القائمة.","المقاصة تخفض الطرفين."],
+qs:[["Which item is NOT entered in the receivables control account?",["Credit sales","Cash sales","Irrecoverable debts written off","Contra with payables"],1,"المبيعات النقدية لا تُنشئ ذمة."],
+["A contra between receivables and payables is recorded as:",["Dr Receivables control, Cr Payables control","Dr Payables control, Cr Receivables control","Dr Cash, Cr Receivables","Dr Sales, Cr Purchases"],1,"نخفض الالتزام (مدين) والحق (دائن)."],
+["The sales day book was undercast by 1,000. This affects:",["The control account only","The list of balances only","Both","Neither"],0,"مجموع اليومية يُرحّل للمراقبة، والفواتير الفردية رُحّلت صحيحة."],
+["Opening receivables 8,000; credit sales 30,000; receipts 27,000; returns 900; dishonoured cheque 400. Closing balance?",["10,500","9,700","11,300","10,100"],0,"8,000 + 30,000 + 400 − 27,000 − 900 = 10,500."],
+["A customer balance of 250 was omitted from the list of balances. To reconcile:",["Add 250 to the control account","Add 250 to the list of balances","Deduct 250 from the list","No adjustment"],1,"الخطأ في القائمة، فنصحح القائمة."],
+["Which entry increases the payables control account?",["Payments to suppliers","Purchase returns","Credit purchases","Discounts received"],2,"المشتريات الآجلة تزيد الالتزام (دائن)."]],
+task:"صمّم حساب مراقبة لمساهمي المصرف الذين لم يستلموا أرباحهم (أرباح مستحقة غير مصروفة): ما الحركات التي تزيده وتنقصه؟ ارسمه بحساب T بأرقام وهمية، وبيّن كيف تطابقه مع القائمة التفصيلية في سجل المساهمين.",
+terms:[["control account","حساب المراقبة"],["receivables ledger","دفتر أستاذ المدينين"],["list of balances","قائمة الأرصدة"],["contra","مقاصة"],["dishonoured cheque","صك مرتجع"],["undercast","خطأ بالنقص في الجمع"]]});
+
+axACC({id:"AC08",week:4,min:60,title:"الأساس 8: التسوية المصرفية: لماذا لا يطابق دفترك كشف المصرف؟",
+goals:["تفهم «المرآة»: لماذا يظهر رصيدك دائنًا في كشف المصرف","تعرف ما يُصحَّح في دفتر النقدية وما يوضع في التسوية فقط","تعد تسوية مصرفية كاملة بخطوتين","تحل سؤال «ما الرصيد الصحيح في قائمة المركز المالي؟»"],
+story:`<p>كتبت صكًّا لمورّد بـ 1,850 يوم 30 ديسمبر وسجلته في دفترك فورًا. المورّد لن يودعه إلا في 3 يناير. فكشف المصرف في 31 ديسمبر لا يعرف عنه شيئًا. وفي المقابل، المصرف خصم منك عمولة 120 ولم تعرف بها إلا حين وصلك الكشف. الدفتران صادقان، لكنّ كلًّا منهما يعرف ما لا يعرفه الآخر. التسوية تجمع المعرفتين.</p>`,
+body:axKEY("المرآة","الكشف مكتوب من دفاتر المصرف. رصيدك عنده التزام عليه، فيكتبه <b>دائنًا</b>. في دفترك أنت هو أصل، فهو <b>مدين</b>. لذلك: «دائن» في الكشف = «مدين» في دفترك.")+
+`<h4>الخطوة 1: صحّح دفتر النقدية بما عرفته من الكشف</h4><ul><li>العمولات والرسوم المصرفية ← تنقص الدفتر.</li><li>التحويلات الواردة المباشرة من العملاء ← تزيد.</li><li>الأوامر المستديمة والخصم المباشر ← تنقص.</li><li>صك عميل مرتجع (Dishonoured) ← ينقص (ويعود الدين على العميل).</li><li>أخطاء في دفترك ← تُصحح.</li></ul>
+<h4>الخطوة 2: سوِّ رصيد الكشف بفروق التوقيت</h4><ul><li><b>صكوك لم تُقدّم للصرف (Unpresented cheques)</b> ← تُطرح من رصيد الكشف.</li><li><b>إيداعات لم تظهر بعد (Outstanding lodgements)</b> ← تُضاف لرصيد الكشف.</li><li>أخطاء المصرف ← تُصحح في التسوية.</li></ul>
+<p>النتيجة: رصيد الدفتر المصحح = رصيد الكشف المسوّى. و<b>الرقم الذي يظهر في قائمة المركز المالي هو رصيد الدفتر المصحح</b>.</p>`,
+worked:[["دفتر النقدية: رصيد مدين 3,200. الكشف: رصيد دائن 4,250. وجدت: عمولات 120 في الكشف فقط؛ تحويل من عميل 900 في الكشف فقط؛ صك عميل مرتجع 400؛ صكوك لم تُقدّم 1,850؛ إيداع لم يظهر 1,180.",
+[["صنّف كل بند","في الكشف فقط (يُصحَّح الدفتر): العمولات، التحويل الوارد، الصك المرتجع.<br>في الدفتر فقط، فرق توقيت (يذهب للتسوية): الصكوك غير المقدمة، الإيداع غير الظاهر."],
+["صحّح الدفتر",axFS([["","الرصيد حسب الدفتر",3200],["","يُطرح: عمولات",-120],["","يُضاف: تحويل وارد",900],["","يُطرح: صك مرتجع",-400],["tt","الرصيد المصحح","3,580"]])],
+["سوِّ الكشف",axFS([["","الرصيد حسب الكشف",4250],["","يُطرح: صكوك غير مقدمة",-1850],["","يُضاف: إيداع لم يظهر",1180],["tt","الرصيد المسوّى","3,580"]])]],"الرصيدان متساويان. يظهر في قائمة المركز المالي: <b>نقد في المصرف 3,580</b>."]],
+traps:["الصكوك غير المقدمة لا تُصحح في الدفتر، فهي مسجلة صحيحًا، بل تُطرح من رصيد الكشف.","السحب على المكشوف: رصيد مدين في الكشف = دائن في دفترك (التزام).","إذا بدأت التسوية من الكشف والسحب على المكشوف، فالطرح والإضافة ينعكسان. ارسم الحساب ولا تحفظ الإشارات.","رقم الميزانية هو الدفتر المصحح، لا رصيد الكشف."],
+sum:["الكشف مرآة: دائن هناك = مدين عندك.","ما عرفته من الكشف أولًا ← صحّح الدفتر.","فروق التوقيت ← في التسوية فقط."],
+qs:[["Bank charges shown on the statement but not in the cash book are:",["added to the bank statement balance","entered in the cash book","ignored","treated as unpresented"],1,"نصحح الدفتر بما عرفناه من الكشف."],
+["An unpresented cheque is:",["recorded in the cash book but not yet on the statement","on the statement but not in the cash book","a dishonoured cheque","a bank error"],0,"كتبناه وسجلناه، ولم يُصرف بعد."],
+["Bank statement shows 6,000 in credit. Unpresented cheques 1,400; outstanding lodgements 900. Correct cash book balance:",["5,500","6,500","7,300","4,700"],0,"6,000 − 1,400 + 900 = 5,500."],
+["A customer's cheque of 700 is dishonoured. In the cash book:",["Debit 700","Credit 700","No entry","Only in the reconciliation"],1,"النقد ينقص (دائن) ويعود الدين على العميل (مدين المدينين)."],
+["The figure for cash at bank in the statement of financial position is:",["the bank statement balance","the corrected cash book balance","the average of the two","the opening balance"],1,"الدفتر المصحح هو الحقيقة في تاريخ القوائم."],
+["كشف المصرف يُظهر رصيدًا مدينًا 2,000 (سحب على المكشوف). في دفترك يكون:",["أصلًا مدينًا","التزامًا دائنًا","إيرادًا","مصروفًا"],1,"المرآة: مدين عند المصرف = دائن عندك، أي التزام."]],
+task:"خذ كشف حسابك الشخصي لشهر واحد ودفترًا (أو ملاحظاتك) لما دفعته. أعد تسوية بالخطوتين. استبدل الأرقام الحقيقية بأرقام وهمية قبل إرسالها إليّ.",
+terms:[["bank reconciliation","التسوية المصرفية"],["bank statement","كشف حساب المصرف"],["unpresented cheque","صك لم يُقدّم للصرف"],["outstanding lodgement","إيداع لم يظهر بعد"],["dishonoured cheque","صك مرتجع"],["overdraft","سحب على المكشوف"],["direct debit","خصم مباشر"],["standing order","أمر مستديم"]]});
+
+axACC({id:"AC09",week:5,min:60,title:"الأساس 9: ميزان المراجعة والأخطاء وحساب التعليق",
+goals:["تعد ميزان مراجعة من الأرصدة","تعرف الأخطاء الستة التي لا يكشفها الميزان","تفتح حساب تعليق (Suspense) وتقفله بقيود التصحيح","تحسب أثر التصحيح على الربح"],
+story:`<p>ميزان المراجعة مثل <b>عدّ الصندوق في آخر اليوم</b>. إذا تطابق العدّ مع الدفتر فهذا مطمئن، لكنه لا يثبت أن كل شيء صحيح: ربما سجلت مبلغًا في حساب زبون خاطئ، أو نسيت فاتورة كاملة. وإذا لم يتطابق فبالتأكيد هناك خطأ، فتضع الفرق «معلّقًا» في حساب مؤقت حتى تجده.</p>`,
+body:`<h4>الميزان</h4><p>قائمة بكل الأرصدة في تاريخ معين: المدينة في عمود، والدائنة في عمود. مجموع العمودين يجب أن يتساوى لأن كل قيد له مدين ودائن متساويان.</p>
+<h4>أخطاء لا يكشفها الميزان (يبقى متوازنًا)</h4><table><tr><th>الخطأ</th><th>معناه</th><th>مثال</th></tr>
+<tr><td>الحذف التام (Omission)</td><td>المعاملة لم تُسجل أصلًا</td><td>فاتورة بيع ضاعت</td></tr>
+<tr><td>الارتكاب (Commission)</td><td>الحساب الصحيح نوعًا لكنه خطأ شخصًا</td><td>دفعة العميل أحمد سُجلت لحساب العميل علي</td></tr>
+<tr><td>المبدأ (Principle)</td><td>الحساب خطأ نوعًا</td><td>شراء حاسوب سُجل «مشتريات» بدل «معدات»</td></tr>
+<tr><td>المبلغ الأصلي (Original entry)</td><td>الرقم خاطئ في المستند أو في الطرفين</td><td>فاتورة 540 سُجلت 450 في الطرفين</td></tr>
+<tr><td>القيد المعكوس (Reversal)</td><td>المدين والدائن مقلوبان</td><td>مدين المصرف دائن الإيجار بدل العكس</td></tr>
+<tr><td>الأخطاء المعوِّضة (Compensating)</td><td>خطآن يلغي أحدهما الآخر</td><td>زيادة 100 في الإيجار وزيادة 100 في المبيعات</td></tr></table>
+<p>حيلة الحفظ: <b>OCPORC</b> (Omission, Commission, Principle, Original entry, Reversal, Compensating).</p>
+<h4>أخطاء يكشفها الميزان</h4><ul><li>تسجيل طرف واحد فقط، أو الطرفين في الجهة نفسها.</li><li>رقم مختلف في الطرفين (مثل 540 في المدين و450 في الدائن).</li><li>خطأ في جمع حساب أو رصيد.</li><li>رصيد سقط من الميزان.</li></ul>
+<h4>حساب التعليق (Suspense)</h4><p>إذا كان المدين أكبر، نضع الفرق في الجانب <b>الدائن</b> من حساب التعليق ليتوازن الميزان مؤقتًا. ثم كل خطأ يكشفه الميزان يُصحح بقيد طرفه الآخر هو التعليق، حتى يصبح رصيده صفرًا.</p>
+`+axKEY("طريقة تصحيح أي خطأ في ثلاث خطوات","1. ما الذي سُجّل؟ (القيد الخاطئ)<br>2. ما الذي كان يجب تسجيله؟ (القيد الصحيح)<br>3. التصحيح = الفرق بينهما. إذا لم يكن القيد الخاطئ متوازنًا، فالطرف الناقص هو حساب التعليق."),
+worked:[["ميزان مراجعة: المدين 75,800 والدائن 74,500. اكتشفت: (أ) إيجار مدفوع 1,200 سُجل في حساب الإيجار 2,100 (والمصرف 1,200 صحيح). (ب) تحصيل 400 من عميل سُجل في المصرف ولم يُسجل في المدينين. (ج) حاسوب بـ 2,500 سُجل مدينًا في المشتريات. (د) فاتورة بيع آجل 700 لم تُسجل إطلاقًا. صحّح، واحسب أثر ذلك على ربح كان 30,000.",
+[["افتح التعليق","المدين أكبر بـ 1,300، فنضع <b>1,300 دائن</b> في حساب التعليق."],
+["الخطأ (أ): ما سُجل وما يجب","سُجل: مدين إيجار 2,100 / دائن مصرف 1,200 (غير متوازن). الصحيح: 1,200 / 1,200. التصحيح:"+axJ([["d","التعليق",900],["c","الإيجار",900]])],
+["الخطأ (ب)","سُجل: مدين المصرف 400 فقط. ينقص: دائن المدينين 400."+axJ([["d","التعليق",400],["c","الذمم المدينة",400]])+"<p>التعليق الآن: 1,300 دائن − 900 − 400 = صفر. انتهى.</p>"],
+["الخطآن (ج) و(د): لا يمسّان التعليق",axJ([["d","المعدات",2500],["c","المشتريات",2500]])+axJ([["d","الذمم المدينة",700],["c","المبيعات",700]])],
+["الأثر على الربح","(أ) المصروف نقص 900 ← الربح +900. (ب) لا أثر (حسابات ميزانية). (ج) المشتريات نقصت 2,500 ← الربح +2,500 (وقد يُحمّل إهلاك لاحقًا). (د) المبيعات زادت 700 ← +700."]],
+"الربح المصحح = 30,000 + 900 + 2,500 + 700 = <b>34,100</b>، وحساب التعليق أُقفل."]],
+traps:["الميزان المتوازن لا يعني دفاتر بلا أخطاء.","خطأ المبدأ (أصل سُجل مصروفًا) يغير الربح، أما خطأ الارتكاب بين عميلين فلا يغيره.","حساب التعليق لا يظهر في القوائم النهائية أبدًا: يُقفل قبلها.","التعليق يأخذ الجهة <b>الأقل</b> مجموعًا (ليكملها)."],
+sum:["الميزان يكشف عدم التوازن فقط.","ستة أخطاء لا يكشفها: OCPORC.","كل تصحيح = الصحيح − الخاطئ، والناقص يذهب للتعليق."],
+qs:[["Which error will cause a trial balance imbalance?",["Omission of a sales invoice","Debit entry posted as 540, credit entry as 450","Entry posted to the wrong customer account","Reversal of entries"],1,"رقمان مختلفان في الطرفين يكسران التوازن."],
+["Purchase of a delivery van debited to the purchases account is an error of:",["Commission","Principle","Omission","Original entry"],1,"نوع الحساب خطأ: أصل سُجل مصروفًا."],
+["The trial balance totals: debit 48,200, credit 47,600. The suspense account balance is:",["600 debit","600 credit","1,200 credit","95,800 debit"],1,"نكمل الجهة الأقل، فالتعليق دائن 600."],
+["Discount received of 300 was credited to discounts received but nothing else. Correction:",["Dr Payables 300, Cr Suspense 300","Dr Suspense 300, Cr Payables 300","Dr Payables 300, Cr Discount received 300","No correction"],0,"الطرف الناقص: مدين الموردين. ويُقابله التعليق."],
+["Rent of 1,000 was debited to the rent account as 100. The correcting entry is:",["Dr Rent 900, Cr Suspense 900","Dr Suspense 900, Cr Rent 900","Dr Rent 1,000, Cr Bank 1,000","Dr Rent 100, Cr Suspense 100"],0,"نزيد الإيجار 900، والمقابل التعليق."],
+["Which of these errors affects profit?",["Cash from customer A posted to customer B","Purchase of equipment debited to repairs expense","Overcast of the receivables ledger list","Payment to supplier posted to wrong supplier"],1,"أصل سُجل مصروفًا، فالربح أقل من الحقيقة."]],
+task:"افتح «تمرين القيد المزدوج» وأخطئ عمدًا في 3 معاملات بطرق مختلفة (عكس القيد، حساب خطأ، رقم خطأ). لكل خطأ: هل يكشفه الميزان؟ وما قيد التصحيح؟ اكتب ذلك في «الملخص».",
+terms:[["trial balance","ميزان المراجعة"],["suspense account","حساب التعليق"],["error of omission","خطأ حذف"],["error of commission","خطأ ارتكاب"],["error of principle","خطأ مبدأ"],["compensating error","أخطاء معوِّضة"],["transposition","تبديل الأرقام"],["correcting entry","قيد تصحيح"]]});
+
+axACC({id:"AC10",week:6,min:60,title:"الأساس 10: من الميزان إلى القوائم المالية (منشأة فردية كاملة)",
+goals:["تعد قائمة الدخل وقائمة المركز المالي من ميزان مراجعة","تحسب تكلفة المبيعات ومجمل الربح وصافي الربح","تطبق ثلاث تسويات: مخزون آخر المدة، مصروف مستحق، إهلاك","تتحقق أن القائمتين متوازنتان"],
+story:`<p>كل ما سبق كان تحضيرًا لهذه اللحظة. ميزان المراجعة يشبه <b>مكونات مبعثرة على الطاولة</b>. قائمة الدخل تجيب: كم ربحنا هذه السنة؟ (مثل فيلم يحكي ما حدث خلال سنة). وقائمة المركز المالي تجيب: ماذا نملك وماذا علينا في هذه اللحظة؟ (مثل صورة فوتوغرافية في 31 ديسمبر).</p>`,
+body:axGRID([["قائمة الدخل (Statement of profit or loss)","فيلم لفترة: الإيرادات − المصروفات = الربح."],["قائمة المركز المالي (Statement of financial position)","صورة في تاريخ: الأصول = الالتزامات + حقوق الملكية."]])+
+`<h4>هيكل قائمة الدخل</h4>`+axFS([["","المبيعات (Revenue)","×"],["","تكلفة المبيعات: مخزون أول + مشتريات − مخزون آخر","(×)"],["t","مجمل الربح (Gross profit)","×"],["","المصروفات التشغيلية والإدارية","(×)"],["tt","صافي الربح (Net profit)","×"]])+
+`<h4>هيكل قائمة المركز المالي</h4>`+axFS([["h","الأصول غير المتداولة (تبقى أكثر من سنة): مبانٍ، معدات بالتكلفة − مجمع الإهلاك"],["h","الأصول المتداولة (تتحول نقدًا خلال سنة): مخزون، مدينون، مصرف، نقد"],["h","حقوق الملكية: رأس مال أول + ربح − مسحوبات"],["h","الالتزامات غير المتداولة: تمويل طويل الأجل"],["h","الالتزامات المتداولة: دائنون، مصروفات مستحقة، سحب على المكشوف"]])+
+`<h4>لماذا نطرح مخزون آخر المدة؟</h4><p>لأن تكلفة المبيعات هي تكلفة البضاعة <b>التي بِعناها</b> فقط. ما بقي في المخزن لم يُبع بعد، فهو أصل ينتقل للسنة القادمة، لا مصروف.</p>`,
+worked:[["ميزان مراجعة محل الحاج سالم في 31/12/2026: المبيعات 120,000 (دائن)؛ المشتريات 70,000؛ مخزون 1/1 8,000؛ الإيجار 9,000؛ الأجور 15,000؛ الكهرباء 2,400؛ معدات المحل بالتكلفة 30,000؛ المدينون 6,000؛ المصرف 10,600؛ الدائنون 7,000 (دائن)؛ تمويل من قريب دون فائدة لأربع سنوات 10,000 (دائن)؛ رأس المال 1/1 25,000 (دائن)؛ المسحوبات 11,000. المجموع 162,000 لكل جهة. التسويات: مخزون آخر المدة 10,000؛ كهرباء مستحقة 600؛ إهلاك المعدات 10% من التكلفة.",
+[["احسب التسويات الثلاث","الكهرباء = 2,400 + 600 = 3,000 (الاستحقاق).<br>الإهلاك = 30,000 × 10% = 3,000 (جزء من عمر المعدات استُهلك هذه السنة).<br>مخزون آخر المدة 10,000 يُطرح من تكلفة المبيعات ويظهر أصلًا."],
+["قائمة الدخل",axFS([["","المبيعات","","120,000"],["","مخزون أول المدة",8000],["","المشتريات",70000],["","مخزون آخر المدة",-10000],["t","تكلفة المبيعات","","(68,000)"],["t","مجمل الربح","","52,000"],["","الإيجار",9000],["","الأجور",15000],["","الكهرباء",3000],["","الإهلاك",3000],["t","مجموع المصروفات","","(30,000)"],["tt","صافي الربح","","22,000"]])],
+["قائمة المركز المالي",axFS([["h","الأصول غير المتداولة"],["","المعدات 30,000 − مجمع إهلاك 3,000","","27,000"],["h","الأصول المتداولة"],["","المخزون",10000],["","المدينون",6000],["","المصرف",10600],["t","","","26,600"],["tt","مجموع الأصول","","53,600"],["h","حقوق الملكية"],["","رأس المال 25,000 + الربح 22,000 − المسحوبات 11,000","","36,000"],["","التمويل (غير متداول)","","10,000"],["","الدائنون 7,000 + كهرباء مستحقة 600","","7,600"],["tt","مجموع الملكية والالتزامات","","53,600"]])],
+["تحقق","53,600 = 53,600. إذا لم تتساوَ القائمتان، راجع: هل أدخلت كل تسوية مرتين (مرة في الدخل ومرة في المركز المالي)؟"]],
+"صافي الربح <b>22,000</b>، ومجموع الأصول <b>53,600</b>."]],
+traps:["كل تسوية لها أثران: المصروف المستحق يزيد المصروف <b>و</b>يظهر التزامًا.","المسحوبات تُطرح من رأس المال، لا من الربح في قائمة الدخل.","مخزون آخر المدة يظهر مرتين: يُطرح في تكلفة المبيعات ويُضاف في الأصول المتداولة.","التمويل الذي يُسدد بعد أكثر من سنة غير متداول."],
+sum:["قائمة الدخل فيلم لسنة، والمركز المالي صورة ليوم.","تكلفة المبيعات = أول + مشتريات − آخر.","رأس المال الختامي = الافتتاحي + الربح − المسحوبات."],
+qs:[["Opening inventory 5,000; purchases 40,000; closing inventory 7,000. Cost of sales is:",["38,000","42,000","52,000","45,000"],0,"5,000 + 40,000 − 7,000 = 38,000."],
+["Sales 80,000 and cost of sales 50,000. Expenses 18,000. Net profit is:",["30,000","12,000","62,000","48,000"],1,"مجمل 30,000 − 18,000 = 12,000."],
+["Which item appears as a current liability?",["Bank loan repayable in 5 years","Accrued electricity","Closing inventory","Drawings"],1,"المصروف المستحق التزام قصير الأجل."],
+["Drawings in the financial statements are:",["an expense in profit or loss","deducted from capital","a current asset","added to profit"],1,"تُطرح من حقوق الملكية."],
+["Closing capital: opening 25,000, profit 9,000, drawings 4,000, capital introduced 2,000.",["32,000","38,000","28,000","30,000"],0,"25,000 + 2,000 + 9,000 − 4,000 = 32,000."],
+["Rent paid in the trial balance is 6,000, and 500 is owed at year end. The rent expense is:",["5,500","6,000","6,500","500"],2,"6,000 + 500 المستحق = 6,500."]],
+task:"أعد حل المسألة المحلولة من الصفر دون النظر، مع تغيير واحد: مخزون آخر المدة 12,000 بدل 10,000. ماذا يحدث للربح ولمجموع الأصول؟ (الجواب: يزيدان 2,000 كلاهما. تأكد بنفسك).",
+terms:[["statement of profit or loss","قائمة الدخل"],["statement of financial position","قائمة المركز المالي"],["cost of sales","تكلفة المبيعات"],["gross profit","مجمل الربح"],["net profit","صافي الربح"],["non-current assets","أصول غير متداولة"],["current assets","أصول متداولة"],["current liabilities","التزامات متداولة"],["closing inventory","مخزون آخر المدة"]]});
+
+/* ===== الجزء الثاني: المحاسبة المالية FFA (الأسابيع 7–15) ===== */
+axACC({id:"AC11",week:7,title:"FFA 1: الإطار المفاهيمي والمعايير الدولية والخصائص النوعية",
+goals:["تشرح هدف القوائم المالية ومن مستخدموها الأساسيون","تميّز الخصائص النوعية الأساسية والمعززة","تعرّف العناصر الخمسة للقوائم وشروط الاعتراف بها","تعرف من يصدر المعايير الدولية وكيف"],
+story:`<p>في درس «قوانين المحاسبة» عرفت المفاهيم التقليدية. الإطار المفاهيمي لمجلس IASB هو النسخة الرسمية الحديثة منها، ويعمل مثل <b>المواصفات الفنية لبناء عمارة</b>: لا يحدد لون كل غرفة (هذا عمل المعايير التفصيلية)، لكنه يحدد ما يجعل البناء سليمًا. وحين يواجه المحاسب معاملة جديدة لا يغطيها معيار، كصكوك مبتكرة في مصرف إسلامي، يعود إليه.</p>`,
+body:`<h4>الهدف</h4><p>تقديم معلومات مالية مفيدة <b>للمستثمرين والمقرضين والدائنين الحاليين والمحتملين</b> (المستخدمون الأساسيون) لاتخاذ قرارات بشأن تقديم الموارد للمنشأة.</p>
+<h4>الخصائص النوعية: ما الذي يجعل المعلومة مفيدة؟</h4>`+axV(`<svg viewBox="0 0 460 200" width="460" role="img" aria-label="شجرة الخصائص النوعية"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="160" y="8" width="140" height="34" rx="8"/><rect x="40" y="70" width="160" height="34" rx="8"/><rect x="260" y="70" width="160" height="34" rx="8"/><rect x="60" y="140" width="340" height="50" rx="8" stroke-dasharray="5 4"/><path d="M230 42 V56 H120 V70 M230 56 H340 V70"/></g><g fill="currentColor" text-anchor="middle" font-size="14"><text x="230" y="30" font-weight="700">معلومة مفيدة</text><text x="120" y="92">الملاءمة Relevance</text><text x="340" y="92">التمثيل الصادق</text><text x="230" y="160" font-weight="700">الخصائص المعززة</text><text x="230" y="180" font-size="13">القابلية للمقارنة · التحقق · التوقيت المناسب · القابلية للفهم</text></g></svg>`,"خاصيتان أساسيتان تدعمهما أربع خصائص معززة")+
+`<table><tr><th>الخاصية</th><th>معناها</th></tr>
+<tr><td><b>الملاءمة (Relevance)</b> ‑ أساسية</td><td>تؤثر في القرار: لها قيمة تنبؤية أو تأكيدية. ومن جوانبها <b>الأهمية النسبية</b>.</td></tr>
+<tr><td><b>التمثيل الصادق (Faithful representation)</b> ‑ أساسية</td><td>تصوّر الحقيقة: <b>كاملة</b>، <b>محايدة</b>، <b>خالية من الخطأ</b>. والحذر يدعم الحياد. والجوهر قبل الشكل جزء منها.</td></tr>
+<tr><td>القابلية للمقارنة (Comparability)</td><td>مع سنوات سابقة ومع منشآت أخرى. الثبات وسيلة لتحقيقها.</td></tr>
+<tr><td>القابلية للتحقق (Verifiability)</td><td>شخصان مستقلان مطّلعان يصلان إلى نتيجة متقاربة.</td></tr>
+<tr><td>التوقيت المناسب (Timeliness)</td><td>تصل قبل أن تفقد قدرتها على التأثير في القرار.</td></tr>
+<tr><td>القابلية للفهم (Understandability)</td><td>واضحة لقارئ لديه معرفة معقولة بالأعمال. التعقيد لا يبرر حذف المعلومة.</td></tr></table>
+<p>القيد على كل ذلك: <b>التكلفة</b>. لا تُعد معلومة تكلّف أكثر من فائدتها.</p>
+<h4>العناصر الخمسة وتعريفها الرسمي المبسّط</h4><ul><li><b>الأصل</b>: مورد اقتصادي حالي تسيطر عليه المنشأة نتيجة أحداث سابقة.</li><li><b>الالتزام</b>: واجب حالي على المنشأة بتحويل مورد اقتصادي نتيجة أحداث سابقة.</li><li><b>حقوق الملكية</b>: الأصول − الالتزامات.</li><li><b>الدخل</b>: زيادة في الأصول أو نقص في الالتزامات يرفع حقوق الملكية، عدا مساهمات المالكين.</li><li><b>المصروف</b>: العكس، عدا التوزيعات على المالكين.</li></ul>
+<p><b>الاعتراف</b>: يُدرج العنصر في القوائم إذا أعطى معلومة ملائمة وتمثيلًا صادقًا. <b>أسس القياس</b>: التكلفة التاريخية، أو القيمة الحالية (القيمة العادلة، القيمة من الاستخدام، التكلفة الجارية).</p>
+<h4>من يصدر المعايير؟</h4>`+axFLOW(["مؤسسة IFRS (الإشراف والتمويل)","مجلس IASB (يصدر المعايير)","لجنة التفسيرات IFRS IC","المجلس الاستشاري"])+`<p>مراحل إصدار معيار: ورقة مناقشة ← مسودة عرض (Exposure draft) يعلّق عليها الجمهور ← المعيار النهائي.</p>`,
+worked:[["في كل حالة: ما الخاصية النوعية المعنية؟ (أ) تقرير سنوي يصدر بعد 14 شهرًا من نهاية السنة. (ب) شركة غيّرت سياسة تقييم المخزون دون إفصاح. (ج) إدارة تختار التقديرات التي تجعل الربح يبلغ هدف المكافآت. (د) قوائم مليئة بمصطلحات بلا إيضاح لكنها صحيحة. (هـ) إغفال قضية قد تكلف الشركة نصف أصولها.",
+[["فكّر: ما الذي فسد في المعلومة؟","(أ) وصلت متأخرة. (ب) لم نعد نقارن سنة بسنة. (ج) المعلومة منحازة. (د) صعب فهمها. (هـ) ناقصة في أمر جوهري."],
+["الإجابة","(أ) <b>التوقيت المناسب</b>. (ب) <b>القابلية للمقارنة</b>. (ج) <b>الحياد</b>، أي التمثيل الصادق. (د) <b>القابلية للفهم</b>. (هـ) <b>الاكتمال</b> (التمثيل الصادق) و<b>الملاءمة</b> بسبب الأهمية النسبية."]]]],
+traps:["الملاءمة والتمثيل الصادق خاصيتان <b>أساسيتان</b>؛ والأربع الأخرى <b>معززة</b>. سؤال متكرر جدًا.","الأهمية النسبية جانب من الملاءمة، وليست خاصية مستقلة.","الثبات ليس خاصية نوعية؛ هو وسيلة لتحقيق القابلية للمقارنة.","المستخدمون الأساسيون هم المستثمرون والمقرضون والدائنون، لا الإدارة."],
+sum:["الهدف: معلومات مفيدة للمستثمرين والمقرضين لاتخاذ قرار.","أساسيتان: ملاءمة وتمثيل صادق. معززة: مقارنة، تحقق، توقيت، فهم.","IASB يصدر IFRS بعد مسودة عرض للجمهور."],
+qs:[["Which are the two fundamental qualitative characteristics?",["Relevance and faithful representation","Comparability and timeliness","Understandability and verifiability","Prudence and consistency"],0,"الأساسيتان: الملاءمة والتمثيل الصادق."],
+["Faithful representation requires information to be:",["complete, neutral and free from error","timely and understandable","prudent and consistent","audited"],0,"الأبعاد الثلاثة للتمثيل الصادق."],
+["Materiality is an aspect of:",["Comparability","Relevance","Verifiability","Timeliness"],1,"الأهمية النسبية جانب من الملاءمة الخاصة بكل منشأة."],
+["Which body issues IFRS Standards?",["IFRS Foundation","IASB","IFRS Interpretations Committee","IFRS Advisory Council"],1,"المجلس IASB يصدر المعايير."],
+["A liability is a present obligation of the entity to transfer an economic resource as a result of:",["future events","past events","management intentions","board decisions"],1,"الحدث السابق شرط في التعريف."],
+["Which is an enhancing qualitative characteristic?",["Relevance","Faithful representation","Verifiability","Materiality"],2,"المعززة: المقارنة، التحقق، التوقيت، الفهم."],
+["Who are the primary users of general purpose financial reports according to the Framework?",["Management and employees","Existing and potential investors, lenders and other creditors","Tax authorities","The general public"],1,"هؤلاء من يقدمون الموارد للمنشأة."]],
+task:"اقرأ تقريرًا سنويًا منشورًا لأي مصرف (عربي أو أجنبي) وابحث عن: تاريخ نهاية السنة وتاريخ إصدار التقرير (التوقيت)، وصفحة السياسات المحاسبية (المقارنة)، وتقرير المراجع (التحقق). اكتب 5 أسطر بالعربية عمّا وجدت.",
+terms:[["Conceptual Framework","الإطار المفاهيمي"],["qualitative characteristics","الخصائص النوعية"],["relevance","الملاءمة"],["faithful representation","التمثيل الصادق"],["comparability","القابلية للمقارنة"],["verifiability","القابلية للتحقق"],["timeliness","التوقيت المناسب"],["understandability","القابلية للفهم"],["recognition","الاعتراف"],["exposure draft","مسودة عرض"]]});
+
+axACC({id:"AC12",week:8,title:"FFA 2: الأصول الثابتة: التكلفة والإهلاك والاستبعاد وإعادة التقييم",
+goals:["تفرّق بين الإنفاق الرأسمالي والإيرادي","تحسب تكلفة الأصل الصحيحة (ما يدخل وما لا يدخل)","تحسب الإهلاك بالقسط الثابت والمتناقص، كاملًا وبالتناسب الزمني","تحسب ربح أو خسارة الاستبعاد، وتعالج إعادة التقييم"],
+story:`<p>اشتريت سيارة أجرة بـ 60,000 لتعمل بها 5 سنوات. هل خسرت 60,000 في السنة الأولى؟ لا، فالسيارة ستجلب لك دخلًا خمس سنوات. لكنها أيضًا لن تبقى جديدة: كل سنة «تأكل» جزءًا من قيمتها. <b>الإهلاك</b> هو توزيع ثمن السيارة على السنوات التي تخدمك فيها، تطبيقًا لمبدأ مقابلة المصروف بالإيراد. هو ليس نقدًا يخرج من جيبك كل سنة، بل تحميل محاسبي.</p>`,
+body:`<h4>رأسمالي أم إيرادي؟</h4>`+axGRID([["إنفاق رأسمالي (Capital)","يشتري أصلًا أو يحسّنه ويطيل عمره ← يظهر أصلًا في المركز المالي. مثال: شراء آلة، توسعة مبنى."],["إنفاق إيرادي (Revenue)","يحافظ على الأصل كما هو أو يخص السنة ← مصروف في قائمة الدخل. مثال: صيانة، وقود، تأمين."]])+
+`<h4>تكلفة الأصل (IAS 16)</h4><p><b>يدخل</b>: سعر الشراء بعد الخصم التجاري، ورسوم الاستيراد غير المستردة، والنقل، والتركيب، والتجهيز للتشغيل، وأتعاب المهندسين والقانونيين.<br><b>لا يدخل</b>: التدريب، والصيانة، والإعلان، والتكاليف الإدارية العامة، وضريبة المبيعات القابلة للاسترداد.</p>
+<h4>طريقتا الإهلاك</h4>`+axGRID([["القسط الثابت (Straight line)","(التكلفة − القيمة المتبقية) ÷ العمر الإنتاجي. المبلغ نفسه كل سنة."],["القسط المتناقص (Reducing balance)","النسبة × القيمة الدفترية (التكلفة − مجمع الإهلاك). المبلغ يقل كل سنة. مناسب للسيارات والحواسيب."]])+
+`<p><b>القيمة الدفترية (Carrying amount)</b> = التكلفة − مجمع الإهلاك. القيد السنوي: مدين مصروف الإهلاك، دائن مجمع الإهلاك.</p>
+<h4>الاستبعاد (Disposal)</h4><p>الربح أو الخسارة = المتحصلات − القيمة الدفترية يوم البيع. وفي حساب الاستبعاد: التكلفة في المدين، ومجمع الإهلاك والمتحصلات في الدائن، والفرق ربح أو خسارة.</p>
+<h4>إعادة التقييم (Revaluation)</h4><p>إذا اختارت المنشأة نموذج إعادة التقييم: الزيادة تذهب إلى <b>فائض إعادة التقييم</b> في حقوق الملكية (عبر الدخل الشامل الآخر)، لا إلى الربح. ثم يُحسب الإهلاك على القيمة الجديدة والعمر المتبقي.</p>`,
+worked:[["آلة: سعر الشراء 50,000، نقل 2,000، تركيب 3,000، تدريب العمال 1,000، عقد صيانة سنوي 800. القيمة المتبقية 5,000، العمر 5 سنوات، قسط ثابت بالتناسب الشهري. اشتُريت 1/4/2024. السنة المالية تنتهي 31/12. بيعت 30/9/2026 بـ 33,000. احسب ربح أو خسارة البيع.",
+[["التكلفة","50,000 + 2,000 + 3,000 = <b>55,000</b>. التدريب والصيانة مصروفات."],
+["الإهلاك السنوي","(55,000 − 5,000) ÷ 5 = <b>10,000</b> سنويًا."],
+["مجمع الإهلاك حتى البيع","2024: 9 أشهر = 7,500. 2025: 10,000. 2026: 9 أشهر = 7,500. المجموع = <b>25,000</b>."],
+["القيمة الدفترية والربح","55,000 − 25,000 = 30,000. المتحصلات 33,000. الربح = <b>3,000</b>."+axT("حـ/ استبعاد الآلة",[["التكلفة",55000],["ربح الاستبعاد",3000]],[["مجمع الإهلاك",25000],["المتحصلات",33000]],58000)]],
+"ربح الاستبعاد <b>3,000</b> يظهر في قائمة الدخل."],
+["مبنى: التكلفة 200,000، مجمع الإهلاك 40,000. أُعيد تقييمه إلى 250,000، والعمر المتبقي 40 سنة. ما الفائض؟ وما الإهلاك الجديد؟",
+[["القيمة الدفترية قبل التقييم","200,000 − 40,000 = 160,000."],["الفائض","250,000 − 160,000 = <b>90,000</b> إلى فائض إعادة التقييم."+axJ([["d","المبنى (لرفعه من 200,000 إلى 250,000)",50000],["d","مجمع الإهلاك (إلغاؤه)",40000],["c","فائض إعادة التقييم",90000]])],["الإهلاك الجديد","250,000 ÷ 40 = <b>6,250</b> سنويًا."]]],
+["قسط متناقص: حاسوب بـ 20,000، النسبة 25%. ما الإهلاك في السنة الثالثة؟",[["السنة 1","20,000 × 25% = 5,000 ← القيمة الدفترية 15,000."],["السنة 2","15,000 × 25% = 3,750 ← 11,250."],["السنة 3","11,250 × 25% = <b>2,812.5</b>."]]]],
+traps:["في القسط المتناقص لا تطرح القيمة المتبقية؛ النسبة تُطبق على القيمة الدفترية.","اقرأ السؤال: هل الإهلاك «سنة كاملة في سنة الشراء» أم «بالتناسب الشهري»؟","فائض إعادة التقييم لا يمر بالربح، بل بالدخل الشامل الآخر.","الأرض لا تُهلك عادةً، لأن عمرها غير محدود."],
+sum:["التكلفة = كل ما يلزم لجعل الأصل جاهزًا للعمل.","القسط الثابت: (تكلفة − متبقية) ÷ عمر. المتناقص: نسبة × قيمة دفترية.","ربح الاستبعاد = المتحصلات − القيمة الدفترية."],
+qs:[["Which cost should be capitalised as part of a new machine?",["Staff training","Installation","Annual maintenance","Advertising the new product"],1,"التركيب لازم لجعل الآلة جاهزة للعمل."],
+["Cost 40,000; residual value 4,000; useful life 6 years; straight line. Annual depreciation:",["6,667","6,000","7,333","4,000"],1,"(40,000 − 4,000) ÷ 6 = 6,000."],
+["Reducing balance at 20% on cost 30,000. Depreciation in year 2 is:",["6,000","4,800","4,000","5,400"],1,"السنة 1: 6,000؛ القيمة 24,000؛ السنة 2: 24,000 × 20% = 4,800."],
+["An asset costing 12,000 with accumulated depreciation 7,000 is sold for 4,000. The result is:",["Profit 1,000","Loss 1,000","Loss 8,000","Profit 4,000"],1,"القيمة الدفترية 5,000؛ 4,000 − 5,000 = خسارة 1,000."],
+["A revaluation gain on property is recognised in:",["profit or loss","the revaluation surplus via other comprehensive income","retained earnings directly","sales"],1,"فائض إعادة التقييم ضمن الملكية."],
+["Bought 1 July for 24,000; 10% straight line on cost, pro-rata; year end 31 December. Year 1 depreciation:",["2,400","1,200","600","2,000"],1,"24,000 × 10% × 6/12 = 1,200."],
+["Repainting an office building is:",["capital expenditure","revenue expenditure","a revaluation","a disposal"],1,"صيانة تحافظ على الأصل، فهي مصروف."]],
+task:"اختر سيارتك أو هاتفك: اكتب تكلفته، وقدّر عمره الإنتاجي وقيمته المتبقية، واحسب إهلاكه بالطريقتين لثلاث سنوات في جدول. أي الطريقتين أقرب لانخفاض سعره الحقيقي في السوق؟",
+terms:[["property, plant and equipment","الممتلكات والآلات والمعدات"],["capital expenditure","إنفاق رأسمالي"],["revenue expenditure","إنفاق إيرادي"],["depreciation","الإهلاك"],["straight line","القسط الثابت"],["reducing balance","القسط المتناقص"],["residual value","القيمة المتبقية"],["carrying amount","القيمة الدفترية"],["disposal","الاستبعاد"],["revaluation surplus","فائض إعادة التقييم"],["asset register","سجل الأصول الثابتة"]]});
+
+axACC({id:"AC13",week:9,title:"FFA 3: المخزون: التكلفة وصافي القيمة البيعية وFIFO والمتوسط",
+goals:["تطبق قاعدة: الأقل من التكلفة وصافي القيمة البيعية","تعرف ما يدخل في تكلفة المخزون وما لا يدخل","تحسب مخزون آخر المدة بطريقة FIFO والمتوسط المرجح","تعرف أثر خطأ المخزون على الربح"],
+story:`<p>صاحب محل ملابس اشترى معاطف شتوية بـ 200 دينار للقطعة. انتهى الشتاء، وصار أقصى ما يمكن بيعها به 170 دينارًا بعد خصم عمولة البائع. هل تبقى في دفاتره بـ 200؟ لا: الحيطة تقول إن المعطف لن يجلب أكثر من 170، فنخفضه إليها الآن. أما لو كان يمكن بيعها بـ 300 فلا نرفعها؛ نبقيها بالتكلفة 200 حتى يتحقق البيع.</p>`,
+body:axKEY("القاعدة الذهبية (IAS 2)","المخزون يُقاس بـ<b>الأقل من التكلفة وصافي القيمة البيعية</b>، صنفًا صنفًا لا بالمجموع.<br><b>صافي القيمة البيعية (NRV)</b> = سعر البيع المتوقع − تكاليف الإكمال − تكاليف البيع.")+
+`<h4>التكلفة تشمل</h4><p>سعر الشراء، والنقل للمخزن، والرسوم غير المستردة، وتكاليف التحويل (عمل مباشر وتكاليف إنتاج غير مباشرة على أساس الطاقة العادية). <b>لا تشمل</b>: التخزين بعد الإنتاج، وتكاليف البيع والتوزيع، والإدارة العامة، والهالك غير العادي.</p>
+<h4>كيف نسعّر المخزون حين تتغير الأسعار؟</h4>`+axGRID([["FIFO: الوارد أولًا يصرف أولًا","نفترض أن الأقدم يُباع أولًا، فالباقي في المخزن هو الأحدث بأحدث الأسعار. مثل رفّ الحليب: تقدّم القديم للأمام."],["المتوسط المرجح (AVCO)","كل وحدة بمتوسط التكلفة. في النظام المستمر يُعاد حساب المتوسط بعد كل شراء."],["LIFO","غير مسموح بها في IFRS. إن ظهرت في خيارات الإجابة فهي فخ."]])+
+`<h4>أثر خطأ المخزون</h4><p>زيادة مخزون آخر المدة ← تكلفة مبيعات أقل ← <b>ربح أعلى</b> هذه السنة، وأقل في السنة القادمة (لأنه يصبح مخزون أول المدة).</p>`,
+worked:[["حركة صنف في يناير: رصيد 1/1: 100 وحدة × 10. يوم 5: شراء 200 × 12. يوم 10: بيع 150. يوم 20: شراء 100 × 13. يوم 25: بيع 180. احسب قيمة المخزون في 31/1 بـ FIFO والمتوسط المرجح المستمر.",
+[["عدد الوحدات الباقية","100 + 200 − 150 + 100 − 180 = <b>70 وحدة</b>."],
+["FIFO","ما خرج هو الأقدم، فالباقي هو الأحدث: آخر دفعة 100 × 13 تكفي. 70 × 13 = <b>910</b>."],
+["المتوسط المستمر: حتى يوم 10","بعد شراء يوم 5: 300 وحدة بتكلفة 1,000 + 2,400 = 3,400، المتوسط 11.33. بيع 150 = 1,700. الباقي 150 وحدة بـ 1,700."],
+["المتوسط المستمر: حتى آخر الشهر","يوم 20: +100 × 13 = 1,300 ← 250 وحدة بـ 3,000، المتوسط 12. بيع 180 × 12 = 2,160. الباقي 70 × 12 = <b>840</b>."]],
+"FIFO = <b>910</b>، والمتوسط = <b>840</b>. في أسعار صاعدة، FIFO يعطي مخزونًا أعلى وربحًا أعلى."],
+["صنف تكلفته 500. سعر البيع المتوقع 600، يحتاج إصلاحًا بـ 80، وعمولة بيع 40. بكم يظهر؟",[["احسب NRV","600 − 80 − 40 = 480."],["قارن","الأقل من 500 و480 = <b>480</b>. وتُسجل خسارة 20."]]]],
+traps:["المقارنة صنفًا صنفًا، لا مجموع التكلفة مع مجموع NRV.","تكاليف البيع والتوزيع تُطرح عند حساب NRV ولا تُضاف للتكلفة.","زيادة المخزون الختامي ترفع الربح؛ زيادة المخزون الافتتاحي تخفضه.","LIFO ممنوعة في IFRS."],
+sum:["الأقل من التكلفة وNRV، صنفًا صنفًا.","FIFO: الباقي بأحدث الأسعار. AVCO: متوسط يتجدد بعد كل شراء.","خطأ المخزون الختامي يحرّك الربح بالمبلغ نفسه."],
+qs:[["Inventory should be valued at:",["cost","net realisable value","the lower of cost and NRV","the higher of cost and NRV"],2,"IAS 2."],
+["Item cost 80; selling price 95; selling costs 20. Value in inventory:",["80","75","95","15"],1,"NRV = 95 − 20 = 75، وهو أقل من 80."],
+["Which cost is excluded from the cost of inventory?",["Carriage inwards","Import duties","Selling costs","Direct labour"],2,"تكاليف البيع ليست جزءًا من التكلفة."],
+["In a period of rising prices, FIFO compared with AVCO gives:",["lower closing inventory and lower profit","higher closing inventory and higher profit","the same profit","higher cost of sales"],1,"الباقي بأحدث الأسعار (الأعلى)."],
+["Closing inventory was overstated by 3,000. The effect on this year's profit is:",["overstated by 3,000","understated by 3,000","no effect","overstated by 6,000"],0,"مخزون أعلى ← تكلفة مبيعات أقل ← ربح أعلى."],
+["Opening 50 units at 4. Purchased 150 at 6. Sold 120. Closing inventory using FIFO:",["320","480","400","440"],1,"الباقي 80 وحدة من آخر شراء × 6 = 480."],
+["Which method is NOT permitted by IAS 2?",["FIFO","Weighted average","LIFO","Specific identification"],2,"LIFO غير مسموحة."]],
+task:"اختر 3 أصناف من محل تعرفه، واكتب لكل منها سعر شراء وسعر بيع وتكلفة بيع وهمية، بحيث يكون صنف واحد NRV أقل من تكلفته. احسب قيمة المخزون الصحيحة.",
+terms:[["inventory","المخزون"],["net realisable value (NRV)","صافي القيمة البيعية"],["FIFO","الوارد أولًا يصرف أولًا"],["weighted average cost (AVCO)","المتوسط المرجح"],["carriage inwards","مصاريف نقل المشتريات"],["cost of conversion","تكاليف التحويل"],["write-down","تخفيض القيمة"]]});
+
+axACC({id:"AC14",week:10,min:40,title:"FFA 4: الذمم المدينة: الديون المعدومة ومخصص الديون المشكوك فيها",
+goals:["تفرّق بين الدين المعدوم والمخصص","تحسب الحركة في المخصص وتحمّلها على الربح","تعالج دينًا معدومًا استُرد لاحقًا","تعرض صافي المدينين في المركز المالي"],
+story:`<p>في رمضان، تعطي البقالة بعض الزبائن «على الحساب» حتى آخر الشهر. زبون سافر نهائيًا ولن يعود: هذا <b>دين معدوم</b>، تشطبه الآن. وزبائن آخرون لم يتأخروا بعد، لكن التجربة تقول إن 5% من الحسابات لا تُحصَّل أبدًا. لا تعرف أيهم بالتحديد، فتكوّن <b>مخصصًا</b> (احتياطًا محاسبيًا) بنسبة تقديرية. الأول يقين، والثاني تقدير حذر.</p>`,
+body:axGRID([["الدين المعدوم (Irrecoverable debt)","مؤكد عدم تحصيله ← يُشطب من المدينين.<br>مدين: مصروف الديون المعدومة / دائن: المدينون."],["المخصص (Allowance for receivables)","تقدير لما قد لا يُحصّل ← لا نشطب أحدًا. نسجل <b>الزيادة أو النقص</b> في المخصص فقط.<br>زيادة: مدين المصروف / دائن المخصص."]])+
+`<h4>الترتيب الصحيح دائمًا</h4><ol><li>اشطب الديون المعدومة أولًا من رصيد المدينين.</li><li>احسب المخصص المطلوب على الرصيد <b>بعد</b> الشطب.</li><li>قارن بالمخصص الموجود: سجّل الفرق فقط.</li></ol>
+<p><b>الدين المسترد (Recovered)</b>: زبون شُطب دينه السنة الماضية ثم دفع: مدين النقد، دائن مصروف الديون المعدومة (يقلل المصروف).</p>`,
+worked:[["المدينون في 31/12 قبل التسويات: 68,000. المخصص في 1/1: 2,000. قررنا شطب 3,000 دينًا معدومًا، والمخصص المطلوب 5% من المدينين. احسب العبء على قائمة الدخل، وما يظهر في المركز المالي.",
+[["اشطب أولًا","68,000 − 3,000 = 65,000."],["المخصص المطلوب","65,000 × 5% = 3,250."],["الحركة","3,250 − 2,000 = <b>زيادة 1,250</b>."],["العبء على الربح والعرض","ديون معدومة 3,000 + زيادة المخصص 1,250 = <b>4,250</b> مصروف.<br>المركز المالي: المدينون 65,000 − المخصص 3,250 = <b>61,750</b>."]],"مصروف الديون المعدومة <b>4,250</b>، وصافي المدينين <b>61,750</b>."]],
+traps:["احسب المخصص بعد شطب الديون المعدومة، لا قبله.","في قائمة الدخل يظهر <b>التغير</b> في المخصص، لا رصيده كله.","إذا نقص المخصص، فالنقص يخفض المصروف (أو يُعد دخلًا).","المخصص لا يدخل حساب مراقبة المدينين."],
+sum:["معدوم = يقين ويُشطب. مخصص = تقدير ويُطرح في العرض.","المصروف = الديون المعدومة + زيادة المخصص.","صافي المدينين = المدينون بعد الشطب − المخصص."],
+qs:[["Receivables 40,000 before writing off 2,000. Allowance required 4%. Existing allowance 1,000. The increase in allowance is:",["520","600","1,520","1,600"],0,"38,000 × 4% = 1,520؛ الزيادة = 520."],
+["A debt written off last year is recovered. The entry is:",["Dr Cash, Cr Receivables","Dr Cash, Cr Irrecoverable debts expense","Dr Receivables, Cr Cash","Dr Allowance, Cr Cash"],1,"يقلل مصروف الديون المعدومة."],
+["The allowance for receivables is shown:",["as a current liability","deducted from receivables","as an expense in full each year","in the control account"],1,"يُطرح من المدينين في الأصول المتداولة."],
+["Allowance falls from 3,000 to 2,400. In profit or loss:",["expense 2,400","expense 600","reduction in expense of 600","no entry"],2,"النقص يخفض المصروف."],
+["Writing off an irrecoverable debt:",["Dr Irrecoverable debts expense, Cr Receivables","Dr Receivables, Cr Irrecoverable debts expense","Dr Allowance, Cr Cash","Dr Sales, Cr Receivables"],0,"مصروف مقابل شطب الحق."],
+["Receivables after write-offs 50,000; allowance 2,500. The figure in current assets is:",["50,000","52,500","47,500","2,500"],2,"50,000 − 2,500."]],
+task:"لو كنت محاسب مصرف إسلامي يبيع بالمرابحة لآلاف العملاء: كيف تقدّر المخصص؟ اكتب 4 أسطر عن العوامل (التأخر في السداد، القطاع، الضمانات). (للمعرفة: المصارف تطبق IFRS 9 بنموذج الخسائر المتوقعة، وهو أوسع من منهج FFA).",
+terms:[["irrecoverable debt","دين معدوم"],["allowance for receivables","مخصص الديون المشكوك فيها"],["recovered debt","دين مسترد"],["write off","يشطب"],["expected credit loss","الخسارة الائتمانية المتوقعة"]]});
+
+axACC({id:"AC15",week:11,min:40,title:"FFA 5: المصروفات المستحقة والمقدمة والإيرادات المستحقة والمقبوضة مقدمًا",
+goals:["تحسب المصروف الصحيح للسنة مهما كان توقيت الدفع","تعرض المستحق التزامًا والمقدم أصلًا","تعالج الإيراد المستحق والإيراد المقبوض مقدمًا","تحل الأسئلة بحساب T دون حفظ إشارات"],
+story:`<p>تخيّل اشتراك إنترنت سنويًا دفعته في 1 أكتوبر بـ 1,200. في 31 ديسمبر، استهلكت 3 أشهر فقط (300)، والباقي (900) خدمة ستأخذها العام القادم: هي حق لك، أي <b>أصل</b> (مصروف مقدم). وبالعكس: الكهرباء التي استهلكتها في ديسمبر ولم تصل فاتورتها: دين عليك، أي <b>التزام</b> (مصروف مستحق). هذا مبدأ الاستحقاق في أوضح صوره.</p>`,
+body:axGRID([["مصروف مستحق (Accrual)","استهلكت ولم تدفع ← المصروف يزيد ← التزام متداول."],["مصروف مقدم (Prepayment)","دفعت ولم تستهلك ← المصروف ينقص ← أصل متداول."],["إيراد مستحق (Accrued income)","قدّمت الخدمة ولم تقبض ← الإيراد يزيد ← أصل."],["إيراد مقبوض مقدمًا (Deferred income)","قبضت ولم تقدّم الخدمة ← الإيراد ينقص ← التزام."]])+
+axKEY("الطريقة المضمونة: حساب T للمصروف","المدين: الرصيد المقدم أول المدة + المدفوع + المستحق آخر المدة.<br>الدائن: المستحق أول المدة + المقدم آخر المدة + <b>المصروف المحمّل على الربح (الرقم المجهول)</b>."),
+worked:[["(أ) التأمين: كان هناك مقدم من السنة الماضية 1,000 (يغطي يناير إلى مارس). في 1/4/2026 دفعت 4,800 لسنة كاملة. (ب) الكهرباء: مستحق أول المدة 700، دُفع خلال السنة 5,000، وفاتورة ديسمبر المقدرة 650 لم تُدفع. السنة تنتهي 31/12/2026.",
+[["التأمين: قسّم الدفعة","4,800 ÷ 12 = 400 شهريًا. من أبريل إلى ديسمبر 9 أشهر = 3,600 لهذه السنة. والباقي 3 أشهر = <b>1,200 مقدم</b> آخر المدة."],
+["التأمين: المصروف","المقدم القديم 1,000 (استُهلك هذه السنة) + 3,600 = <b>4,600</b>."+axT("حـ/ التأمين",[["مقدم أول b/d",1000],["المصرف",4800]],[["قائمة الدخل",4600],["مقدم آخر c/d",1200]],5800)],
+["الكهرباء بحساب T",axT("حـ/ الكهرباء",[["المصرف",5000],["مستحق آخر c/d",650]],[["مستحق أول b/d",700],["قائمة الدخل",4950]],5650)+"<p>700 من المدفوع كانت ديون السنة الماضية، فلا تُحمّل على هذه السنة.</p>"]],
+"التأمين <b>4,600</b> (ومقدم 1,200 أصل). الكهرباء <b>4,950</b> (ومستحق 650 التزام)."]],
+traps:["المستحق أول المدة يُطرح من المدفوع، والمستحق آخر المدة يُضاف.","المقدم أصل متداول، والمستحق التزام متداول. لا تعكسهما.","الإيراد المقبوض مقدمًا (مثل إيجار استلمته عن السنة القادمة) التزام، لا إيراد.","استعمل حساب T في كل سؤال فيه أرصدة أول وآخر المدة."],
+sum:["المصروف = ما استُهلك في السنة، لا ما دُفع.","مستحق = التزام. مقدم = أصل.","حساب T يحل أي سؤال تسوية."],
+qs:[["Rent of 9,000 was paid for the 12 months to 31 March 2027. Year end 31 December 2026. The prepayment is:",["2,250","6,750","9,000","750"],0,"3 أشهر (يناير–مارس) × 750 = 2,250."],
+["An accrual for electricity at the year end is shown as:",["a current asset","a current liability","an expense reduction","equity"],1,"دين علينا."],
+["Paid 7,200 for wages. Opening accrual 600, closing accrual 900. The wages expense is:",["7,200","7,500","6,900","8,700"],1,"7,200 − 600 + 900 = 7,500."],
+["Rent received in advance from a tenant is:",["income","a liability","an asset","an expense"],1,"إيراد مقبوض مقدمًا = التزام علينا بتقديم الخدمة."],
+["Insurance: opening prepayment 500, paid 3,000, closing prepayment 800. Expense:",["2,700","3,300","3,000","2,200"],0,"500 + 3,000 − 800 = 2,700."],
+["Commission earned but not yet received at year end is:",["deferred income","accrued income (an asset)","a liability","ignored"],1,"قدّمنا الخدمة ولم نقبض: أصل."]],
+task:"راجع فواتيرك الشهرية (كهرباء، إنترنت، إيجار، أقساط مدرسة الأطفال). لكل واحدة حدّد: لو كانت السنة تنتهي اليوم، هل يوجد مستحق أم مقدم؟ وبكم تقريبًا؟",
+terms:[["accrual","مصروف مستحق"],["prepayment","مصروف مقدم"],["accrued income","إيراد مستحق"],["deferred income","إيراد مقبوض مقدمًا"],["accruals concept","مبدأ الاستحقاق"]]});
+
+axACC({id:"AC16",week:12,min:50,title:"FFA 6: قوائم الشركات المساهمة: الأسهم والاحتياطيات والأرباح الموزعة والضريبة",
+goals:["تعرض حقوق الملكية في شركة: رأس مال الأسهم، علاوة الإصدار، الأرباح المحتجزة، فائض التقييم","تسجل إصدار الأسهم وأسهم المنحة وحقوق الاكتتاب","تعالج الأرباح الموزعة وضريبة الدخل (والفرق عن السنة السابقة)","تقرأ قائمة التغيرات في حقوق الملكية"],
+story:`<p>في المصرف الذي تعمل فيه، كل مساهم يملك أسهمًا لها <b>قيمة اسمية</b> (مثل دينار للسهم) مكتوبة في النظام الأساسي، لكنه ربما اشتراها بـ 1.5 دينار. الفرق (0.5) ليس ربحًا للمصرف، بل <b>علاوة إصدار</b>. وحين تعلن الجمعية العمومية توزيع أرباح، فهذا ليس مصروفًا على المصرف، بل توزيع من أرباحه المتراكمة على ملاكه، تمامًا مثل «المسحوبات» في المنشأة الفردية. أنت تعرف هذا عمليًا من سجل المساهمين؛ الآن ستعرف قيوده.</p>`,
+body:`<h4>مكونات حقوق الملكية</h4><table><tr><th>البند</th><th>معناه</th></tr><tr><td>رأس مال الأسهم (Share capital)</td><td>عدد الأسهم × القيمة الاسمية</td></tr><tr><td>علاوة الإصدار (Share premium)</td><td>(سعر الإصدار − القيمة الاسمية) × العدد</td></tr><tr><td>الأرباح المحتجزة (Retained earnings)</td><td>الأرباح المتراكمة غير الموزعة</td></tr><tr><td>فائض إعادة التقييم</td><td>من إعادة تقييم الأصول الثابتة</td></tr></table>
+<h4>إصدارات الأسهم</h4>`+axGRID([["إصدار عادي بالنقد","مدين المصرف (السعر كله) / دائن رأس المال (الاسمية) ودائن العلاوة (الباقي)."],["أسهم المنحة (Bonus issue)","أسهم مجانية من الاحتياطيات (غالبًا العلاوة أولًا). لا نقد يدخل. مدين العلاوة أو الأرباح المحتجزة / دائن رأس المال."],["حقوق الاكتتاب (Rights issue)","عرض أسهم جديدة للمساهمين الحاليين بسعر أقل من السوق، بنقد. مثل الإصدار العادي."]])+
+`<h4>الأرباح الموزعة (Dividends)</h4><p>ليست مصروفًا: تُطرح من الأرباح المحتجزة في <b>قائمة التغيرات في حقوق الملكية</b>. والأرباح المعلنة <b>بعد</b> نهاية السنة لا تُسجل التزامًا، بل يُفصح عنها فقط.</p>
+<h4>ضريبة الدخل</h4><p>في آخر السنة نقدّر الضريبة ← مصروف والتزام. إذا دُفعت ضريبة السنة الماضية بأكثر من التقدير (نقص في التقدير، Under-provision) فالفرق يُضاف لمصروف هذه السنة؛ وإذا دُفعت بأقل (Over-provision) يُطرح.</p>
+<h4>سندات القرض (Loan notes)</h4><p>فوائدها مصروف تمويل، وإذا لم يُدفع جزء منها في آخر السنة يُسجل مستحقًا. (في المصارف الإسلامية تقابلها الصكوك، ولها معالجة خاصة.)</p>`,
+worked:[["شركة لديها 400,000 سهم بقيمة اسمية 0.50 (رأس المال 200,000) وعلاوة إصدار 50,000. (1) أصدرت أسهم منحة سهمًا لكل 4 من العلاوة. (2) ثم أصدرت حقوق اكتتاب سهمًا لكل 5 بسعر 0.80 نقدًا. ما الأرصدة النهائية؟",
+[["المنحة","400,000 ÷ 4 = 100,000 سهم × 0.50 = 50,000 من العلاوة إلى رأس المال. رأس المال 250,000، العلاوة صفر. عدد الأسهم 500,000."],
+["حقوق الاكتتاب","500,000 ÷ 5 = 100,000 سهم × 0.80 = 80,000 نقدًا. رأس المال +50,000 (الاسمية)، العلاوة +30,000."+axJ([["d","المصرف",80000],["c","رأس مال الأسهم",50000],["c","علاوة الإصدار",30000]])]],
+"رأس مال الأسهم <b>300,000</b> (600,000 سهم)، علاوة الإصدار <b>30,000</b>."],
+["الضريبة: الالتزام عن 2025 كان 15,000 ودُفع 17,000. تقدير ضريبة 2026: 18,000. ما مصروف الضريبة في 2026؟ وما الالتزام؟",[["النقص في تقدير السنة الماضية","17,000 − 15,000 = 2,000 نقص (Under-provision) يُضاف."],["المصروف والالتزام","المصروف = 18,000 + 2,000 = <b>20,000</b>. الالتزام = <b>18,000</b> فقط (تقدير هذه السنة)."]]]],
+traps:["الأرباح الموزعة لا تظهر في قائمة الدخل.","أسهم المنحة لا تُدخل نقدًا؛ حقوق الاكتتاب تُدخل.","الالتزام الضريبي في المركز المالي = تقدير السنة الحالية فقط؛ فرق السنة الماضية يمس المصروف فقط.","توزيعات معلنة بعد تاريخ القوائم: إفصاح فقط."],
+sum:["رأس المال = العدد × الاسمية، والزيادة علاوة.","المنحة من الاحتياطيات بلا نقد، والاكتتاب بنقد.","الضريبة = تقدير السنة ± فرق السنة الماضية."],
+qs:[["A company issues 200,000 shares of 0.25 nominal at 1.10. Share premium increases by:",["50,000","170,000","220,000","200,000"],1,"(1.10 − 0.25) × 200,000 = 170,000."],
+["A bonus issue:",["increases cash","does not change total equity","reduces total equity","is an expense"],1,"تحويل داخل الملكية فقط."],
+["Dividends paid during the year are shown in:",["the statement of profit or loss","the statement of changes in equity","current liabilities","non-current liabilities"],1,"توزيع على الملاك من الأرباح المحتجزة."],
+["Tax estimate for this year 30,000. Last year's estimate 25,000; actual paid 23,000. Tax expense:",["30,000","28,000","32,000","27,000"],1,"زيادة في التقدير 2,000 تُطرح: 30,000 − 2,000 = 28,000."],
+["In the previous question, the tax liability at the year end is:",["28,000","30,000","2,000","32,000"],1,"تقدير السنة الحالية فقط."],
+["A dividend declared after the reporting date is:",["recorded as a liability","disclosed in the notes only","an expense","deducted from share capital"],1,"حدث غير معدِّل (IAS 10)."],
+["1,000,000 shares of 0.50. A 1-for-4 rights issue at 0.90. Cash received:",["225,000","250,000","125,000","900,000"],0,"250,000 سهم × 0.90 = 225,000."]],
+task:"من عملك في سجل المساهمين: اكتب بأرقام وهمية مثالًا لإصدار أسهم منحة وتوزيع أرباح نقدية في المصرف. ما القيود؟ وكيف يتغير عدد أسهم كل مساهم؟",
+terms:[["share capital","رأس مال الأسهم"],["nominal value","القيمة الاسمية"],["share premium","علاوة الإصدار"],["retained earnings","الأرباح المحتجزة"],["bonus issue","أسهم منحة"],["rights issue","حقوق الاكتتاب"],["dividend","أرباح موزعة"],["under-provision","نقص في تقدير الضريبة"],["loan notes","سندات قرض"],["statement of changes in equity","قائمة التغيرات في حقوق الملكية"]]});
+
+axACC({id:"AC17",week:12,min:50,title:"FFA 7: المخصصات والالتزامات المحتملة والأحداث اللاحقة والأصول غير الملموسة",
+goals:["تقرر: مخصص، أم إفصاح، أم لا شيء (IAS 37)","تميّز الحدث اللاحق المعدِّل من غير المعدِّل (IAS 10)","تعرف متى تُرسمل تكاليف التطوير ومتى تُعد البحوث مصروفًا (IAS 38)"],
+story:`<p>رفع عميل قضية على المصرف يطالب بتعويض 100,000. المحامي يقول: «غالبًا سنخسر». هل ننتظر الحكم؟ لا: الالتزام الحالي موجود، والخروج المحتمل للمال راجح، فنكوّن <b>مخصصًا</b> الآن. لو قال المحامي «ممكن لكن غير مرجح»، نكتفي بذكره في الإيضاحات. ولو قال «مستبعد جدًا» لا نذكره أصلًا. هذا كل IAS 37 في قصة.</p>`,
+body:`<h4>IAS 37: جدول القرار</h4><table><tr><th>احتمال خروج الموارد</th><th>الالتزام المحتمل</th><th>الأصل المحتمل</th></tr><tr><td>مؤكد فعليًا (Virtually certain)</td><td>مخصص</td><td>يُعترف به أصلًا</td></tr><tr><td>راجح (Probable، أكثر من 50%)</td><td><b>مخصص</b> إذا أمكن تقديره بموثوقية</td><td>إفصاح</td></tr><tr><td>ممكن (Possible)</td><td>إفصاح</td><td>لا شيء</td></tr><tr><td>مستبعد (Remote)</td><td>لا شيء</td><td>لا شيء</td></tr></table>
+<p>شروط المخصص الثلاثة: <b>التزام حالي</b> من حدث سابق، و<b>خروج موارد راجح</b>، و<b>تقدير موثوق</b>. لاحظ أن الأصول المحتملة أصعب في الاعتراف (الحيطة).</p>
+<h4>IAS 10: الأحداث بعد تاريخ القوائم</h4>`+axGRID([["معدِّل (Adjusting)","يكشف معلومة عن حالة كانت موجودة في تاريخ القوائم ← نعدّل الأرقام. أمثلة: إفلاس عميل كان متعثرًا أصلًا، بيع مخزون بأقل من تكلفته، حكم قضائي في قضية قائمة، اكتشاف احتيال أو خطأ."],["غير معدِّل (Non-adjusting)","حالة نشأت بعد التاريخ ← إفصاح فقط إن كانت جوهرية. أمثلة: حريق بعد نهاية السنة، إصدار أسهم، شراء شركة، توزيعات معلنة بعد التاريخ."]])+
+`<p>استثناء: إذا ظهر بعد التاريخ أن الاستمرارية لم تعد صالحة، تُعد القوائم كلها على أساس آخر.</p>
+<h4>IAS 38: الأصول غير الملموسة</h4><p><b>البحث (Research)</b>: مصروف دائمًا. <b>التطوير (Development)</b>: يُرسمل أصلًا فقط إذا تحققت الشروط كلها، وحيلتها <b>PIRATE</b>: <b>P</b>robable future economic benefits (منافع مرجحة)، <b>I</b>ntention to complete and use/sell (نية الإكمال)، <b>R</b>esources adequate (موارد كافية)، <b>A</b>bility to use or sell (قدرة على الاستخدام أو البيع)، <b>T</b>echnical feasibility (جدوى فنية)، <b>E</b>xpenditure reliably measured (قياس موثوق). ثم يُستهلك (Amortisation) من بدء الإنتاج التجاري. والشهرة الذاتية والعلامات المطوّرة داخليًا لا تُرسمل أبدًا.</p>`,
+worked:[["قرّر لكل حالة (السنة تنتهي 31/12): (أ) ضمان على منتجات مباعة، والخبرة تقول إن 3% ستعود للإصلاح بتكلفة يمكن تقديرها. (ب) قضية ضد الشركة، المحامي يقدّر احتمال الخسارة 30%. (ج) في 15 يناير أفلس عميل مدين بـ 20,000 كان متعثرًا منذ نوفمبر. (د) في 20 يناير احترق مخزن، والخسارة جوهرية. (هـ) أنفقت شركة 50,000 على تطوير تطبيق مصرفي، والشروط الستة كلها متحققة منذ 1 يوليو، وأُنفق بعده 30,000.",
+[["(أ) و(ب)","(أ) التزام حالي (عقد الضمان) وخروج راجح وتقدير موثوق ← <b>مخصص</b>. (ب) ممكن لا راجح ← <b>إفصاح</b> فقط عن التزام محتمل."],
+["(ج) و(د)","(ج) التعثر كان موجودًا قبل 31/12 ← <b>معدِّل</b>: نشطب الدين. (د) الحريق بعد التاريخ ← <b>غير معدِّل</b>: إفصاح."],
+["(هـ)","ما قبل 1 يوليو (20,000) مصروف لأن الشروط لم تكن متحققة. ما بعده (30,000) يُرسمل أصلًا غير ملموس، ولا يُعاد رسملة ما سبق صرفه."]]]],
+traps:["«محتمل/ممكن» (Possible) ≠ «راجح» (Probable). الأول إفصاح، والثاني مخصص.","الأصل المحتمل الراجح: إفصاح فقط، لا اعتراف.","الحدث اللاحق يُعدِّل فقط إذا كانت الحالة موجودة في تاريخ القوائم.","تكاليف التطوير المصروفة سابقًا لا تُرسمل لاحقًا."],
+sum:["مخصص = التزام حالي + راجح + تقدير موثوق.","معدِّل إذا كشف حالة قائمة في تاريخ القوائم.","البحث مصروف، والتطوير أصل بشروط PIRATE."],
+qs:[["A possible obligation whose outflow is not probable should be:",["provided for","disclosed as a contingent liability","ignored","recognised as an asset"],1,"ممكن ← إفصاح."],
+["Which is an adjusting event after the reporting period?",["A fire after the year end","A share issue after the year end","Sale of inventory after the year end below its cost","A new loan taken after the year end"],2,"يكشف أن NRV كانت أقل من التكلفة في تاريخ القوائم."],
+["A contingent asset which is probable should be:",["recognised","disclosed","ignored","provided for"],1,"الأصل المحتمل الراجح: إفصاح فقط."],
+["Research expenditure is:",["capitalised","always expensed","capitalised if probable","amortised over 5 years"],1,"البحث مصروف دائمًا."],
+["Which item can never be recognised as an intangible asset?",["Purchased patent","Internally generated brand","Development costs meeting the criteria","Purchased software licence"],1,"العلامات المطوّرة داخليًا لا تُرسمل."],
+["Conditions for a provision include all EXCEPT:",["a present obligation from a past event","a probable outflow","a reliable estimate","approval by shareholders"],3,"موافقة المساهمين ليست شرطًا."]],
+task:"فكّر في قضية أو شكوى عميل في مصرفك (دون أسماء). صنّفها: مخصص أم إفصاح أم لا شيء؟ ولماذا؟ واكتب حدثين بعد نهاية السنة الماضية في مصرفك: أحدهما معدِّل والآخر غير معدِّل.",
+terms:[["provision","مخصص"],["contingent liability","التزام محتمل"],["contingent asset","أصل محتمل"],["probable","راجح"],["possible","ممكن"],["remote","مستبعد"],["adjusting event","حدث معدِّل"],["non-adjusting event","حدث غير معدِّل"],["research","البحث"],["development","التطوير"],["amortisation","الاستهلاك (للأصول غير الملموسة)"]]});
+
+axACC({id:"AC18",week:13,min:60,title:"FFA 8: قائمة التدفقات النقدية بالطريقة غير المباشرة (الشرح الأبسط)",
+goals:["تفهم لماذا يختلف الربح عن النقد","ترتب التدفقات في ثلاثة أقسام: تشغيلية واستثمارية وتمويلية","تحوّل الربح إلى نقد تشغيلي بالتسويات","تستنتج المبالغ المجهولة (شراء الأصول، الضريبة المدفوعة) بحساب T"],
+story:`<p>تاجر يقول: «ربحت هذه السنة 50,000، لكن ليس عندي نقد لأدفع الإيجار!». كيف؟ لأنه باع كثيرًا <b>بالآجل</b> (الربح موجود والنقد عند الزبائن)، وملأ المخزن بضاعة، واشترى سيارة نقدًا. الربح «رأي محاسبي»، أما النقد «حقيقة». قائمة التدفقات النقدية تشرح الطريق من الربح إلى النقد، وهي أول ما ينظر إليه موظف التمويل في المصرف قبل منح أي تمويل.</p>`,
+body:`<h4>الأقسام الثلاثة</h4>`+axGRID([["التشغيلية (Operating)","النقد من النشاط الأساسي: البيع، دفع الموردين والرواتب، الضريبة."],["الاستثمارية (Investing)","شراء وبيع الأصول طويلة الأجل والاستثمارات."],["التمويلية (Financing)","مع الممولين والملاك: إصدار أسهم، تمويل وسداده، توزيعات أرباح."]])+
+`<h4>من الربح إلى النقد التشغيلي: منطق كل تسوية</h4><table><tr><th>البند</th><th>الإشارة</th><th>لماذا؟</th></tr>
+<tr><td>الربح قبل الضريبة</td><td>نقطة البداية</td><td></td></tr>
+<tr><td>الإهلاك والاستهلاك</td><td><b>+</b></td><td>طُرح من الربح ولم يخرج نقد.</td></tr>
+<tr><td>ربح بيع أصل</td><td><b>−</b></td><td>ليس نقدًا تشغيليًا؛ المتحصلات كلها تظهر في الاستثمارية.</td></tr>
+<tr><td>خسارة بيع أصل</td><td><b>+</b></td><td>طُرحت ولم يخرج نقد.</td></tr>
+<tr><td>مصروف الفوائد/التمويل</td><td><b>+</b></td><td>نعيده، ثم نطرح المدفوع فعلًا في سطر مستقل.</td></tr>
+<tr><td>زيادة المخزون أو المدينين</td><td><b>−</b></td><td>نقد محبوس في المخزن أو عند الزبائن.</td></tr>
+<tr><td>زيادة الدائنين</td><td><b>+</b></td><td>لم ندفع بعد، فالنقد بقي معنا.</td></tr></table>`+axKEY("قاعدة واحدة تكفي لرأس المال العامل","أصل متداول زاد = نقد خرج (−). التزام متداول زاد = نقد بقي (+). والنقص عكس ذلك."),
+worked:[["البيانات: الربح قبل الضريبة 50,000. الإهلاك 12,000. بيع آلة قيمتها الدفترية 7,000 بـ 9,000 (ربح 2,000). مصروف التمويل 3,000 دُفع كله. المخزون زاد 4,000، المدينون زادوا 6,000، الدائنون زادوا 2,500. الضريبة: التزام أول 8,000، مصروف السنة 10,000، التزام آخر 9,000. الأصول الثابتة (قيمة دفترية): أول 80,000، آخر 101,000. رأس المال والعلاوة: من 100,000 إلى 120,000. سُدد تمويل 10,000. دُفعت أرباح 15,000. النقد أول المدة 4,000.",
+[["النقد من العمليات",axFS([["","الربح قبل الضريبة",50000],["","+ الإهلاك",12000],["","− ربح بيع الآلة",-2000],["","+ مصروف التمويل",3000],["","− زيادة المخزون",-4000],["","− زيادة المدينين",-6000],["","+ زيادة الدائنين",2500],["t","النقد الناتج من العمليات","55,500"]])],
+["الضريبة المدفوعة: حساب T",axT("حـ/ الضريبة",[["المدفوع (المجهول)","9,000"],["رصيد آخر c/d",9000]],[["رصيد أول b/d",8000],["مصروف السنة",10000]],18000)+"<p>صافي التشغيلية = 55,500 − تمويل مدفوع 3,000 − ضريبة 9,000 = <b>43,500</b>.</p>"],
+["شراء الأصول: حساب T",axT("حـ/ الأصول الثابتة (قيمة دفترية)",[["رصيد أول",80000],["مشتريات (المجهول)","40,000"]],[["الإهلاك",12000],["المستبعد",7000],["رصيد آخر",101000]],120000)+"<p>الاستثمارية = −40,000 + 9,000 = <b>(31,000)</b>.</p>"],
+["التمويلية والمجموع","أسهم +20,000، سداد تمويل −10,000، أرباح موزعة −15,000 = <b>(5,000)</b>.<br>صافي التغير = 43,500 − 31,000 − 5,000 = <b>+7,500</b>. النقد آخر المدة = 4,000 + 7,500 = <b>11,500</b>."]],
+"تشغيلية 43,500؛ استثمارية (31,000)؛ تمويلية (5,000)؛ النقد آخر المدة <b>11,500</b>."]],
+traps:["ربح بيع الأصل يُطرح في التشغيلية، والمتحصلات كاملة (9,000 لا 2,000) تظهر في الاستثمارية.","الإهلاك يُضاف لأنه ليس نقدًا، لا لأنه «مصدر» للنقد.","زيادة المدينين تُطرح. احفظ قاعدة: أصل زاد = نقد نقص.","في المعيار، الفوائد والتوزيعات المدفوعة يمكن عرضها في التشغيلية أو التمويلية؛ اتبع ما يطلبه السؤال."],
+sum:["ثلاثة أقسام: تشغيل، استثمار، تمويل.","الربح + غير النقدي ± رأس المال العامل = النقد التشغيلي.","المجهول (ضريبة مدفوعة، مشتريات أصول) يُستخرج بحساب T."],
+qs:[["In the indirect method, depreciation is:",["deducted from profit","added back to profit","shown in investing activities","ignored"],1,"مصروف غير نقدي يُضاف."],
+["Receivables increased by 5,000. In the cash flow from operations:",["add 5,000","deduct 5,000","show in investing","ignore"],1,"أصل زاد = نقد محبوس."],
+["Payables decreased by 3,000. The adjustment is:",["+3,000","−3,000","in financing","none"],1,"دفعنا للموردين أكثر، فخرج نقد."],
+["An asset with carrying amount 6,000 is sold for 4,500. In investing activities show:",["4,500 inflow","1,500 outflow","6,000 inflow","1,500 inflow"],0,"المتحصلات النقدية الفعلية."],
+["Tax liability opening 7,000, closing 9,000, charge 12,000. Tax paid:",["10,000","12,000","14,000","9,000"],0,"7,000 + 12,000 − 9,000 = 10,000."],
+["PPE carrying amount opening 50,000, closing 64,000, depreciation 8,000, no disposals. Purchases:",["14,000","22,000","6,000","72,000"],1,"64,000 − 50,000 + 8,000 = 22,000."],
+["Repayment of a loan is a cash flow from:",["operating activities","investing activities","financing activities","none"],2,"مع الممولين."]],
+task:"اكتب لنفسك قصة شركة وهمية صغيرة ربحت لكن نقدها نقص. ضع 6 أرقام (ربح، إهلاك، زيادة مدينين، زيادة مخزون، شراء آلة، توزيع أرباح)، وأعد قائمة التدفقات بالأقسام الثلاثة.",
+terms:[["statement of cash flows","قائمة التدفقات النقدية"],["indirect method","الطريقة غير المباشرة"],["operating activities","الأنشطة التشغيلية"],["investing activities","الأنشطة الاستثمارية"],["financing activities","الأنشطة التمويلية"],["working capital","رأس المال العامل"],["cash equivalents","ما يعادل النقد"]]});
+
+axACC({id:"AC19",week:14,min:60,title:"FFA 9: القوائم الموحدة: الشركة الأم وتابعتها خطوة بخطوة",
+goals:["تعرف متى تسيطر شركة على أخرى (تابعة) ومتى يكون لها تأثير جوهري (زميلة)","تحسب الشهرة والحقوق غير المسيطرة","تعد قائمة مركز مالي موحدة: إلغاء الأرصدة المتبادلة والربح غير المحقق","تفهم القائمة الموحدة للدخل باختصار"],
+story:`<p>عائلة تملك محلين: الأب يملك محلًا بالكامل، وله 80% من محل آخر وشريك يملك 20%. لو سألك مصرف «ما حجم تجارة العائلة؟»، تجمع المحلين كأنهما محل واحد. لكن: إذا باع المحل الأول للثاني بضاعة، فهذا ليس بيعًا حقيقيًا للعائلة (نقل من جيب لجيب)، فنلغيه. والشريك صاحب الـ 20% يجب أن يظهر حقه. هذه هي <b>القوائم الموحدة</b>.</p>`,
+body:`<h4>العلاقات</h4><table><tr><th>النسبة (عادةً)</th><th>العلاقة</th><th>المعالجة</th></tr><tr><td>أكثر من 50% (سيطرة)</td><td>تابعة (Subsidiary)</td><td>توحيد كامل: جمع 100% بندًا بندًا (IFRS 10)</td></tr><tr><td>20%–50% (تأثير جوهري)</td><td>زميلة (Associate)</td><td>طريقة حقوق الملكية: سطر واحد (IAS 28)</td></tr><tr><td>أقل من 20%</td><td>استثمار عادي</td><td>أصل مالي</td></tr></table>
+<h4>الحسابات الخمسة (Workings) لقائمة المركز المالي الموحدة</h4><ol><li><b>هيكل المجموعة</b>: نسبة الأم وتاريخ الشراء.</li><li><b>صافي أصول التابعة</b>: في تاريخ الشراء وفي تاريخ القوائم (رأس المال + الأرباح المحتجزة + تعديلات القيمة العادلة).</li><li><b>الشهرة (Goodwill)</b> = المقابل المدفوع + الحقوق غير المسيطرة (بالقيمة العادلة) − صافي أصول التابعة عند الشراء.</li><li><b>الحقوق غير المسيطرة (NCI)</b> = قيمتها عند الشراء + نصيبها من الأرباح بعد الشراء.</li><li><b>الأرباح المحتجزة الموحدة</b> = أرباح الأم + نصيب الأم من أرباح التابعة بعد الشراء − الربح غير المحقق (إن كانت الأم هي البائعة) − انخفاض الشهرة.</li></ol>
+<h4>الإلغاءات</h4><ul><li><b>الأرصدة المتبادلة</b>: ما على التابعة للأم يُلغى من المدينين والدائنين معًا.</li><li><b>الربح غير المحقق (URP)</b>: بضاعة بيعت داخل المجموعة وما زالت في المخزن ← اطرح الربح الذي فيها من المخزون، ومن أرباح البائع.</li><li>في قائمة الدخل: المبيعات الداخلية تُطرح من المبيعات وتكلفة المبيعات.</li></ul>`,
+worked:[["شركة «الأم» اشترت 80% من «التابعة» بـ 120,000 نقدًا. عند الشراء: رأس مال التابعة 50,000 وأرباحها المحتجزة 60,000 (القيمة العادلة = الدفترية). الحقوق غير المسيطرة بالقيمة العادلة 28,000. في نهاية السنة: أرباح التابعة المحتجزة 90,000، وأرباح الأم المحتجزة 200,000. باعت الأم للتابعة بضاعة بـ 20,000 تكلفتها 15,000، ونصفها ما زال في مخزن التابعة. على التابعة للأم 5,000.",
+[["صافي الأصول","عند الشراء: 50,000 + 60,000 = 110,000. في نهاية السنة: 50,000 + 90,000 = 140,000. الأرباح بعد الشراء = <b>30,000</b>."],
+["الشهرة","120,000 + 28,000 − 110,000 = <b>38,000</b> (أصل غير ملموس في القائمة الموحدة)."],
+["الحقوق غير المسيطرة","28,000 + 20% × 30,000 = <b>34,000</b>."],
+["الربح غير المحقق","الربح في البضاعة = 20,000 − 15,000 = 5,000. الباقي في المخزن النصف ← <b>2,500</b>. البائع هو الأم، فيُطرح من أرباحها، ومن المخزون الموحد."],
+["الأرباح المحتجزة الموحدة والإلغاء","200,000 + 80% × 30,000 − 2,500 = <b>221,500</b>.<br>وتُلغى 5,000 من مدينين الأم ودائنين التابعة."]],
+"الشهرة <b>38,000</b>؛ الحقوق غير المسيطرة <b>34,000</b>؛ الأرباح المحتجزة الموحدة <b>221,500</b>."]],
+traps:["الأصول والالتزامات تُجمع <b>100%</b> حتى لو كانت الملكية 80%؛ حصة الشريك تظهر في سطر NCI.","إذا كانت التابعة هي البائعة، يُقسم الربح غير المحقق بين الأم وNCI.","رأس مال التابعة لا يظهر أبدًا في القائمة الموحدة؛ يُلغى مع الاستثمار.","السيطرة لا النسبة هي المعيار: قد توجد سيطرة بأقل من 50% (مثل حق تعيين أغلبية مجلس الإدارة)."],
+sum:["تابعة = سيطرة = توحيد 100% + NCI.","الشهرة = المدفوع + NCI − صافي الأصول عند الشراء.","ألغِ المعاملات الداخلية والربح غير المحقق."],
+qs:[["Control of another entity normally exists when the investor holds more than:",["20% of voting rights","50% of voting rights","25% of share capital","10% of voting rights"],1,"السيطرة: أكثر من نصف حقوق التصويت عادةً."],
+["Consideration 90,000; NCI at fair value 25,000; net assets at acquisition 100,000. Goodwill:",["15,000","10,000","−10,000","115,000"],0,"90,000 + 25,000 − 100,000 = 15,000."],
+["An associate is accounted for using:",["full consolidation","the equity method","proportionate consolidation","fair value through profit"],1,"IAS 28."],
+["Parent sold goods to its subsidiary for 12,000 at cost plus 50%. All are still in inventory. The URP is:",["6,000","4,000","12,000","8,000"],1,"التكلفة 8,000؛ الربح 4,000."],
+["NCI at acquisition 30,000; subsidiary post-acquisition profit 40,000; NCI holds 25%. NCI at year end:",["40,000","30,000","10,000","70,000"],0,"30,000 + 25% × 40,000 = 40,000."],
+["Intra-group receivables and payables are:",["added together","cancelled on consolidation","shown as NCI","deducted from goodwill"],1,"تلغى لأن المجموعة لا تدين نفسها."],
+["The subsidiary's share capital in the consolidated statement of financial position is:",["shown in full","shown at the parent's share","not shown","added to NCI only"],2,"يُلغى مقابل الاستثمار عند حساب الشهرة."]],
+task:"ابحث في تقرير سنوي لمصرف أو شركة قابضة عن «القوائم الموحدة»: ما اسم الشركات التابعة؟ وكم الحقوق غير المسيطرة؟ وكم الشهرة؟ اكتب الأرقام في «الملخص».",
+terms:[["parent","الشركة الأم"],["subsidiary","الشركة التابعة"],["associate","الشركة الزميلة"],["control","السيطرة"],["significant influence","التأثير الجوهري"],["goodwill","الشهرة"],["non-controlling interest","الحقوق غير المسيطرة"],["unrealised profit","الربح غير المحقق"],["intra-group","داخل المجموعة"],["equity method","طريقة حقوق الملكية"]]});
+
+axACC({id:"AC20",week:14,min:50,title:"FFA 10: تحليل النسب المالية: اقرأ الشركة كطبيب يقرأ التحليل",
+goals:["تحسب نسب الربحية والسيولة والكفاءة والمديونية","تفسر كل نسبة بجملة: ماذا تعني؟ وهل هي جيدة؟","تعرف حدود تحليل النسب"],
+story:`<p>الطبيب لا يكتفي بأن يقول «وزنك 90 كيلو»؛ يقسمه على طولك ليعرف هل هو كثير. النسب المالية كذلك: ربح 60,000 لا يعني شيئًا حتى تقسمه على المبيعات أو على رأس المال المستثمر. وموظف التمويل في المصرف يقرأ هذه النسب كما يقرأ الطبيب تحليل الدم: الربحية (هل الشركة صحية؟)، والسيولة (هل تستطيع دفع ديونها القريبة؟)، والمديونية (هل هي مثقلة بالديون؟).</p>`,
+body:`<table><tr><th>المجموعة</th><th>النسبة</th><th>القانون</th><th>المعنى</th></tr>
+<tr><td rowspan="3">الربحية</td><td>هامش مجمل الربح</td><td>مجمل الربح ÷ المبيعات</td><td>كم يبقى من كل دينار بعد تكلفة البضاعة</td></tr>
+<tr><td>هامش صافي الربح (التشغيلي)</td><td>الربح قبل الفوائد والضريبة ÷ المبيعات</td><td>كفاءة إدارة المصروفات</td></tr>
+<tr><td>العائد على رأس المال المستخدم ROCE</td><td>الربح قبل الفوائد والضريبة ÷ (حقوق الملكية + الديون طويلة الأجل)</td><td>كم يربح كل دينار مستثمر في الشركة</td></tr>
+<tr><td rowspan="2">السيولة</td><td>النسبة الجارية</td><td>الأصول المتداولة ÷ الالتزامات المتداولة</td><td>هل تغطي الأصول القصيرة الديون القصيرة</td></tr>
+<tr><td>النسبة السريعة</td><td>(الأصول المتداولة − المخزون) ÷ الالتزامات المتداولة</td><td>نفسها دون المخزون البطيء</td></tr>
+<tr><td rowspan="4">الكفاءة</td><td>أيام المخزون</td><td>المخزون ÷ تكلفة المبيعات × 365</td><td>كم يبقى المخزون قبل بيعه</td></tr>
+<tr><td>أيام التحصيل</td><td>المدينون ÷ المبيعات الآجلة × 365</td><td>كم يتأخر الزبائن في الدفع</td></tr>
+<tr><td>أيام السداد</td><td>الدائنون ÷ المشتريات الآجلة (أو تكلفة المبيعات) × 365</td><td>كم نتأخر نحن في الدفع</td></tr>
+<tr><td>دوران الأصول</td><td>المبيعات ÷ رأس المال المستخدم</td><td>كم مبيعات يولّد كل دينار مستثمر</td></tr>
+<tr><td rowspan="2">المديونية</td><td>نسبة المديونية (Gearing)</td><td>الديون ÷ (الديون + حقوق الملكية)</td><td>كم من التمويل ديون</td></tr>
+<tr><td>تغطية الفوائد</td><td>الربح قبل الفوائد والضريبة ÷ الفوائد</td><td>كم مرة يغطي الربح الفوائد</td></tr></table>
+`+axKEY("علاقة ذهبية","ROCE = هامش الربح التشغيلي × دوران الأصول. أي يمكن رفع العائد بربح أكبر في كل بيعة، أو ببيع أكثر بالأصول نفسها."),
+worked:[["المبيعات 500,000؛ تكلفة المبيعات 350,000؛ الربح قبل الفوائد والضريبة 60,000؛ الفوائد 8,000؛ حقوق الملكية 300,000؛ تمويل طويل 100,000؛ المخزون 50,000؛ المدينون 70,000؛ النقد 10,000؛ الالتزامات المتداولة 80,000 منها دائنون 40,000. احسب النسب وفسّرها.",
+[["الربحية","هامش مجمل الربح = 150,000 ÷ 500,000 = <b>30%</b>. هامش التشغيل = 60,000 ÷ 500,000 = <b>12%</b>. ROCE = 60,000 ÷ 400,000 = <b>15%</b>. دوران الأصول = 500,000 ÷ 400,000 = 1.25 (وتحقق: 12% × 1.25 = 15%)."],
+["السيولة","الجارية = 130,000 ÷ 80,000 = <b>1.63</b>. السريعة = 80,000 ÷ 80,000 = <b>1.0</b>: تستطيع سداد ديونها القصيرة دون بيع المخزون."],
+["الكفاءة","أيام المخزون = 50 ÷ 350 × 365 = <b>52 يومًا</b>. أيام التحصيل = 70 ÷ 500 × 365 = <b>51 يومًا</b>. أيام السداد = 40 ÷ 350 × 365 = <b>42 يومًا</b>: نحصّل أبطأ مما ندفع، وهذا يضغط على النقد."],
+["المديونية","Gearing = 100 ÷ 400 = <b>25%</b> (منخفضة). تغطية الفوائد = 60,000 ÷ 8,000 = <b>7.5 مرة</b> (مريحة)."]],
+"شركة رابحة وسيولتها مقبولة ومديونيتها منخفضة، لكن تحصيلها من الزبائن بطيء: أنصح بتشديد سياسة الائتمان."]],
+traps:["ROCE يستعمل الربح <b>قبل</b> الفوائد والضريبة، لأن المقام يشمل الديون.","النسبة السريعة تستبعد المخزون فقط.","نسبة جارية عالية جدًا ليست دائمًا جيدة: قد تعني نقدًا عاطلًا أو مخزونًا راكدًا.","حدود النسب: تعتمد على أرقام تاريخية، وسياسات محاسبية مختلفة بين الشركات، والتضخم، وقد يُجمّل الرصيد في تاريخ القوائم (Window dressing)."],
+sum:["ربحية: هوامش وROCE. سيولة: جارية وسريعة. كفاءة: أيام. مديونية: Gearing وتغطية.","ROCE = الهامش × الدوران.","فسّر دائمًا: الرقم وحده لا يكفي، قارن بسنة سابقة أو بالقطاع."],
+qs:[["Current assets 90,000 (inventory 30,000); current liabilities 60,000. Quick ratio:",["1.5","1.0","0.5","2.0"],1,"(90,000 − 30,000) ÷ 60,000 = 1.0."],
+["Receivables 45,000; credit sales 365,000. Receivable days:",["45","8","81","365"],0,"45 ÷ 365 × 365 = 45 يومًا."],
+["PBIT 40,000; equity 150,000; long-term loans 50,000. ROCE:",["20%","26.7%","80%","25%"],0,"40,000 ÷ 200,000 = 20%."],
+["Gross profit margin fell while sales rose. A possible reason is:",["higher selling prices","lower purchase costs","price discounts to increase volume","fewer sales returns"],2,"الخصومات ترفع الكمية وتخفض الهامش."],
+["Gearing measures:",["liquidity","the proportion of finance from debt","inventory efficiency","profitability per sale"],1,"المديونية في هيكل التمويل."],
+["Operating margin 10% and asset turnover 2 times. ROCE is:",["5%","12%","20%","10%"],2,"10% × 2 = 20%."]],
+task:"خذ القوائم المالية المنشورة لأي مصرف أو شركة، واحسب 5 نسب: هامش صافي الربح، ROCE (أو العائد على حقوق الملكية للمصرف)، النسبة الجارية، Gearing، تغطية الفوائد. اكتب جملة تفسير لكل نسبة وأرسلها إليّ.",
+terms:[["gross profit margin","هامش مجمل الربح"],["return on capital employed (ROCE)","العائد على رأس المال المستخدم"],["current ratio","النسبة الجارية"],["quick ratio","النسبة السريعة"],["inventory days","أيام المخزون"],["receivable days","أيام التحصيل"],["payable days","أيام السداد"],["asset turnover","دوران الأصول"],["gearing","نسبة المديونية"],["interest cover","تغطية الفوائد"]]});
+
+axACC({id:"AC21",week:15,min:60,title:"FFA 11: خطة الامتحان وأصعب الأسئلة المختلطة",
+goals:["تعرف شكل امتحان FFA وكيف توزع وقتك","تطبق طريقة «اقرأ السؤال من آخره»","تحل أسئلة مختلطة صعبة من كل المنهج"],
+story:`<p>الامتحان مثل مباراة: اللاعب الذي يعرف القوانين ويوزّع جهده على 90 دقيقة يفوز على الموهوب الذي يركض في أول ربع ساعة ثم ينهار. كثيرون يرسبون في FFA لا لأنهم لا يعرفون، بل لأنهم أضاعوا الوقت في سؤال واحد.</p>`,
+body:`<h4>شكل الامتحان (تحقق من صفحة ACCA قبل الحجز)</h4><table><tr><th>القسم</th><th>المحتوى</th><th>الدرجة</th></tr><tr><td>A</td><td>35 سؤالًا موضوعيًا × درجتان</td><td>70</td></tr><tr><td>B</td><td>سؤالان متعددا المهام × 15 درجة: أحدهما قوائم موحدة، والآخر إعداد قوائم شركة واحدة</td><td>30</td></tr></table><p>المدة ساعتان، والنجاح من 50%. <b>الوقت</b>: 1.2 دقيقة لكل درجة. القسم A حوالي 84 دقيقة (دقيقتان ونصف للسؤال)، والقسم B حوالي 18 دقيقة لكل سؤال.</p>
+<h4>سبع قواعد ذهبية</h4><ol><li>اقرأ <b>السطر الأخير</b> من السؤال أولًا: ماذا يُطلب بالضبط؟ (الربح؟ الالتزام؟ الأثر على الربح؟)</li><li>ارسم حساب T لأي سؤال فيه رصيد أول وآخر.</li><li>انتبه للكلمات: «قبل/بعد»، «زيادة/رصيد»، «بالتناسب الشهري».</li><li>لا تترك سؤالًا بلا إجابة: لا توجد درجات سالبة.</li><li>سؤال أخذ أكثر من 3 دقائق؟ علّمه وتجاوزه، وعد إليه في النهاية.</li><li>في القسم B ابدأ بالأرقام السهلة: كل خانة صحيحة درجة.</li><li>تدرّب على برنامج الامتحان التجريبي الرسمي (CBE) قبل الامتحان بأسبوعين على الأقل.</li></ol>`,
+worked:[["سؤال مختلط: شركة رصيد مدينيها قبل التسويات 84,000، والمخصص أول المدة 3,000. تشطب ديونًا 4,000، والمخصص المطلوب 4%. كهرباء مستحقة 1,500. آلة بـ 40,000 اشتُريت 1 أكتوبر تُهلك 20% سنويًا بالتناسب. مخزون آخر المدة كان مسجلًا 22,000 لكن صنفًا تكلفته 3,000 قيمته البيعية الصافية 1,800. الربح قبل هذه التسويات 60,000. ما الربح المعدل؟",
+[["الديون","شطب 4,000. المخصص المطلوب = (84,000 − 4,000) × 4% = 3,200، الزيادة 200. الأثر = <b>−4,200</b>."],["الكهرباء والإهلاك","الكهرباء <b>−1,500</b>. الإهلاك = 40,000 × 20% × 3/12 = <b>−2,000</b>."],["المخزون","تخفيض الصنف = 3,000 − 1,800 = <b>−1,200</b>."],["المجموع","60,000 − 4,200 − 1,500 − 2,000 − 1,200 = <b>51,100</b>."]],"الربح المعدل <b>51,100</b>."]],
+traps:["أكثر سبب للرسوب: الوقت. احترم 2.4 دقيقة للسؤال في القسم A.","«الأثر على الربح» ≠ «الرصيد في المركز المالي».","الخيارات تُبنى عادة على أخطاء شائعة (نسيت التناسب، عكست الإشارة). احسب أولًا ثم انظر للخيارات."],
+sum:["ساعتان، 35 سؤالًا + سؤالان من 15 درجة، والنجاح 50.","السطر الأخير أولًا، وحساب T دائمًا.","امتحانان تجريبيان كاملان قبل الموعد."],
+qs:[["Sales tax at 20% on a tax-inclusive price of 3,600 is:",["720","600","3,000","864"],1,"3,600 × 20/120 = 600."],
+["Opening capital 60,000; closing net assets 75,000; drawings 8,000; capital introduced 5,000. Profit:",["18,000","23,000","15,000","28,000"],0,"75,000 = 60,000 + 5,000 + ر − 8,000 ← ر = 18,000."],
+["A machine (cost 30,000, accumulated depreciation 18,000) is traded in for a new one costing 45,000; the part-exchange allowance is 10,000 and the balance is paid in cash. The loss on disposal is:",["2,000","8,000","12,000","nil"],0,"القيمة الدفترية 12,000 − قيمة المبادلة 10,000 = خسارة 2,000."],
+["Bank statement shows an overdraft of 1,200. Unpresented cheques 800; outstanding lodgements 500. Cash book balance:",["1,500 overdrawn","900 overdrawn","1,500 in hand","2,500 overdrawn"],0,"−1,200 − 800 + 500 = −1,500 (سحب على المكشوف)."],
+["Which is a non-adjusting event?",["Discovery of a fraud from last year","Insolvency of a customer owing at the year end","Major share issue after the year end","Settlement of a court case pending at the year end"],2,"إصدار الأسهم حالة جديدة بعد التاريخ."],
+["Parent owns 75% of a subsidiary which sold goods to the parent with a profit of 4,000 still in inventory. The amount deducted from consolidated retained earnings is:",["4,000","3,000","1,000","nil"],1,"التابعة هي البائعة: نصيب الأم 75% × 4,000 = 3,000، والباقي من NCI."],
+["Rent of 18,000 was paid for 18 months starting 1 October. Year end 31 December. The rent expense for the year:",["18,000","3,000","12,000","6,000"],1,"1,000 شهريًا × 3 أشهر = 3,000."],
+["Which ratio would be most affected by a large purchase of inventory on credit just before the year end?",["Gross margin","Current ratio","ROCE","Interest cover"],1,"المخزون والدائنون يزيدان معًا، فتتغير النسبة الجارية."]],
+task:"احجز امتحانًا تجريبيًا كاملًا بالتوقيت (Mock) من موقع ACCA أو ACCA-X هذا الأسبوع. سجّل درجتك في «المراجعة الأسبوعية» وأرسل لي الأسئلة التي أخطأت فيها مجمعة حسب الموضوع.",
+terms:[["objective test","سؤال موضوعي"],["multi-task question","سؤال متعدد المهام"],["computer-based exam (CBE)","امتحان بالحاسوب"],["mock exam","امتحان تجريبي"],["part exchange","مبادلة جزئية"]]});
+
+/* ===== الجزء الثالث: المحاسبة الإدارية FMA والأخلاقيات (الأسابيع 17–31) ===== */
+axACC({id:"AC22",week:17,title:"FMA 1: المحاسبة الإدارية وتصنيف التكاليف وطريقة الأعلى والأدنى",
+goals:["تميّز التكلفة المباشرة وغير المباشرة، والثابتة والمتغيرة وشبه المتغيرة","ترسم سلوك كل تكلفة على رسم بياني","تفصل التكلفة المختلطة بطريقة الأعلى والأدنى","تعرف مراكز المسؤولية: تكلفة، ربح، استثمار"],
+story:`<p>فاتورة هاتفك فيها <b>اشتراك شهري ثابت</b> (تدفعه حتى لو لم تتصل)، و<b>دقائق</b> تزيد كلما تكلمت أكثر. هذه «تكلفة شبه متغيرة». مدير فرع المصرف يحتاج أن يعرف: إذا زادت المعاملات 20%، كم ستزيد التكاليف؟ لا يستطيع الجواب إلا إذا فصل الجزء الثابت عن المتغير. المحاسبة الإدارية هي أدوات المدير لهذه الأسئلة.</p>`,
+body:`<h4>تصنيفات التكلفة</h4>`+axGRID([["حسب التتبع","<b>مباشرة</b>: تُنسب لوحدة المنتج بسهولة (مواد، عمالة مباشرة). <b>غير مباشرة</b> (Overheads): مشتركة (إيجار المصنع، الإشراف)."],["حسب السلوك","<b>ثابتة</b>: لا تتغير مع النشاط ضمن مدى معين (الإيجار). <b>متغيرة</b>: تتغير مع النشاط (المواد). <b>شبه متغيرة</b>: جزء ثابت + جزء متغير. <b>ثابتة متدرجة</b>: تقفز عند مستويات (مشرف إضافي كل 10 عمال)."],["حسب الوظيفة","إنتاج، إدارة، بيع وتوزيع، تمويل."]])+
+axV(`<svg viewBox="0 0 470 150" width="470" role="img" aria-label="رسوم سلوك التكاليف"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 15 V120 H140"/><path d="M175 15 V120 H300"/><path d="M335 15 V120 H460"/></g><g stroke-width="3" fill="none"><path d="M15 70 H140" stroke="#0b5d63"/><path d="M175 120 L300 25" stroke="#a85d00"/><path d="M335 85 L460 30" stroke="#7a2f6b"/></g><g font-size="13" fill="currentColor" text-anchor="middle"><text x="78" y="140">ثابتة</text><text x="238" y="140">متغيرة</text><text x="398" y="140">شبه متغيرة</text></g></svg>`,"المحور الأفقي: حجم النشاط. المحور الرأسي: مجموع التكلفة")+
+`<h4>طريقة الأعلى والأدنى (High-low)</h4><ol><li>اختر أعلى نشاط وأدنى نشاط (حسب النشاط لا التكلفة).</li><li>التكلفة المتغيرة للوحدة = فرق التكلفة ÷ فرق النشاط.</li><li>الثابت = التكلفة الكلية − (المتغير × النشاط) في أي من النقطتين.</li></ol>
+<h4>مراكز المسؤولية</h4><ul><li><b>مركز تكلفة</b>: المدير مسؤول عن التكاليف فقط (قسم الصيانة).</li><li><b>مركز ربح</b>: التكاليف والإيرادات (فرع).</li><li><b>مركز استثمار</b>: الربح والأصول المستثمرة (قطاع كامل).</li></ul>
+<p><b>وحدة التكلفة (Cost unit)</b>: الشيء الذي نحسب تكلفته (حساب جارٍ، طن، ساعة استشارة). <b>مركز التكلفة (Cost centre)</b>: المكان الذي تتجمع فيه التكاليف.</p>`,
+worked:[["تكاليف معالجة المعاملات في فرع: يناير 3,000 معاملة بتكلفة 31,000؛ فبراير 5,000 بتكلفة 41,000؛ مارس 2,000 بتكلفة 26,000؛ أبريل 4,000 بتكلفة 36,500. توقع التكلفة لـ 4,500 معاملة.",
+[["اختر الأعلى والأدنى حسب النشاط","الأعلى: 5,000 ← 41,000. الأدنى: 2,000 ← 26,000. (أبريل ويناير لا يُستعملان)."],["المتغير للوحدة","(41,000 − 26,000) ÷ (5,000 − 2,000) = 15,000 ÷ 3,000 = <b>5</b> لكل معاملة."],["الثابت","41,000 − 5 × 5,000 = <b>16,000</b>. (تحقق من الأدنى: 26,000 − 10,000 = 16,000 ✔)"],["التوقع","16,000 + 5 × 4,500 = <b>38,500</b>."]],"التكلفة المتوقعة <b>38,500</b>."]],
+traps:["اختر الأعلى والأدنى حسب <b>النشاط</b>، لا حسب التكلفة.","إذا قال السؤال إن التكلفة الثابتة تقفز فوق مستوى معين، اطرح القفزة قبل حساب المتغير.","التكلفة الثابتة <b>للوحدة</b> تنقص كلما زاد الإنتاج، والمتغيرة للوحدة ثابتة."],
+sum:["مباشرة/غير مباشرة حسب التتبع؛ ثابتة/متغيرة حسب السلوك.","الأعلى والأدنى: المتغير = Δتكلفة ÷ Δنشاط.","تكلفة، ربح، استثمار: ثلاثة مراكز مسؤولية."],
+qs:[["Which cost is a direct cost of a bank's 'new account opening' service?",["Branch rent","Time of the staff member who opens the account","Head office IT security","CEO salary"],1,"وقت الموظف يُنسب مباشرة للخدمة."],
+["Activity 1,000 units cost 14,000; 3,000 units cost 26,000. Variable cost per unit:",["6","8.67","4.67","12"],0,"12,000 ÷ 2,000 = 6."],
+["Using the previous data, total fixed cost is:",["8,000","6,000","14,000","2,000"],0,"14,000 − 6 × 1,000 = 8,000."],
+["As output increases, fixed cost per unit:",["increases","decreases","stays the same","becomes variable"],1,"المبلغ نفسه يوزع على وحدات أكثر."],
+["A manager responsible for costs, revenues and assets runs:",["a cost centre","a profit centre","an investment centre","a revenue centre"],2,"مركز استثمار."],
+["A supervisor's salary that increases by one salary for every 20 workers is a:",["variable cost","stepped fixed cost","semi-variable cost","direct cost"],1,"ثابتة متدرجة."]],
+task:"خذ فواتير الكهرباء أو الهاتف لستة أشهر (مع عدد الوحدات أو الدقائق). افصل الجزء الثابت والمتغير بطريقة الأعلى والأدنى، وتوقع فاتورة شهر استهلاك أعلى.",
+terms:[["direct cost","تكلفة مباشرة"],["overhead","تكلفة غير مباشرة"],["fixed cost","تكلفة ثابتة"],["variable cost","تكلفة متغيرة"],["semi-variable cost","تكلفة شبه متغيرة"],["stepped cost","تكلفة متدرجة"],["high-low method","طريقة الأعلى والأدنى"],["cost unit","وحدة التكلفة"],["cost centre","مركز التكلفة"],["investment centre","مركز استثمار"]]});
+
+axACC({id:"AC23",week:18,title:"FMA 2: المواد والعمالة: الكمية الاقتصادية ومستويات المخزون ونسب العمل",
+goals:["تحسب الكمية الاقتصادية للطلب EOQ وتفهم فكرتها","تحسب حد إعادة الطلب والحد الأدنى والأقصى","تعالج أجر الوقت الإضافي ومعدل دوران العمال","تحسب نسب الكفاءة والطاقة وحجم الإنتاج"],
+story:`<p>أم تشتري الطحين للبيت: لو اشترت كيسًا كل يوم، أتعبها المشوار (<b>تكلفة الطلب</b>). ولو اشترت مخزون سنة، امتلأ البيت وتلف بعضه وتجمّد مالها (<b>تكلفة الاحتفاظ</b>). الكمية المثلى هي التي تجعل مجموع التكلفتين أقل ما يمكن. هذه هي <b>EOQ</b>. وتعرف أيضًا متى تطلب: حين يبقى في البيت ما يكفي حتى يصل الطلب الجديد في أسوأ الأحوال.</p>`,
+body:axKEY("القوانين","<span class='ax-en'>EOQ = √(2 × Co × D ÷ Ch)</span><br>Co تكلفة الطلبية الواحدة، D الطلب السنوي، Ch تكلفة الاحتفاظ بوحدة لسنة.<br><b>حد إعادة الطلب</b> = أقصى استهلاك × أقصى مدة توريد.<br><b>الحد الأدنى</b> = حد إعادة الطلب − (متوسط الاستهلاك × متوسط مدة التوريد).<br><b>الحد الأقصى</b> = حد إعادة الطلب + كمية الطلب − (أدنى استهلاك × أدنى مدة توريد).")+
+`<p>عند EOQ تتساوى تكلفة الطلب السنوية وتكلفة الاحتفاظ السنوية. ومتوسط المخزون = EOQ ÷ 2.</p>
+<h4>العمالة</h4><ul><li><b>الوقت الإضافي</b>: الأجر الأساسي للساعات مباشر. <b>العلاوة</b> (الزيادة) غير مباشرة عادةً، إلا إذا طلب عميل معين العمل الإضافي، فتُحمّل على طلبيته مباشرة.</li><li><b>معدل دوران العمال</b> = عدد المغادرين المستبدلين ÷ متوسط عدد العمال × 100.</li><li><b>وقت التعطل (Idle time)</b>: ساعات مدفوعة بلا عمل.</li></ul>
+<h4>نسب العمل الثلاث</h4><table><tr><th>النسبة</th><th>القانون</th></tr><tr><td>الكفاءة</td><td>الساعات المعيارية للإنتاج الفعلي ÷ الساعات الفعلية</td></tr><tr><td>الطاقة</td><td>الساعات الفعلية ÷ الساعات المخططة</td></tr><tr><td>حجم الإنتاج</td><td>الساعات المعيارية للإنتاج الفعلي ÷ الساعات المخططة = الكفاءة × الطاقة</td></tr></table>`,
+worked:[["مصنع يستعمل 12,000 وحدة سنويًا. تكلفة الطلبية 40، وتكلفة الاحتفاظ 2.40 للوحدة سنويًا. الاستهلاك الأسبوعي بين 200 و300 (متوسط 250)، ومدة التوريد بين 2 و4 أسابيع (متوسط 3). احسب EOQ وحد إعادة الطلب والحدين.",
+[["EOQ","√(2 × 40 × 12,000 ÷ 2.40) = √400,000 = <b>632 وحدة</b> تقريبًا."],["حد إعادة الطلب","300 × 4 = <b>1,200</b>."],["الحد الأدنى","1,200 − 250 × 3 = <b>450</b>."],["الحد الأقصى","1,200 + 632 − 200 × 2 = <b>1,432</b>."]]],
+["خطط القسم 600 ساعة. أنتج 1,000 وحدة، المعيار نصف ساعة للوحدة. الساعات الفعلية 550. احسب النسب الثلاث.",[["الساعات المعيارية","1,000 × 0.5 = 500."],["النسب","الكفاءة = 500 ÷ 550 = <b>90.9%</b>. الطاقة = 550 ÷ 600 = <b>91.7%</b>. حجم الإنتاج = 500 ÷ 600 = <b>83.3%</b> (= 90.9% × 91.7%)."]]]],
+traps:["Ch قد تُعطى نسبة من سعر الوحدة: 10% من 24 = 2.4.","حد إعادة الطلب يستعمل <b>الأقصى × الأقصى</b> ليحمي من النفاد.","علاوة الوقت الإضافي غير مباشرة إلا لطلب محدد من عميل."],
+sum:["EOQ يوازن تكلفة الطلب وتكلفة الاحتفاظ.","إعادة الطلب = أقصى استهلاك × أقصى مدة.","حجم الإنتاج = الكفاءة × الطاقة."],
+qs:[["Annual demand 8,000; order cost 25; holding cost 1 per unit per year. EOQ:",["400","632","200","283"],1,"√(2×25×8,000÷1) = √400,000 ≈ 632."],
+["Maximum usage 50 per day; maximum lead time 10 days. Reorder level:",["500","250","5,000","60"],0,"50 × 10."],
+["Overtime premium paid because of a general backlog of work is treated as:",["direct labour","a production overhead","a selling cost","a material cost"],1,"عام وغير مرتبط بطلبية بعينها."],
+["Standard hours produced 900; actual hours 1,000; budgeted hours 1,200. Efficiency ratio:",["90%","83%","75%","111%"],0,"900 ÷ 1,000."],
+["At the EOQ:",["holding costs are zero","ordering costs equal holding costs","ordering costs are minimised","stock-outs never occur"],1,"خاصية EOQ."],
+["Average inventory using the EOQ model (no buffer) is:",["EOQ","EOQ ÷ 2","2 × EOQ","Reorder level"],1,"المخزون ينزل من EOQ إلى صفر."]],
+task:"طبّق EOQ على شيء في بيتك (الماء المعبأ أو غاز الطهي): قدّر الاستهلاك السنوي وتكلفة المشوار وتكلفة التخزين. هل الكمية التي تشتريها الآن قريبة من المثلى؟",
+terms:[["economic order quantity (EOQ)","الكمية الاقتصادية للطلب"],["reorder level","حد إعادة الطلب"],["lead time","مدة التوريد"],["holding cost","تكلفة الاحتفاظ"],["ordering cost","تكلفة الطلب"],["overtime premium","علاوة الوقت الإضافي"],["labour turnover","دوران العمال"],["idle time","وقت التعطل"],["efficiency ratio","نسبة الكفاءة"],["capacity ratio","نسبة الطاقة"]]});
+
+axACC({id:"AC24",week:19,title:"FMA 3: التكاليف غير المباشرة: التخصيص والتوزيع والتحميل",
+goals:["تمرّ بالمراحل الأربع: تخصيص، توزيع، إعادة توزيع، تحميل","تختار أساس التوزيع المناسب لكل تكلفة","تحسب معدل التحميل وتكلفة الطلبية","تحسب التحميل بالزيادة أو بالنقص وتفسره"],
+story:`<p>ثلاثة إخوة يسكنون بيتًا واحدًا: فاتورة الكهرباء مشتركة. كيف تُقسم؟ بعدد الأجهزة؟ بمساحة الغرف؟ الإيجار عادةً بالمساحة، والطعام بعدد الأفراد. المحاسب يفعل هذا مع تكاليف المصنع المشتركة: يختار لكل تكلفة «أساسًا عادلًا» ثم يحمّل كل منتج نصيبه. وفي النهاية يقارن ما حمّله بما صُرف فعلًا.</p>`,
+body:axFLOW(["1. تخصيص (Allocation): تكلفة تخص قسمًا كاملًا","2. توزيع (Apportionment): تكلفة مشتركة بأساس عادل","3. إعادة توزيع أقسام الخدمة على أقسام الإنتاج","4. تحميل (Absorption) على المنتجات بمعدل"])+
+`<table><tr><th>التكلفة</th><th>أساس التوزيع</th></tr><tr><td>الإيجار، التدفئة، الحراسة</td><td>المساحة</td></tr><tr><td>إهلاك الآلات وتأمينها</td><td>قيمة الآلات</td></tr><tr><td>المقصف والموارد البشرية</td><td>عدد العمال</td></tr><tr><td>الكهرباء للآلات</td><td>ساعات الآلات أو القدرة</td></tr></table>
+<p><b>معدل التحميل (OAR)</b> = التكاليف غير المباشرة <b>المقدرة</b> ÷ النشاط <b>المقدر</b> (ساعات آلات للقسم الآلي، ساعات عمل للقسم اليدوي).</p>`+axKEY("التحميل بالزيادة أو بالنقص","المحمّل = المعدل المقدر × النشاط <b>الفعلي</b>.<br>إذا كان المحمّل أكبر من الفعلي ← <b>تحميل بالزيادة (Over-absorbed)</b> ← يُضاف للربح.<br>إذا كان أقل ← <b>بالنقص (Under-absorbed)</b> ← يُطرح من الربح."),
+worked:[["قسمان إنتاجيان: التجميع والتشطيب، وقسم خدمة: الصيانة. الإيجار 30,000 يوزع بالمساحة (600 و300 و100 م²). بعد التوزيع الأولي: التجميع 60,000، التشطيب 40,000، الصيانة 20,000 (شاملة الإيجار). الصيانة تخدم التجميع 60% والتشطيب 40%. التجميع آلي: 8,000 ساعة آلة مقدرة. التشطيب يدوي: 12,000 ساعة عمل. فعليًا: تكاليف التجميع 75,000 وساعات آلاته 8,500. وطلبية تحتاج 5 ساعات آلة و3 ساعات عمل.",
+[["توزيع الإيجار (للتوضيح)","المجموع 1,000 م²: التجميع 18,000، التشطيب 9,000، الصيانة 3,000."],["إعادة توزيع الصيانة","التجميع +12,000 = <b>72,000</b>. التشطيب +8,000 = <b>48,000</b>."],["المعدلات","التجميع: 72,000 ÷ 8,000 = <b>9 لكل ساعة آلة</b>. التشطيب: 48,000 ÷ 12,000 = <b>4 لكل ساعة عمل</b>."],["تكلفة الطلبية","5 × 9 + 3 × 4 = <b>57</b> تكاليف غير مباشرة."],["التحميل في التجميع","المحمّل = 9 × 8,500 = 76,500. الفعلي 75,000. <b>بالزيادة 1,500</b> ← تُضاف للربح."]],"الطلبية تتحمل <b>57</b>، والتجميع محمّل بالزيادة <b>1,500</b>."]],
+traps:["المعدل يُحسب من أرقام <b>مقدرة</b>، والمحمّل يستعمل النشاط <b>الفعلي</b>.","بالزيادة = ربح إضافي (لأننا حمّلنا تكلفة أكثر من الحقيقية).","إذا خدمت أقسام الخدمة بعضها، استعمل طريقة الخطوات أو المعادلات حسب السؤال."],
+sum:["تخصيص، توزيع، إعادة توزيع، تحميل.","المعدل = المقدر ÷ النشاط المقدر.","المحمّل − الفعلي: موجب = بالزيادة، سالب = بالنقص."],
+qs:[["Budgeted overheads 50,000; budgeted labour hours 10,000; actual hours 11,000; actual overheads 52,000. Under/over absorption:",["3,000 over","3,000 under","2,000 under","5,000 over"],0,"المحمّل 55,000 − الفعلي 52,000 = 3,000 بالزيادة."],
+["The most appropriate basis to apportion rent is:",["number of employees","floor area","machine hours","value of machinery"],1,"المساحة."],
+["An overhead absorption rate is calculated using:",["actual overheads and actual activity","budgeted overheads and budgeted activity","actual overheads and budgeted activity","budgeted overheads and actual activity"],1,"كله مقدر."],
+["Under-absorbed overheads are:",["added to profit","deducted from profit","carried forward","ignored"],1,"حمّلنا أقل من الحقيقة."],
+["Charging an entire cost to one cost centre because it relates only to that centre is:",["apportionment","allocation","absorption","reapportionment"],1,"التخصيص."],
+["Maintenance costs 30,000 serve Machining 70% and Assembly 30%. Machining receives:",["21,000","9,000","30,000","15,000"],0,"30,000 × 70%."]],
+task:"في المصرف: كيف توزّع تكاليف إدارة تقنية المعلومات على الفروع؟ اقترح أساسين مختلفين (عدد الأجهزة؟ عدد المعاملات؟) وناقش في 5 أسطر أيهما أعدل.",
+terms:[["allocation","التخصيص"],["apportionment","التوزيع"],["reapportionment","إعادة التوزيع"],["absorption","التحميل"],["overhead absorption rate (OAR)","معدل تحميل التكاليف غير المباشرة"],["under-absorbed","محمّل بالنقص"],["over-absorbed","محمّل بالزيادة"],["service cost centre","مركز تكلفة خدمي"]]});
+
+axACC({id:"AC25",week:20,title:"FMA 4: التكلفة المتغيرة (الحدية) مقابل التكلفة الكلية (الاستيعابية)",
+goals:["تحسب الربح بالطريقتين","تفسر سبب الفرق بينهما بجملة واحدة","تسوي الربحين بسرعة","تعرف مزايا كل طريقة"],
+story:`<p>خبّاز ينتج 10,000 رغيف ويبيع 8,000، والباقي في الثلاجة. إيجار المخبز ثابت 40,000 في الشهر. سؤال: هل نحمّل الإيجار كله على الأرغفة المباعة الآن، أم نعطي الأرغفة التي في الثلاجة نصيبها منه فتنتقل معها للشهر القادم؟ الطريقة <b>الحدية</b> تقول: الإيجار مصروف الشهر كله. و<b>الاستيعابية</b> تقول: كل رغيف يحمل نصيبه منه، حتى المخزّن. لذلك يختلف الربح بينهما عندما يتغير المخزون.</p>`,
+body:axGRID([["التكلفة الحدية (Marginal)","المخزون بالتكلفة المتغيرة فقط. التكاليف الثابتة كلها مصروف الفترة. تُظهر <b>هامش المساهمة</b> = المبيعات − التكاليف المتغيرة. ممتازة للقرارات."],["التكلفة الكلية (Absorption)","المخزون بالتكلفة المتغيرة + نصيبه من التكاليف الثابتة للإنتاج. مطلوبة في القوائم المالية الخارجية (IAS 2)."]])+
+axKEY("قانون التسوية","الفرق في الربح = التغير في المخزون (بالوحدات) × معدل التحميل الثابت للوحدة.<br>المخزون زاد ← الاستيعابية أعلى ربحًا. المخزون نقص ← الحدية أعلى. لم يتغير ← متساويان."),
+worked:[["سعر البيع 50، التكلفة المتغيرة 30 للوحدة. التكاليف الثابتة للإنتاج المقدرة 40,000 على أساس 10,000 وحدة. تكاليف بيع ثابتة 10,000. الإنتاج الفعلي 10,000، والمبيعات 8,000، ولا مخزون أول المدة. احسب الربح بالطريقتين.",
+[["الحدية","هامش المساهمة = 8,000 × (50 − 30) = 160,000. ناقص الثوابت 40,000 + 10,000. الربح = <b>110,000</b>."],["الاستيعابية","معدل التحميل = 40,000 ÷ 10,000 = 4. تكلفة الوحدة = 34. تكلفة المبيعات = 8,000 × 34 = 272,000. مجمل الربح = 400,000 − 272,000 = 128,000. ناقص البيع 10,000. الربح = <b>118,000</b>. (الإنتاج = المقدر، فلا تحميل بالزيادة أو النقص)."],["التسوية","الفرق 8,000 = زيادة المخزون 2,000 وحدة × 4. الاستيعابية أعلى لأن 8,000 من الإيجار «سافرت» مع المخزون للشهر القادم."]],"الحدية <b>110,000</b>، الاستيعابية <b>118,000</b>."]],
+traps:["تكاليف البيع والإدارة الثابتة مصروف فترة في <b>الطريقتين</b>؛ الفرق فقط في تكاليف الإنتاج الثابتة.","التكاليف المتغيرة للبيع (عمولة) تُطرح في المساهمة لكنها لا تدخل تقييم المخزون.","على المدى الطويل (المخزون يعود للصفر) الربحان متساويان."],
+sum:["الحدية: الثابت مصروف فترة. الاستيعابية: الثابت للإنتاج يدخل المخزون.","الفرق = التغير في المخزون بالوحدات × المعدل الثابت للوحدة.","المخزون زاد ← الاستيعابية أعلى."],
+qs:[["Opening inventory 500 units, closing 800 units; fixed overhead absorption rate 6 per unit. Absorption profit compared with marginal profit is:",["1,800 higher","1,800 lower","4,800 higher","the same"],0,"المخزون زاد 300 × 6."],
+["Under marginal costing, inventory is valued at:",["full production cost","variable production cost","selling price","prime cost plus selling cost"],1,"المتغيرة فقط."],
+["Contribution is:",["sales minus all costs","sales minus variable costs","sales minus fixed costs","gross profit"],1,"هامش المساهمة."],
+["If inventory levels fall, which method shows the higher profit?",["Absorption","Marginal","Both equal","Cannot tell"],1,"التكاليف الثابتة المؤجلة سابقًا تخرج مع المخزون في الاستيعابية."],
+["Selling price 20; variable cost 12; fixed costs 24,000. Sales 5,000 units. Marginal costing profit:",["16,000","40,000","76,000","100,000"],0,"5,000 × 8 − 24,000."],
+["Which costing method is required for external financial statements?",["Marginal","Absorption","Standard","Activity based only"],1,"IAS 2 يحمّل التكاليف الثابتة للإنتاج على المخزون."]],
+task:"أعد حل المسألة المحلولة لكن بمبيعات 11,000 ومخزون أول المدة 1,000 وحدة (بالتكلفة نفسها). أيهما أعلى ربحًا الآن؟ ولماذا؟",
+terms:[["marginal costing","التكلفة الحدية (المتغيرة)"],["absorption costing","التكلفة الكلية (الاستيعابية)"],["contribution","هامش المساهمة"],["period cost","تكلفة فترة"],["product cost","تكلفة منتج"]]});
+
+axACC({id:"AC26",week:21,title:"FMA 5: تكاليف الأوامر والدفعات والمراحل الإنتاجية والخدمات",
+goals:["تختار نظام التكاليف المناسب لكل نشاط","تحسب تكلفة أمر إنتاجي وسعره","تحل مسألة مراحل إنتاجية بالهالك العادي وغير العادي","تحسب الوحدات المعادلة للإنتاج تحت التشغيل"],
+story:`<p>خيّاط يفصّل بدلة لعريس: كل بدلة مختلفة، فيحسب تكلفة كل واحدة وحدها (<b>تكاليف الأوامر</b>). مخبز يخبز 500 كعكة من العجينة نفسها: يحسب تكلفة الدفعة ثم يقسمها (<b>الدفعات</b>). مصنع زيت زيتون: الزيتون يمر بالعصر ثم الترشيح ثم التعبئة باستمرار، ويضيع بعضه طبيعيًا في القشور (<b>المراحل الإنتاجية</b>). والمصرف يبيع خدمات، فيحسب تكلفة «معاملة» أو «حساب» (<b>تكاليف الخدمات</b>).</p>`,
+body:`<h4>المراحل الإنتاجية: الهالك</h4>`+axGRID([["الهالك العادي (Normal loss)","متوقع ولا مفر منه. لا يتحمل تكلفة؛ قيمة بيعه خردةً تُطرح من تكلفة المرحلة. تُقسم التكلفة على الناتج <b>المتوقع</b>."],["الهالك غير العادي (Abnormal loss)","أكثر من المتوقع. يُقيّم بتكلفة الوحدة الجيدة نفسها، ويُحمّل على الربح (بعد طرح قيمة الخردة)."],["الوفر غير العادي (Abnormal gain)","هالك أقل من المتوقع. يُقيّم بتكلفة الوحدة ويُضاف للربح (ناقص خردة لم تتحقق)."]])+
+axKEY("القانون","تكلفة الوحدة = (تكاليف المرحلة − قيمة خردة الهالك العادي) ÷ (المدخلات − الهالك العادي)")+
+`<h4>الوحدات المعادلة (Equivalent units)</h4><p>200 وحدة نصف منتهية = 100 وحدة كاملة من حيث تكاليف التحويل. المواد غالبًا 100% منذ البداية، والتحويل بنسبة الإنجاز.</p>
+<h4>تكاليف الخدمات</h4><p>وحدة تكلفة مركبة، مثل: تكلفة لكل «راكب-كيلومتر» في النقل، أو لكل «ليلة-سرير» في المستشفى، أو لكل معاملة في المصرف.</p>`,
+worked:[["مرحلة عصر: المدخلات 1,000 كغ بسعر 10 = 10,000، وتكاليف تحويل 4,600. الهالك العادي 10% يُباع خردة بـ 2 للكغ. الناتج الفعلي 850 كغ.",
+[["الناتج المتوقع والهالك غير العادي","المتوقع = 1,000 − 100 = 900. الفعلي 850 ← هالك غير عادي <b>50 كغ</b>."],["تكلفة الكغ","(14,600 − 100 × 2) ÷ 900 = 14,400 ÷ 900 = <b>16</b>."],["التقييم","الناتج الجيد: 850 × 16 = 13,600. الهالك غير العادي: 50 × 16 = 800، تُطرح منه خردته 50 × 2 = 100، فالعبء على الربح <b>700</b>."],["تحقق","13,600 + 800 + خردة الهالك العادي 200 = 14,600 ✔"]],"الناتج الجيد <b>13,600</b>، والهالك غير العادي <b>800</b> (صافيه على الربح 700)."],
+["الوحدات المعادلة: بدأ إنتاج 1,000 وحدة، اكتمل 800، والباقي 200 منجزة 50% في التحويل و100% في المواد. المواد 10,000 والتحويل 9,000. قيّم المكتمل وتحت التشغيل.",
+[["الوحدات المعادلة","المواد: 800 + 200 = 1,000 ← 10 للوحدة. التحويل: 800 + 100 = 900 ← 10 للوحدة."],["التقييم","المكتمل: 800 × 20 = <b>16,000</b>. تحت التشغيل: 200 × 10 + 100 × 10 = <b>3,000</b>. المجموع 19,000 ✔"]]]],
+traps:["الهالك العادي لا يُقيّم بتكلفة، والهالك غير العادي يُقيّم بتكلفة الوحدة الكاملة.","المقام هو الناتج <b>المتوقع</b>، لا الفعلي ولا المدخلات.","في الوحدات المعادلة: نسبة الإنجاز للتحويل قد تختلف عن المواد."],
+sum:["أوامر لكل طلب مختلف، دفعات لمجموعات متماثلة، مراحل للإنتاج المستمر.","تكلفة الوحدة = (التكاليف − خردة العادي) ÷ الناتج المتوقع.","تحت التشغيل يُحوّل إلى وحدات معادلة."],
+qs:[["Which costing method suits a printing company producing customised wedding invitations?",["Process costing","Job costing","Service costing","Batch costing only for banks"],1,"كل طلب مختلف."],
+["Input 2,000 kg costing 18,000; normal loss 10% with no scrap value; output 1,750 kg. Cost per kg:",["10","9","10.29","9.47"],0,"18,000 ÷ 1,800 = 10."],
+["Using the previous question, the abnormal loss is:",["50 kg","200 kg","250 kg","nil"],0,"المتوقع 1,800، الفعلي 1,750."],
+["Normal loss is valued at:",["full cost per unit","its scrap value (if any)","selling price","zero always"],1,"لا يتحمل تكلفة، فقط قيمة الخردة."],
+["300 units in closing WIP are 40% complete for conversion. Equivalent units for conversion:",["300","120","180","40"],1,"300 × 40%."],
+["A suitable cost unit for a hospital is:",["patient-day","kilogram","machine hour","batch"],0,"وحدة مركبة لخدمة."]],
+task:"اختر خدمة واحدة في مصرفك (فتح حساب، تحويل خارجي، إصدار بطاقة). قدّر مكونات تكلفتها: وقت الموظف، الورق، نصيب النظام. واحسب تكلفة الوحدة الواحدة تقريبًا بأرقام وهمية.",
+terms:[["job costing","تكاليف الأوامر"],["batch costing","تكاليف الدفعات"],["process costing","تكاليف المراحل الإنتاجية"],["normal loss","هالك عادي"],["abnormal loss","هالك غير عادي"],["abnormal gain","وفر غير عادي"],["scrap value","قيمة الخردة"],["equivalent units","الوحدات المعادلة"],["work in progress","إنتاج تحت التشغيل"],["service costing","تكاليف الخدمات"]]});
+
+axACC({id:"AC27",week:22,title:"FMA 6: الموازنات: من موازنة المبيعات إلى الموازنة النقدية والمرنة",
+goals:["ترتب الموازنات الوظيفية بالتسلسل الصحيح","تعد موازنة الإنتاج ومشتريات المواد","تعد موازنة نقدية بتوقيت التحصيل","تقارن الفعلي بموازنة مرنة لا ثابتة، وتعرف أنواع الموازنات"],
+story:`<p>قبل رمضان، تجلس الأسرة وتخطط: كم سنصرف على الطعام والملابس والعيد؟ وفي أي أسبوع سيدخل الراتب؟ وهل سنحتاج أن نؤجل شيئًا؟ هذه موازنة. والشركة تفعل الشيء نفسه بالأرقام: تبدأ بما تتوقع بيعه (لأنه غالبًا ما يحد النشاط)، ثم تبني عليه كل شيء.</p>`,
+body:axFLOW(["المبيعات (العامل المحدد غالبًا)","الإنتاج","استخدام المواد","مشتريات المواد","العمالة والتكاليف غير المباشرة","الموازنة النقدية","القوائم التقديرية (الموازنة الرئيسية)"])+
+axKEY("قانونان","<b>الإنتاج</b> = المبيعات + مخزون آخر المدة من المنتج − مخزون أوله.<br><b>مشتريات المواد</b> = استخدام المواد + مخزون آخر المدة من المواد − مخزون أوله.")+
+`<h4>الموازنة النقدية</h4><p>نقد فقط وفي شهر دخوله أو خروجه: المبيعات الآجلة تدخل في شهر التحصيل. <b>لا يدخل الإهلاك</b> لأنه ليس نقدًا.</p>
+<h4>الموازنة المرنة (Flexible)</h4><p>نعيد حساب الموازنة على مستوى النشاط <b>الفعلي</b> ثم نقارن. مقارنة الفعلي بموازنة ثابتة لنشاط مختلف تشبه مقارنة فاتورة مطعم لعشرة أشخاص بميزانية لخمسة.</p>
+<h4>أنواع وأساليب الموازنات</h4>`+axGRID([["تزايدية (Incremental)","موازنة السنة الماضية + نسبة. سهلة لكنها تُبقي الهدر."],["صفرية (Zero-based)","كل بند يبدأ من الصفر ويُبرَّر. أدق وأكثر جهدًا."],["مستمرة (Rolling)","تُضاف فترة جديدة كلما انتهت فترة."],["بالمشاركة أم مفروضة","المشاركة (من أسفل لأعلى) تحفّز لكنها قد تتضمن «تراخيًا» متعمدًا. المفروضة (من أعلى) أسرع لكنها تقل تحفيزًا."]]),
+worked:[["(أ) مبيعات يناير 20,000، فبراير 30,000، مارس 25,000. 40% نقدًا، و60% تُحصّل في الشهر التالي. كم المقبوض في مارس؟ (ب) الإنتاج المطلوب 1,100 وحدة، كل وحدة 3 كغ. مخزون المواد أول المدة 500 كغ وآخرها 700 كغ. كم كغ نشتري؟ (ج) موازنة 10,000 وحدة: متغير 6 للوحدة وثابت 20,000. الإنتاج الفعلي 12,000 والتكلفة الفعلية 95,000. ما الانحراف؟",
+[["(أ) المقبوضات","40% × 25,000 (مارس) + 60% × 30,000 (فبراير) = 10,000 + 18,000 = <b>28,000</b>."],["(ب) المشتريات","الاستخدام 1,100 × 3 = 3,300 + 700 − 500 = <b>3,500 كغ</b>."],["(ج) الموازنة المرنة","المرنة لـ 12,000 = 12,000 × 6 + 20,000 = 92,000. الفعلي 95,000 ← انحراف <b>3,000 غير ملائم</b>. لو قارنا بالثابتة (80,000) لظهر 15,000 غير ملائم، وهذا مضلل."]]]],
+traps:["الموازنة النقدية لا تحتوي الإهلاك ولا الديون المعدومة (لأنها لا تُحصّل أصلًا).","الموازنة المرنة تغيّر المتغير فقط، ويبقى الثابت كما هو.","العامل المحدد ليس دائمًا المبيعات: قد يكون المواد النادرة أو ساعات الآلات."],
+sum:["ابدأ بالعامل المحدد، ثم الإنتاج، ثم المواد.","النقدية: في شهر الحركة النقدية، دون الإهلاك.","قارن الفعلي بالموازنة المرنة."],
+qs:[["Budgeted sales 5,000 units; opening finished goods 600; required closing 800. Production budget:",["5,200","4,800","5,000","6,400"],0,"5,000 + 800 − 600."],
+["Which item would NOT appear in a cash budget?",["Payment to suppliers","Depreciation","Receipt from a share issue","Tax payment"],1,"ليس نقدًا."],
+["A budget prepared by starting from zero and justifying every cost is:",["incremental","zero-based","rolling","fixed"],1,"الموازنة الصفرية."],
+["Budget: 2,000 units, variable cost 5 per unit, fixed 8,000. Flexed budget cost for 2,400 units:",["20,000","18,000","21,600","12,000"],0,"2,400 × 5 + 8,000."],
+["Credit sales: 70% collected the month after sale, 30% two months after. Sales: April 10,000; May 12,000. Receipts in June:",["11,400","12,000","8,400","10,000"],0,"70% × 12,000 + 30% × 10,000 = 8,400 + 3,000."],
+["A disadvantage of participative budgeting is:",["low motivation","budgetary slack","no local knowledge","it is imposed"],1,"قد يضع المدير هدفًا سهلًا عمدًا."]],
+task:"أعدّ موازنة نقدية لأسرتك للأشهر الثلاثة القادمة (بأرقام تقريبية): الدخل المتوقع، والمصروفات، ورمضان والعيد. في أي شهر يظهر العجز؟ وماذا ستفعل مسبقًا؟",
+terms:[["budget","موازنة"],["principal budget factor","العامل المحدد للموازنة"],["functional budget","موازنة وظيفية"],["master budget","الموازنة الرئيسية"],["cash budget","الموازنة النقدية"],["flexible budget","الموازنة المرنة"],["zero-based budgeting","الموازنة الصفرية"],["rolling budget","الموازنة المستمرة"],["budgetary slack","التراخي في الموازنة"]]});
+
+axACC({id:"AC28",week:23,title:"FMA 7: الأساليب الإحصائية والتنبؤ: المتوسطات والقيمة المتوقعة والأرقام القياسية والانحدار",
+goals:["تحسب القيمة المتوقعة وتعرف حدودها","تستعمل الأرقام القياسية لإزالة أثر التضخم","تتنبأ بمعادلة الانحدار وتفسر معامل الارتباط والتحديد","تتنبأ بالسلاسل الزمنية مع الموسمية"],
+story:`<p>تاجر ملابس يعرف أن مبيعاته ترتفع قبل العيد وتنخفض في الصيف. ويعرف أيضًا أن الأسعار ارتفعت كثيرًا منذ سنوات، فزيادة مبيعاته بالدينار قد تكون مجرد تضخم لا نموًا حقيقيًا. الإحصاء يعطيه أدوات للتمييز بين الحقيقي والوهمي، وللتنبؤ بشكل أذكى من «التخمين».</p>`,
+body:axGRID([["القيمة المتوقعة (EV)","Σ (النتيجة × احتمالها). متوسط طويل الأجل لو تكرر القرار مرارًا. لا تناسب قرارًا لمرة واحدة ولا تقيس المخاطرة."],["الرقم القياسي (Index)","سعر السنة ÷ سعر سنة الأساس × 100. لإزالة التضخم: القيمة ÷ الرقم القياسي × 100."],["الانحدار الخطي","y = a + bx. a الجزء الثابت، b ميل الخط (المتغير لكل وحدة). يُحسب بالمربعات الصغرى."],["الارتباط r والتحديد r²","r بين −1 و+1: قوة العلاقة واتجاهها. r² = نسبة التغير في y التي يفسرها x."],["السلاسل الزمنية","الاتجاه العام + الموسمية + الدورية + العشوائية. النموذج الجمعي: التوقع = الاتجاه + الأثر الموسمي. الضربي: الاتجاه × المؤشر الموسمي."],["التشتت","المدى، والانحراف المعياري، ومعامل الاختلاف = الانحراف المعياري ÷ الوسط (للمقارنة بين مجموعتين)."]])+
+`<p><b>المتوسطات</b>: الوسط الحسابي (المجموع ÷ العدد)، والوسيط (القيمة الوسطى بعد الترتيب)، والمنوال (الأكثر تكرارًا). <b>التوزيع الطبيعي</b>: متماثل حول الوسط، ونحو 68% من القيم ضمن انحراف معياري واحد، ونحو 95% ضمن انحرافين.</p>`,
+worked:[["(أ) مشروع: ربح 50,000 باحتمال 0.3، أو 20,000 باحتمال 0.5، أو خسارة 10,000 باحتمال 0.2. ما القيمة المتوقعة؟ (ب) مبيعات 2026 = 500,000، والرقم القياسي للأسعار 125 (الأساس 2020 = 100). كم المبيعات بأسعار 2020؟ (ج) التكلفة = 12,000 + 3.5x، وr = 0.9. توقع التكلفة لـ 4,000 وحدة وفسّر. (د) اتجاه الربع الرابع 1,000 وحدة، والأثر الموسمي +150 (جمعي) أو 1.15 (ضربي).",
+[["(أ)","0.3 × 50,000 + 0.5 × 20,000 + 0.2 × (−10,000) = 15,000 + 10,000 − 2,000 = <b>23,000</b>."],["(ب)","500,000 ÷ 125 × 100 = <b>400,000</b>: الزيادة الحقيقية أقل مما تبدو."],["(ج)","12,000 + 3.5 × 4,000 = <b>26,000</b>. r² = 0.81: 81% من تغير التكلفة يفسره حجم الإنتاج، فالتوقع موثوق نسبيًا (داخل مدى البيانات)."],["(د)","جمعي: 1,000 + 150 = <b>1,150</b>. ضربي: 1,000 × 1.15 = <b>1,150</b>."]]]],
+traps:["الارتباط لا يعني السببية.","التنبؤ خارج مدى البيانات (Extrapolation) أقل موثوقية.","القيمة المتوقعة قد لا تكون نتيجة ممكنة فعلًا (23,000 ليست أحد الاحتمالات).","r² لا r هو «نسبة التفسير»."],
+sum:["EV = Σ نتيجة × احتمال.","القيمة الحقيقية = القيمة ÷ الرقم القياسي × 100.","y = a + bx، وr² نسبة التفسير."],
+qs:[["Outcomes 100 (p=0.6) and 400 (p=0.4). Expected value:",["250","220","500","160"],1,"60 + 160 = 220."],
+["Correlation coefficient 0.8. Coefficient of determination:",["0.8","0.64","0.89","1.6"],1,"0.8² = 0.64."],
+["Regression y = 500 + 2x. When x = 300, y =",["1,100","800","1,500","600"],0,"500 + 600."],
+["A price index rises from 100 to 120. Wages rose from 1,000 to 1,150. Real wages:",["increased","decreased","unchanged","cannot tell"],1,"1,150 ÷ 1.2 = 958 أقل من 1,000."],
+["In a multiplicative time series model, forecast =",["trend + seasonal variation","trend × seasonal index","trend − seasonal","seasonal ÷ trend"],1,"النموذج الضربي."],
+["Data: 3, 5, 5, 8, 9. The median is:",["5","6","8","5.5"],0,"القيمة الوسطى بعد الترتيب."]],
+task:"خذ أسعار 5 سلع أساسية في السوق (خبز، زيت، سكر، أرز، لحم) قبل سنة واليوم. احسب رقمًا قياسيًا بسيطًا لكل سلعة، ثم متوسطها. كم «تضخم أسرتك» الحقيقي؟",
+terms:[["expected value","القيمة المتوقعة"],["index number","الرقم القياسي"],["linear regression","الانحدار الخطي"],["correlation","الارتباط"],["coefficient of determination","معامل التحديد"],["time series","السلاسل الزمنية"],["seasonal variation","التغير الموسمي"],["standard deviation","الانحراف المعياري"],["coefficient of variation","معامل الاختلاف"],["normal distribution","التوزيع الطبيعي"]]});
+
+axACC({id:"AC29",week:24,min:45,title:"FMA 8: التكاليف المعيارية وانحرافات المواد والعمالة والتكاليف المتغيرة",
+goals:["تعرف أنواع المعايير الأربعة","تحسب انحرافات السعر والكمية للمواد، والمعدل والكفاءة للعمالة","تحسب انحرافي الإنفاق والكفاءة للتكاليف المتغيرة غير المباشرة","تفسر سبب كل انحراف ومن المسؤول عنه"],
+story:`<p>وصفة الكعك تقول: 2 كغ دقيق بسعر 5 للكغ لكل صينية. هذا <b>المعيار</b>. في الحقيقة اشتريت الدقيق بـ 4.8 (وفرت في السعر)، لكن الطباخ الجديد استعمل 2.1 كغ (أسرف في الكمية). الفرق الكلي صغير، لكن خلفه قصتان مختلفتان ومسؤولان مختلفان: المشتريات والإنتاج. <b>تحليل الانحرافات</b> يفصل القصتين.</p>`,
+body:`<h4>أنواع المعايير</h4><ul><li><b>المثالي (Ideal)</b>: بلا أي هدر. يُحبط العمال.</li><li><b>الممكن (Attainable)</b>: صعب لكن قابل للتحقيق بجهد. الأكثر تحفيزًا.</li><li><b>الجاري (Current)</b>: الظروف الحالية كما هي.</li><li><b>الأساسي (Basic)</b>: لا يتغير لسنوات، لقياس الاتجاه.</li></ul>`+
+axKEY("الطريقة الموحدة لكل انحراف","<b>السعر/المعدل/الإنفاق</b> = (السعر المعياري − السعر الفعلي) × الكمية الفعلية.<br><b>الكمية/الكفاءة</b> = (الكمية المعيارية للإنتاج الفعلي − الكمية الفعلية) × السعر المعياري.<br>الموجب = ملائم (F)، والسالب = غير ملائم (A).")+
+`<p class="small">حيلة: قارن دائمًا «ما كان يجب» مع «ما حدث». إذا كان ما حدث أكثر تكلفة فهو غير ملائم.</p>`,
+worked:[["المعيار للوحدة: مواد 2 كغ × 5 = 10؛ عمالة 3 ساعات × 8 = 24؛ تكاليف متغيرة 3 ساعات × 2 = 6. أُنتج 1,000 وحدة. الفعلي: 2,100 كغ بتكلفة 10,080؛ 3,100 ساعة بأجر 25,420؛ تكاليف متغيرة 6,500.",
+[["المواد","السعر الفعلي = 10,080 ÷ 2,100 = 4.8.<br>السعر: (5 − 4.8) × 2,100 = <b>420 F</b>.<br>الكمية: (2,000 − 2,100) × 5 = <b>500 A</b>.<br>المجموع 80 A (المعياري 10,000 والفعلي 10,080 ✔)."],
+["العمالة","المعدل الفعلي = 25,420 ÷ 3,100 = 8.2.<br>المعدل: (8 − 8.2) × 3,100 = <b>620 A</b>.<br>الكفاءة: (3,000 − 3,100) × 8 = <b>800 A</b>.<br>المجموع 1,420 A ✔."],
+["التكاليف المتغيرة غير المباشرة","الإنفاق: 3,100 × 2 − 6,500 = <b>300 A</b>.<br>الكفاءة: (3,000 − 3,100) × 2 = <b>200 A</b> (تتبع كفاءة العمالة دائمًا)."],
+["التفسير","ربما اشترينا دقيقًا أرخص وأقل جودة (سعر ملائم) فزاد الهدر (كمية غير ملائمة). ربما وظفنا عمالًا أعلى أجرًا. الانحرافات <b>مترابطة</b>: لا تحكم على مدير المشتريات قبل النظر للإنتاج."]]]],
+traps:["الكمية المعيارية تُحسب للإنتاج <b>الفعلي</b> (1,000 × 2)، لا للإنتاج المخطط.","انحراف السعر على الكمية المشتراة أو المستعملة؟ اقرأ السؤال: إذا قُيّم المخزون بالمعيار فعلى المشتراة.","وقت التعطل المدفوع: انحراف غير ملائم منفصل = ساعات التعطل × المعدل المعياري.","انحراف الكفاءة للتكاليف المتغيرة له الاتجاه نفسه دائمًا كانحراف كفاءة العمالة."],
+sum:["سعر = (م − ف) × الكمية الفعلية.","كمية = (المعيارية للإنتاج الفعلي − الفعلية) × السعر المعياري.","الانحرافات مترابطة؛ فسّرها معًا."],
+qs:[["Standard price 4 per kg; 5,000 kg bought for 21,000. Material price variance:",["1,000 A","1,000 F","21,000 A","4,000 F"],0,"5,000 × 4 = 20,000 − 21,000 = 1,000 A."],
+["Standard 3 kg per unit at 6; output 800 units; actual usage 2,500 kg. Usage variance:",["600 A","600 F","100 A","2,400 A"],0,"(2,400 − 2,500) × 6 = 600 A."],
+["4,000 hours paid at 9.50; standard rate 10. Labour rate variance:",["2,000 F","2,000 A","4,000 F","500 F"],0,"(10 − 9.5) × 4,000."],
+["Which standard is most likely to motivate employees?",["Ideal","Attainable","Basic","Historical"],1,"الممكن بجهد."],
+["Buying cheaper, lower quality material is most likely to cause:",["favourable price, adverse usage","adverse price, favourable usage","favourable price and usage","no variances"],0,"الترابط بين الانحرافات."],
+["Standard hours for actual output 1,800; actual hours 2,000; variable overhead rate 3 per hour. Variable overhead efficiency variance:",["600 A","600 F","200 A","6,000 A"],0,"(1,800 − 2,000) × 3."]],
+task:"اكتب «معيارًا» لمهمة تكررها في عملك (مثلًا: تحديث بيانات مساهم = 6 دقائق). سجّل الوقت الفعلي لعشر مرات هذا الأسبوع، واحسب انحراف الكفاءة. ما السبب؟",
+terms:[["standard cost","التكلفة المعيارية"],["variance","انحراف"],["favourable (F)","ملائم"],["adverse (A)","غير ملائم"],["material price variance","انحراف سعر المواد"],["material usage variance","انحراف كمية المواد"],["labour rate variance","انحراف معدل الأجر"],["labour efficiency variance","انحراف كفاءة العمل"],["idle time variance","انحراف وقت التعطل"],["attainable standard","المعيار الممكن"]]});
+
+axACC({id:"AC30",week:25,title:"FMA 9: انحرافات المبيعات والتكاليف الثابتة وقائمة تسوية الربح",
+goals:["تحسب انحرافي سعر البيع وحجم المبيعات","تحسب انحرافات التكاليف الثابتة: الإنفاق والحجم (والطاقة والكفاءة)","تعد قائمة تسوية من الربح المخطط إلى الفعلي (Operating statement)"],
+story:`<p>في الدرس السابق شرحنا قصة التكاليف. لكن الربح يتأثر أيضًا بالمبيعات: هل بعنا بسعر أعلى؟ هل بعنا عددًا أقل؟ وبالتكاليف الثابتة: هل صرفنا على الإيجار والرواتب أكثر من الخطة؟ قائمة التسوية مثل <b>كشف حساب يشرح لماذا لم يصل راتبك المتوقع</b>: يبدأ بالرقم المخطط، ويضيف ويطرح كل سبب، حتى يصل للرقم الفعلي.</p>`,
+body:axKEY("القوانين","<b>سعر البيع</b> = (السعر الفعلي − المعياري) × الوحدات المباعة فعلًا.<br><b>حجم المبيعات</b> = (المباع فعلًا − المخطط) × الربح المعياري للوحدة (أو المساهمة المعيارية في الحدية).<br><b>إنفاق الثابتة</b> = الموازنة − الفعلي.<br><b>حجم الثابتة</b> (في الاستيعابية فقط) = (الإنتاج الفعلي − المخطط) × معدل التحميل للوحدة، وينقسم إلى: <b>الطاقة</b> = (الساعات الفعلية − المخططة) × المعدل للساعة، و<b>الكفاءة</b> = (الساعات المعيارية − الفعلية) × المعدل للساعة.")+
+`<p>في التكلفة <b>الحدية</b> لا يوجد انحراف حجم للثابتة: فقط انحراف إنفاق، ويُحسب حجم المبيعات بالمساهمة.</p>`,
+worked:[["بيانات الدرس السابق مع: التكلفة المعيارية للوحدة 50 (مواد 10، عمالة 24، متغيرة 6، ثابتة 10 = ساعتان × 5). السعر المعياري 70، فالربح المعياري 20. الموازنة: 1,100 وحدة، والثابتة 11,000. الفعلي: إنتاج وبيع 1,000 وحدة بسعر 72؛ الثابتة 11,500؛ الساعات (للثابتة على أساس ساعتين للوحدة) 2,100.",
+[["المبيعات","الربح المخطط = 1,100 × 20 = 22,000.<br>حجم المبيعات: (1,000 − 1,100) × 20 = <b>2,000 A</b>.<br>السعر: (72 − 70) × 1,000 = <b>2,000 F</b>."],
+["الثابتة","الإنفاق: 11,000 − 11,500 = <b>500 A</b>.<br>الحجم: (1,000 − 1,100) × 10 = <b>1,000 A</b>، منه الطاقة (2,100 − 2,200) × 5 = 500 A، والكفاءة (2,000 − 2,100) × 5 = 500 A."],
+["قائمة التسوية",axFS([["","الربح المخطط",22000],["","انحراف حجم المبيعات",-2000],["t","الربح المعياري للمبيعات الفعلية",20000],["","انحراف سعر البيع","2,000 F"],["","المواد: سعر 420 F، كمية 500 A","80 A"],["","العمالة: معدل 620 A، كفاءة 800 A","1,420 A"],["","المتغيرة: إنفاق 300 A، كفاءة 200 A","500 A"],["","الثابتة: إنفاق 500 A، حجم 1,000 A","1,500 A"],["tt","الربح الفعلي","18,500"]])],
+["تحقق من الأرقام الفعلية","الإيراد 72,000 − (10,080 + 25,420 + 6,500 + 11,500) = 72,000 − 53,500 = <b>18,500</b> ✔"]],"الربح الفعلي <b>18,500</b> مقابل المخطط 22,000."]],
+traps:["انحراف حجم المبيعات يُقيّم بالربح المعياري (استيعابية) أو المساهمة المعيارية (حدية)، لا بسعر البيع.","انحراف حجم الثابتة غير موجود في الحدية.","تحقق دائمًا: مجموع الانحرافات = الفعلي − المخطط."],
+sum:["سعر البيع × المباع فعلًا؛ الحجم × الربح المعياري.","الثابتة: إنفاق وحجم (طاقة + كفاءة).","قائمة التسوية: من المخطط إلى الفعلي سببًا سببًا."],
+qs:[["Budgeted sales 2,000 units; actual 2,200; standard profit 8 per unit. Sales volume variance (absorption):",["1,600 F","1,600 A","17,600 F","800 F"],0,"200 × 8 ملائم."],
+["Actual selling price 48, standard 50, units sold 3,000. Sales price variance:",["6,000 A","6,000 F","3,000 A","150,000 A"],0,"(48 − 50) × 3,000."],
+["Budgeted fixed overhead 40,000; actual 43,000. Expenditure variance:",["3,000 A","3,000 F","43,000 A","0"],0,"الفعلي أكثر."],
+["Under marginal costing, which fixed overhead variance exists?",["Volume","Capacity","Expenditure","Efficiency"],2,"الإنفاق فقط."],
+["Fixed OAR 6 per unit; budgeted output 5,000; actual output 5,400. Fixed overhead volume variance:",["2,400 F","2,400 A","400 F","32,400 F"],0,"400 × 6 ملائم (حمّلنا أكثر)."],
+["The operating statement starts with:",["actual profit","budgeted profit","standard cost","sales revenue"],1,"من المخطط إلى الفعلي."]],
+task:"اكتب قائمة تسوية لشهر من مصروف أسرتك: الموازنة مقابل الفعلي، مع «انحراف سعر» (الأسعار ارتفعت) و«انحراف كمية» (اشترينا أكثر). أيهما أثّر أكثر؟",
+terms:[["sales price variance","انحراف سعر البيع"],["sales volume variance","انحراف حجم المبيعات"],["fixed overhead expenditure variance","انحراف إنفاق التكاليف الثابتة"],["fixed overhead volume variance","انحراف حجم التكاليف الثابتة"],["capacity variance","انحراف الطاقة"],["operating statement","قائمة تسوية الربح"],["standard profit","الربح المعياري"]]});
+
+axACC({id:"AC31",week:26,title:"FMA 10: تقييم المشاريع الاستثمارية: فترة الاسترداد وصافي القيمة الحالية ومعدل العائد الداخلي",
+goals:["تحسب فترة الاسترداد العادية والمخصومة","تفهم القيمة الزمنية للنقود وتستعمل جداول الخصم والدفعات","تحسب صافي القيمة الحالية NPV وتقرر","تقدّر معدل العائد الداخلي IRR بالاستكمال"],
+story:`<p>لو خُيّرت بين 1,000 دينار اليوم أو 1,000 بعد خمس سنوات، ستأخذها اليوم: تستطيع استثمارها في مضاربة أو مشاركة تربح منها، والأسعار ترتفع، والمستقبل غير مضمون. لذلك الدينار المستقبلي «أخف وزنًا». <b>الخصم</b> يحوّل كل الدنانير المستقبلية إلى «دنانير اليوم» لنقارن بعدل.</p><p>ملاحظة مهمة لك: معدل الخصم هنا هو <b>تكلفة الفرصة البديلة</b> (العائد المطلوب على رأس المال)، أي ما كان يمكن أن تربحه من استثمار مشروع آخر بالمخاطر نفسها، لا فائدة ربوية. لذلك تستعمله المصارف الإسلامية أيضًا في تقييم المشاريع.</p>`,
+body:axKEY("القوانين","<b>معامل الخصم</b> = 1 ÷ (1 + r)<sup>n</sup>.<br><b>معامل الدفعات المتساوية (Annuity)</b> لـ n سنوات = مجموع معاملات الخصم (من الجدول).<br><b>الدفعة الدائمة (Perpetuity)</b> = التدفق السنوي ÷ r.<br><b>NPV</b> = القيمة الحالية للتدفقات الداخلة − الاستثمار. موجب ← اقبل.<br><b>IRR</b> = المعدل الذي يجعل NPV = صفر ≈ L + [NPV<sub>L</sub> ÷ (NPV<sub>L</sub> − NPV<sub>H</sub>)] × (H − L).")+
+axGRID([["فترة الاسترداد (Payback)","كم سنة حتى نسترد الاستثمار؟ بسيطة وتركز على السيولة، لكنها تتجاهل ما بعدها والقيمة الزمنية."],["NPV","الأفضل نظريًا: يقيس الزيادة في ثروة الملاك بدنانير اليوم."],["IRR","نسبة سهلة الفهم: إذا كانت أعلى من تكلفة رأس المال ← اقبل. قد تعطي نتائج متعددة أو مضللة عند المفاضلة."]]),
+worked:[["مشروع آلة: الاستثمار 100,000، يدرّ 30,000 سنويًا لخمس سنوات. تكلفة رأس المال 10%. معامل الدفعات 5 سنوات: عند 10% = 3.791، وعند 15% = 3.352. احسب الاسترداد وNPV وIRR.",
+[["الاسترداد","100,000 ÷ 30,000 = <b>3.33 سنة</b> (3 سنوات و4 أشهر)."],["NPV عند 10%","30,000 × 3.791 = 113,730 − 100,000 = <b>+13,730</b> ← اقبل."],["NPV عند 15%","30,000 × 3.352 = 100,560 − 100,000 = <b>+560</b>."],["IRR","10% + [13,730 ÷ (13,730 − 560)] × 5% = 10% + 5.21% ≈ <b>15.2%</b>. أعلى من 10% ← اقبل."]],"استرداد 3.33 سنة، NPV <b>13,730</b>، IRR ≈ <b>15.2%</b>."],
+["قيمة حالية لدفعة دائمة: عقار مؤجر يدر 12,000 سنويًا إلى الأبد، والعائد المطلوب 8%.",[["القانون","12,000 ÷ 0.08 = <b>150,000</b>: أقصى ما يُدفع اليوم ثمنًا له."]]]],
+traps:["التدفق في «السنة 0» (اليوم) معامله 1، لا يُخصم.","الإهلاك ليس تدفقًا نقديًا: لا يدخل حساب NPV.","التكاليف الغارقة (Sunk costs)، مثل دراسة جدوى دُفعت سابقًا، لا تدخل القرار.","في الاستكمال، إذا كان NPV<sub>H</sub> سالبًا، فالطرح يصبح جمعًا."],
+sum:["الدينار اليوم أثقل من الدينار غدًا.","NPV موجب ← اقبل.","IRR > تكلفة رأس المال ← اقبل."],
+qs:[["Discount factor for year 2 at 10% is approximately:",["0.909","0.826","0.751","1.21"],1,"1 ÷ 1.1² = 0.826."],
+["Investment 50,000; inflows 20,000 per year for 3 years; 3-year annuity factor at 12% = 2.402. NPV:",["−1,960","10,000","−2,040","48,040"],0,"20,000 × 2.402 = 48,040 − 50,000."],
+["NPV at 10% is 5,000 and at 20% is −3,000. IRR approximately:",["15%","16.25%","13.75%","12%"],1,"10 + 5,000 ÷ 8,000 × 10 = 16.25%."],
+["Investment 60,000; inflows 15,000, 20,000, 25,000, 30,000. Payback period:",["3 years","2.6 years","3.5 years","4 years"],0,"15 + 20 + 25 = 60 بعد 3 سنوات."],
+["Which item is relevant to an investment appraisal?",["Depreciation","Sunk market research cost","Incremental cash inflows","Allocated head office overheads that do not change"],2,"التدفقات الإضافية فقط."],
+["A perpetuity of 5,000 per year at 10% has a present value of:",["50,000","5,500","500","45,455"],0,"5,000 ÷ 0.1."]],
+task:"افترض أنك ستفتح مشروعًا صغيرًا (محل أو خدمة). ضع تكلفة البدء وتدفقات 4 سنوات تقديرية، واحسب الاسترداد وNPV عند 12% (المعاملات: 0.893، 0.797، 0.712، 0.636). هل تقبله؟",
+terms:[["time value of money","القيمة الزمنية للنقود"],["discount factor","معامل الخصم"],["annuity","دفعات متساوية"],["perpetuity","دفعة دائمة"],["net present value (NPV)","صافي القيمة الحالية"],["internal rate of return (IRR)","معدل العائد الداخلي"],["payback period","فترة الاسترداد"],["cost of capital","تكلفة رأس المال"],["sunk cost","تكلفة غارقة"],["relevant cash flow","تدفق نقدي ملائم"]]});
+
+axACC({id:"AC32",week:27,title:"FMA 11: قياس الأداء: ROI والدخل المتبقي والمؤشرات غير المالية وبطاقة الأداء المتوازن",
+goals:["تحسب العائد على الاستثمار ROI والدخل المتبقي RI","تشرح لماذا قد يرفض مدير مشروعًا مفيدًا للشركة (تعارض الأهداف)","تختار مؤشرات غير مالية مناسبة","تشرح بطاقة الأداء المتوازن والكفاءة الاقتصادية الثلاثية للقطاع العام"],
+story:`<p>مدير فرع يحقق عائدًا 15% على أصول فرعه، ومكافأته مربوطة بهذه النسبة. جاءه مشروع يربح 13%، والشركة كلها تكتفي بـ 12%. المشروع جيد للشركة، لكنه سيخفض متوسط الفرع إلى أقل من 15%، فيرفضه المدير ليحمي مكافأته. هذه مشكلة حقيقية في المصارف والشركات، والمحاسبة الإدارية تعالجها بمقياس آخر: <b>الدخل المتبقي</b>.</p>`,
+body:axKEY("القوانين","<b>ROI</b> = الربح التشغيلي ÷ الاستثمار (صافي الأصول) × 100.<br><b>RI</b> = الربح التشغيلي − (الاستثمار × تكلفة رأس المال).")+
+`<h4>بطاقة الأداء المتوازن (Balanced scorecard) لـ Kaplan وNorton</h4>`+axGRID([["المالي","كيف يرانا المساهمون؟ ROI، نمو الإيرادات."],["العملاء","كيف يرانا العملاء؟ رضاهم، الشكاوى، الحصة السوقية."],["العمليات الداخلية","في أي شيء يجب أن نتفوق؟ زمن المعاملة، نسبة الأخطاء."],["التعلم والنمو","هل نستمر في التحسن؟ ساعات التدريب، المنتجات الجديدة."]])+
+`<p><b>مؤشرات غير مالية لمصرف</b>: زمن انتظار العميل، نسبة المعاملات الرقمية، عدد الشكاوى، دوران الموظفين، نسبة الحسابات المكتملة بيانات «اعرف عميلك».</p>
+<p><b>القطاع العام والمنظمات غير الربحية</b>: «القيمة مقابل المال» بثلاثة أبعاد: <b>الاقتصاد</b> (شراء الموارد بأقل تكلفة لجودة معينة)، <b>الكفاءة</b> (أكبر مخرجات من الموارد)، <b>الفعالية</b> (تحقيق الأهداف).</p>`,
+worked:[["قطاع: ربح 120,000، استثمار 800,000، تكلفة رأس المال 12%. مشروع جديد: استثمار 200,000 وربح 26,000. هل يقبله المدير؟ وهل يجب أن يقبله؟",
+[["الوضع الحالي","ROI = 120,000 ÷ 800,000 = <b>15%</b>. RI = 120,000 − 96,000 = <b>24,000</b>."],["المشروع وحده","ROI = 26,000 ÷ 200,000 = 13% (أعلى من 12%). RI = 26,000 − 24,000 = <b>+2,000</b>."],["بعد القبول","ROI = 146,000 ÷ 1,000,000 = <b>14.6%</b> (ينخفض!). RI = 146,000 − 120,000 = <b>26,000</b> (يرتفع)."],["القرار","مدير يُقيّم بـ ROI سيرفض (تعارض الأهداف). مدير يُقيّم بـ RI سيقبل، وهذا ما تريده الشركة."]],"المشروع مفيد للشركة. RI يحقق <b>توافق الأهداف</b> أفضل من ROI."]],
+traps:["ROI نسبة تشجع رفض مشاريع ربحيتها بين تكلفة رأس المال ومتوسط القطاع.","RI مبلغ مطلق، فلا يصلح لمقارنة أقسام مختلفة الحجم.","الكفاءة ≠ الفعالية: الأولى «افعل الشيء بأقل موارد»، والثانية «افعل الشيء الصحيح»."],
+sum:["ROI = ربح ÷ استثمار؛ RI = ربح − (استثمار × تكلفة رأس المال).","بطاقة الأداء المتوازن: مالي، عملاء، عمليات، تعلم.","القطاع العام: اقتصاد، كفاءة، فعالية."],
+qs:[["Profit 90,000; investment 600,000; cost of capital 10%. Residual income:",["30,000","60,000","15%","9,000"],0,"90,000 − 60,000."],
+["Using the previous data, ROI is:",["10%","15%","6.7%","25%"],1,"90,000 ÷ 600,000."],
+["Which perspective of the balanced scorecard includes 'staff training hours'?",["Financial","Customer","Internal business process","Learning and growth"],3,"التعلم والنمو."],
+["Achieving the organisation's objectives is:",["economy","efficiency","effectiveness","equity"],2,"الفعالية."],
+["A disadvantage of ROI as a divisional measure is that it may:",["encourage rejection of projects that would increase group wealth","be expressed as a percentage","be easy to calculate","compare divisions of different sizes"],0,"تعارض الأهداف."],
+["Which is a non-financial performance indicator for a bank branch?",["Net profit","Average customer waiting time","ROCE","Cost per transaction"],1,"مؤشر غير مالي للعميل."]],
+task:"صمّم بطاقة أداء متوازن لقسم سجل المساهمين: مؤشران في كل منظور من الأربعة، مع هدف رقمي لكل مؤشر. أرسلها لي لنراجعها معًا، وقد تصلح لعرضها على مديرك.",
+terms:[["return on investment (ROI)","العائد على الاستثمار"],["residual income (RI)","الدخل المتبقي"],["goal congruence","توافق الأهداف"],["balanced scorecard","بطاقة الأداء المتوازن"],["non-financial performance indicator","مؤشر أداء غير مالي"],["value for money","القيمة مقابل المال"],["economy","الاقتصاد"],["efficiency","الكفاءة"],["effectiveness","الفعالية"]]});
+
+axACC({id:"AC33",week:28,title:"FMA 12: خطة امتحان FMA وأصعب الأسئلة المختلطة",
+goals:["تعرف شكل امتحان FMA وتوزّع وقتك","تتجنب أكثر 6 أخطاء شيوعًا","تحل أسئلة مختلطة من كل المنهج"],
+story:`<p>FMA أقل نظرية وأكثر حسابًا من FFA. أكثر ما يضيع الدرجات ليس صعوبة القوانين، بل خطأ صغير: استعمال الإنتاج المخطط بدل الفعلي، أو الأعلى حسب التكلفة بدل النشاط. هذه الأخطاء تُعالج بالتدريب، لا بالذكاء.</p>`,
+body:`<h4>شكل الامتحان (تحقق من صفحة ACCA قبل الحجز)</h4><table><tr><th>القسم</th><th>المحتوى</th><th>الدرجة</th></tr><tr><td>A</td><td>35 سؤالًا موضوعيًا × درجتان</td><td>70</td></tr><tr><td>B</td><td>3 أسئلة متعددة المهام × 10 درجات (غالبًا: الموازنات، التكاليف المعيارية، قياس الأداء)</td><td>30</td></tr></table><p>ساعتان، والنجاح من 50%.</p>
+<h4>الأخطاء الستة الأكثر شيوعًا</h4><ol><li>الأعلى والأدنى حسب التكلفة لا النشاط.</li><li>الكمية المعيارية للإنتاج المخطط بدل الفعلي.</li><li>نسيان أن الهالك العادي لا يتحمل تكلفة.</li><li>إدخال الإهلاك في الموازنة النقدية أو في NPV.</li><li>عكس F وA: اسأل «هل صرفنا أكثر من اللازم؟».</li><li>معدل التحميل بالأرقام الفعلية بدل المقدرة.</li></ol>`,
+worked:[["سؤال مختلط: معدل التحميل 12 لكل ساعة مبني على 10,000 ساعة مقدرة. الفعلي 10,500 ساعة وتكاليف 123,000. وفي الحدية: المخزون زاد 400 وحدة، وكل وحدة تحتاج ساعتين. ما التحميل بالزيادة/النقص؟ وما الفرق بين ربح الاستيعابية والحدية؟",
+[["التحميل","المحمّل = 12 × 10,500 = 126,000. الفعلي 123,000. <b>بالزيادة 3,000</b>."],["الفرق في الربح","التكلفة الثابتة للوحدة = 2 × 12 = 24. 400 × 24 = <b>9,600</b>، والاستيعابية أعلى لأن المخزون زاد."]]]],
+traps:["في القسم B، كل خانة مستقلة: لا تترك خانة لأنك أخطأت في سابقتها.","المصطلحات الإنجليزية: favourable/adverse، absorbed/under-absorbed. احفظ البطاقات.","تدرب على الآلة الحاسبة العلمية نفسها التي ستأخذها للامتحان."],
+sum:["ساعتان: 35 سؤالًا + 3 × 10.","ستة أخطاء شائعة احفظها.","امتحانان تجريبيان كاملان قبل الموعد."],
+qs:[["High-low: activity 4,000 cost 30,000; activity 7,000 cost 39,000; activity 6,000 cost 41,000 (includes a one-off 5,000). Variable cost per unit:",["3","2.75","5.5","3.67"],0,"نستعمل 7,000 و4,000: 9,000 ÷ 3,000 = 3."],
+["EOQ when D = 20,000, Co = 50, Ch = 5:",["632","447","1,000","2,000"],0,"√(2×50×20,000÷5) = √400,000."],
+["Process: input 5,000 units, normal loss 4%, output 4,900. This is:",["abnormal loss 100","abnormal gain 100","normal loss only","abnormal loss 200"],1,"المتوقع 4,800، والفعلي 4,900."],
+["Flexed budget variable cost 4 per unit; fixed 10,000. Actual output 3,000; actual total cost 23,500. Total cost variance:",["1,500 A","1,500 F","500 A","2,000 F"],0,"المرن 22,000؛ الفعلي 23,500."],
+["Labour: standard 2 hours per unit at 15; output 500 units; 1,050 hours worked costing 15,225. Labour efficiency variance:",["750 A","750 F","525 A","225 A"],0,"(1,000 − 1,050) × 15."],
+["Investment 80,000, annual inflow 25,000 for 4 years; 4-year annuity factor at 10% = 3.170. Decision:",["Accept: NPV −750","Reject: NPV −750","Accept: NPV +5,000","Reject: NPV +20,000"],1,"25,000 × 3.170 = 79,250؛ NPV = −750 ← ارفض."],
+["Division profit 50,000; assets 400,000; cost of capital 15%. Residual income:",["−10,000","10,000","12.5%","60,000"],0,"50,000 − 60,000."]],
+task:"أنجز امتحانًا تجريبيًا كاملًا لـ FMA بالتوقيت. صنّف أخطاءك على الأخطاء الستة أعلاه وأرسلها لي، لنبني أسبوع المراجعة الأخير عليها.",
+terms:[["exam technique","مهارات الامتحان"],["multi-task question","سؤال متعدد المهام"],["scientific calculator","آلة حاسبة علمية"]]});
+
+axACC({id:"AC34",week:31,min:45,title:"FiP: الأخلاقيات المهنية للمحاسب: المبادئ الخمسة والتهديدات والضمانات",
+goals:["تحفظ المبادئ الأساسية الخمسة في ميثاق ACCA وتطبقها","تميّز التهديدات الخمسة للأخلاقيات","تختار الضمانة المناسبة لكل تهديد","تربط ذلك بعملك في الامتثال ومكافحة غسل الأموال"],
+story:`<p>أعرافنا الإسلامية سبقت المواثيق: «إن الله يأمركم أن تؤدوا الأمانات إلى أهلها». المحاسب أمين على أرقام يثق بها المساهم والمودع والدولة. ميثاق ACCA يحوّل هذه الأمانة إلى مبادئ واضحة، وهي جزء أساسي من وحدة <b>Foundations in Professionalism</b> التي ستنجزها هذا الأسبوع.</p>`,
+body:`<h4>المبادئ الأساسية الخمسة</h4><table><tr><th>المبدأ</th><th>معناه</th><th>مثال</th></tr>
+<tr><td><b>النزاهة (Integrity)</b></td><td>الصدق والاستقامة في كل العلاقات المهنية</td><td>لا توقّع على تقرير تعرف أنه مضلل.</td></tr>
+<tr><td><b>الموضوعية (Objectivity)</b></td><td>لا تحيز ولا تضارب مصالح ولا تأثير غير مستحق</td><td>لا تراجع ملف شركة يملك قريبك فيها حصة.</td></tr>
+<tr><td><b>الكفاءة المهنية والعناية الواجبة</b></td><td>المعرفة المحدثة والعمل بإتقان</td><td>لا تقبل مهمة في معايير لا تعرفها دون تعلّم أو استشارة.</td></tr>
+<tr><td><b>السرية (Confidentiality)</b></td><td>لا تفشِ معلومات العمل ولا تستعملها لمصلحتك، إلا بإذن أو واجب قانوني أو مهني</td><td>بيانات المساهمين لا تخرج من المصرف. لكن الإبلاغ عن معاملة مشبوهة لوحدة المعلومات المالية واجب قانوني، لا خرق للسرية.</td></tr>
+<tr><td><b>السلوك المهني (Professional behaviour)</b></td><td>الالتزام بالقوانين وتجنب ما يسيء للمهنة</td><td>لا تبالغ في مؤهلاتك في سيرتك الذاتية.</td></tr></table>
+<h4>التهديدات الخمسة</h4>`+axGRID([["المصلحة الذاتية (Self-interest)","لك مصلحة مالية أو شخصية: أسهم، قرض، مكافأة مرتبطة بالنتيجة."],["المراجعة الذاتية (Self-review)","تراجع عملًا أنت من أعدّه."],["الدفاع (Advocacy)","تدافع عن موقف العميل حتى تفقد موضوعيتك."],["الألفة (Familiarity)","علاقة طويلة أو قرابة تجعلك متساهلًا."],["الترهيب (Intimidation)","تهديد بالفصل أو بالضغط لتغيير رأيك."]])+
+`<p><b>الضمانات</b>: الإفصاح عن المصلحة، تدوير الموظفين، مراجعة من زميل مستقل، الانسحاب من المهمة، استشارة إدارة الامتثال أو هيئة ACCA، وفي الحالات القصوى الاستقالة.</p>
+<h4>إطار حل المعضلة</h4>`+axFLOW(["ما الحقائق؟","من الأطراف المتأثرة؟","أي مبدأ مهدد؟","ما الإجراءات الداخلية؟","ما البدائل؟","قرر ووثّق"]),
+worked:[["معضلة: مديرك يطلب منك تأجيل تسجيل مخصص لقضية «راجحة الخسارة» إلى الشهر القادم، حتى تظهر أرباح السنة أفضل قبل الجمعية العمومية، ويلمّح أن تقييمك السنوي مرتبط بتعاونك.",
+[["المبادئ المهددة","<b>النزاهة</b> (قوائم مضللة)، و<b>الكفاءة المهنية</b> (IAS 37 يوجب المخصص)، و<b>الموضوعية</b>."],["التهديدات","<b>الترهيب</b> (التقييم السنوي)، و<b>المصلحة الذاتية</b>."],["التصرف الصحيح","1. اشرح للمدير متطلب IAS 37 كتابيًا بهدوء. 2. إن أصر، صعّد للجنة المراجعة أو إدارة الامتثال حسب سياسة المصرف. 3. وثّق كل شيء. 4. لا تسجل القيد المخالف. 5. استشر خط الأخلاقيات في ACCA إن احتجت."]]]],
+traps:["الإبلاغ عن الاشتباه في غسل الأموال واجب قانوني يتقدم على السرية، وتحذير العميل (Tipping off) جريمة.","التهديد ليس مخالفة بحد ذاته؛ المخالفة ألا تتخذ ضمانة.","الهدية الصغيرة المقبولة عرفًا تختلف عن هدية تؤثر في القرار: المعيار «ماذا سيظن طرف ثالث عاقل ومطّلع؟»."],
+sum:["نزاهة، موضوعية، كفاءة وعناية، سرية، سلوك مهني.","مصلحة ذاتية، مراجعة ذاتية، دفاع، ألفة، ترهيب.","حدد المبدأ والتهديد، ثم الضمانة، ثم وثّق."],
+qs:[["An accountant reviewing a report she prepared herself faces which threat?",["Advocacy","Self-review","Familiarity","Intimidation"],1,"تراجع عملها."],
+["Disclosing client information to the financial intelligence unit when money laundering is suspected:",["breaches confidentiality","is required by law and is not a breach","requires client permission","is optional"],1,"واجب قانوني."],
+["Owning shares in a client company creates a:",["self-interest threat","self-review threat","advocacy threat","familiarity threat"],0,"مصلحة مالية."],
+["Which is NOT one of the ACCA fundamental principles?",["Integrity","Objectivity","Profitability","Confidentiality"],2,"الربحية ليست مبدأ أخلاقيًا."],
+["A long association with the same client mainly creates a:",["familiarity threat","advocacy threat","self-review threat","self-interest threat"],0,"الألفة."],
+["The most appropriate safeguard when a senior manager pressures you to misstate results is to:",["comply and document","escalate through internal procedures and document","resign immediately in all cases","inform the press"],1,"التصعيد الداخلي والتوثيق أولًا."]],
+task:"اكتب معضلة أخلاقية واقعية مرّت بك أو بزميل في العمل (دون أسماء). طبّق عليها الإطار: الحقائق، الأطراف، المبدأ، التهديد، الضمانة. هذا تدريب مباشر لأسئلة وحدة FiP.",
+terms:[["code of ethics","ميثاق الأخلاقيات"],["integrity","النزاهة"],["objectivity","الموضوعية"],["professional competence and due care","الكفاءة المهنية والعناية الواجبة"],["confidentiality","السرية"],["professional behaviour","السلوك المهني"],["self-interest threat","تهديد المصلحة الذاتية"],["self-review threat","تهديد المراجعة الذاتية"],["advocacy threat","تهديد الدفاع"],["familiarity threat","تهديد الألفة"],["intimidation threat","تهديد الترهيب"],["safeguard","ضمانة"],["tipping off","تنبيه المشتبه به"]]});
+
+/* استبدال دروس المحاسبة القديمة بمدرسة المحاسبة الجديدة */
+LESSONS=LESSONS.filter(l=>l.track!=="acc").concat(ACC_LESSONS);
 /* ================= الدروس ================= */
 function allLessons(){let L=LESSONS.slice();S.packs.forEach(p=>(p.lessons||[]).forEach(l=>{if(!L.some(x=>x.id===l.id))L.push(l)}));const o={en:0,acc:1,phase:2};return L.sort((a,b)=>a.week-b.week||((o[a.track]??9)-(o[b.track]??9)))}
 let lesF="all";
 $("lesFilters").onclick=e=>{const b=e.target.closest("button");if(!b)return;lesF=b.getAttribute("data-f");document.querySelectorAll("#lesFilters button").forEach(x=>x.classList.toggle("on",x===b));renderLessonList()};
-function lesRow(l){const st=S.lessons[l.id]||{};return '<button class="lesrow k-'+esc(l.track)+'" data-les="'+esc(l.id)+'"><span class="edge"></span><span><span class="tt'+(l.dir==="ltr"?' en':'')+'">'+esc(l.title)+'</span><span class="sub">'+esc(TRACK[l.track]||l.track)+'، '+esc(l.id)+'، '+(l.minutes||"")+' دقيقة</span></span><span class="st'+(st.done?" ok":"")+'">'+(st.done?"أنجزته"+(st.score!=null?"، "+st.score+" من 5":""):st.score!=null?st.score+" من 5":"لم تبدأ")+'</span></button>'}
+function lesRow(l){const st=S.lessons[l.id]||{};return '<button class="lesrow k-'+esc(l.track)+'" data-les="'+esc(l.id)+'"><span class="edge"></span><span><span class="tt'+(l.dir==="ltr"?' en':'')+'">'+esc(l.title)+'</span><span class="sub">'+esc(TRACK[l.track]||l.track)+'، '+esc(l.id)+'، '+(l.minutes||"")+' دقيقة</span></span><span class="st'+(st.done?" ok":"")+'">'+(st.done?"أنجزته"+(st.score!=null?"، "+st.score+" من "+(l.qs||[]).length:""):st.score!=null?st.score+" من "+(l.qs||[]).length:"لم تبدأ")+'</span></button>'}
 function renderLessonList(){const L=allLessons().filter(l=>l.track!=="din"&&(lesF==="all"||l.track===lesF));let h="",wk=-1;
  L.forEach(l=>{if(l.week!==wk){if(wk!==-1)h+="</div>";wk=l.week;const s=weekStart(wk);h+='<div class="wkgrp"><h3>الأسبوع '+wk+'<small>'+shortDate(s)+' إلى '+shortDate(addDays(s,6))+'</small></h3>'}h+=lesRow(l)});
- if(wk!==-1)h+="</div>";$("lesList").innerHTML=h||'<p class="empty">لا دروس في هذا المسار بعد.</p>';
+ if(wk!==-1)h+="</div>";if(lesF==="acc")h='<div class="ax-box ax-goals"><b>مدرسة المحاسبة: من الصفر إلى الاحتراف</b><p class="small" style="margin:4px 0">34 درسًا مرتبة على أسابيع خطتك: الأساس في الأسابيع 1 إلى 6، ثم FFA في 7 إلى 15، ثم FMA في 17 إلى 28، ثم الأخلاقيات المهنية لوحدة FiP في الأسبوع 31. في كل درس: مثال من الحياة، ورسم أو جدول، ومسألة محلولة تفتح خطواتها واحدة واحدة، وفخاخ الامتحان، وأسئلة تصحيح ذاتي.</p><p class="small" style="margin:0"><b>طريقة الدراسة في 60 دقيقة:</b> 10 دقائق قراءة المثال والشرح، 20 دقيقة حل المسألة على ورقة قبل فتح الخطوات، 15 دقيقة الأسئلة (الهدف 70% فأكثر)، 15 دقيقة دورة ACCA-X أو المهمة العملية. أعد الدرس إن قلّت نتيجتك عن 70%.</p></div>'+h;$("lesList").innerHTML=h||'<p class="empty">لا دروس في هذا المسار بعد.</p>';
  const all=allLessons().filter(l=>l.track!=="din");$("lesCount").textContent="أنجزت "+all.filter(l=>(S.lessons[l.id]||{}).done).length+" من "+all.length+" درسًا."}
 document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest("[data-les]");if(r)openLesson(r.getAttribute("data-les"))});
 function openLesson(id){const l=allLessons().find(x=>x.id===id);if(!l)return;const isDin=l.track==="din",lbox=$(isDin?"fLesList":"lesListBox"),vname=isDin?"f-fiqh":"lessons";if(location.hash!=="#"+vname)go(vname);lbox.style.display="none";const box=$(isDin?"fLesView":"lesView");box.style.display="block";
@@ -2264,9 +3177,9 @@ function openLesson(id){const l=allLessons().find(x=>x.id===id);if(!l)return;con
  h+='<label class="donebox"><input type="checkbox" id="lesDone"'+((S.lessons[l.id]||{}).done?" checked":"")+'>أنهيت هذا الدرس</label>';
  box.innerHTML=h;
  $("lesBack").onclick=()=>{box.style.display="none";lbox.style.display="block";if(isDin)renderFiqhList();else renderLessonList();$("v-"+vname).scrollIntoView({block:"start"})};
- $("lesCheck").onclick=()=>{showFb(P,l.qs);const s=scoreQs(P,l.qs);S.lessons[l.id]=Object.assign(S.lessons[l.id]||{},{score:s.c,date:ymd(today())});save();$("lesScore").textContent=s.c+" من "+s.t+(s.c<4?". أعد قراءة الشرح ثم حاول مرة أخرى.":". ممتاز.")};
+ $("lesCheck").onclick=()=>{showFb(P,l.qs);const s=scoreQs(P,l.qs);S.lessons[l.id]=Object.assign(S.lessons[l.id]||{},{score:s.c,date:ymd(today())});save();$("lesScore").textContent=s.c+" من "+s.t+(s.c<Math.ceil(s.t*0.7)?". أعد قراءة الشرح ثم حاول مرة أخرى.":". ممتاز.")};
  $("lesPrint").onclick=()=>printLesson(l.id);$("lesDone").onchange=e=>{S.lessons[l.id]=Object.assign(S.lessons[l.id]||{},{done:e.target.checked});save()};
- if(S.lessons[l.id]&&S.lessons[l.id].score!=null){showFb(P,l.qs);$("lesScore").textContent="آخر نتيجة: "+S.lessons[l.id].score+" من 5"}
+ if(S.lessons[l.id]&&S.lessons[l.id].score!=null){showFb(P,l.qs);$("lesScore").textContent="آخر نتيجة: "+S.lessons[l.id].score+" من "+l.qs.length}
  if(l.listen){$("lesPlay").onclick=()=>say(l.listen,0.95);$("lesSlow").onclick=()=>say(l.listen,0.75);$("lesTr").onclick=()=>{$("lesTrBox").style.display="block"}}
  requestAnimationFrame(()=>box.scrollIntoView({block:"start"}))}
 
@@ -2464,7 +3377,7 @@ function buildSummary(){const t=today(),w=weekMins(),L=["ملخص المنظوم
  const T=testTotals();if(T.t){L.push("","[اختبار المستوى] "+T.c+"/"+T.t+" ("+Math.round(T.c/T.t*100)+"%) — "+T.rows.join("، "));const wrong=[];TEST.forEach(p=>{if(!S.test.checked[p.id])return;p.qs.forEach((q,qi)=>{const v=S.ans["T"+p.id+qi];if(v!==q[2])wrong.push(p.id.toUpperCase()+(qi+1)+": "+q[0]+" → "+(v===undefined?"no answer":q[1][v]))})});if(wrong.length)L.push("الأخطاء:","- "+wrong.join("\n- "))}
  if(S.test.writing.trim())L.push("","[كتابة الاختبار]",S.test.writing.trim());if(S.test.speaking.trim())L.push("","[ملاحظات المحادثة]",S.test.speaking.trim());
  if(S.essay.text.trim())L.push("","[مقال IELTS Task 2 — "+wcount(S.essay.text)+" كلمة]","Prompt: "+PROMPTS[S.essay.p%PROMPTS.length],S.essay.text.trim());
- const les=allLessons().filter(l=>S.lessons[l.id]);if(les.length){L.push("","[الدروس]");les.forEach(l=>{const s=S.lessons[l.id];const wr=l.qs.map((q,qi)=>{const v=S.ans["L"+l.id+"-"+qi];return v!==undefined&&v!==q[2]?(qi+1):null}).filter(Boolean);L.push("- "+l.id+" "+l.title+": "+(s.score!=null?s.score+"/5":"بلا تصحيح")+(s.done?"، منجز":"")+(wr.length?"، أخطأت في السؤال: "+wr.join("، "):""))})}
+ const les=allLessons().filter(l=>S.lessons[l.id]);if(les.length){L.push("","[الدروس]");les.forEach(l=>{const s=S.lessons[l.id];const wr=l.qs.map((q,qi)=>{const v=S.ans["L"+l.id+"-"+qi];return v!==undefined&&v!==q[2]?(qi+1):null}).filter(Boolean);L.push("- "+l.id+" "+l.title+": "+(s.score!=null?s.score+"/"+l.qs.length:"بلا تصحيح")+(s.done?"، منجز":"")+(wr.length?"، أخطأت في السؤال: "+wr.join("، "):""))})}
  const deCh=DE.filter((x,i)=>(S.de[i]||{}).checked).length;if(deCh){const bad=DE.map((x,i)=>(S.de[i]||{}).checked&&!deOk(i)?(i+1):null).filter(Boolean);L.push("","[القيد المزدوج] تحققت من "+deCh+"/20، أخطاء في: "+(bad.join("، ")||"لا شيء"))}
  const all=allCards(),tt=ymd(t);L.push("","[البطاقات] متقنة "+all.filter(c=>boxOf(c[0])>=5).length+" من "+all.length+"، مستحقة "+all.filter(c=>S.srs[c[0]]&&S.srs[c[0]].due<=tt).length);
  const wk=Math.max(1,weekNo(t)),todo=[];if(weekNo(t))for(let dow=0;dow<7;dow++){if(addDays(weekStart(wk),dow)>t)break;itemsFor(wk,dow).forEach(x=>{if(x.it[2]&&!S.tasks[x.k])todo.push(DAYNAMES[dow]+" — "+TRACK[x.it[1]]+": "+x.it[3])})}
@@ -2929,7 +3842,7 @@ function printCert(m){const nmEdit='<p class="small">الاسم على الشه�
  $("certNm").oninput=e=>{S.certName=e.target.value;save();$("certPrev").innerHTML=certHTML(m)};$("certGo").onclick=()=>printHTML(certHTML(m));
  $("certNm").scrollIntoView({block:"center"})}
 function printLesson(id){const l=allLessons().find(x=>x.id===id);if(!l)return;const ltr=l.dir==="ltr";
- printHTML('<div class="psum'+(ltr?' en':'')+'"><div class="ph"><span>زاد · '+esc(TRACK[l.track]||l.track)+' · الأسبوع '+l.week+' · '+esc(l.id)+'</span></div><h1>'+esc(l.title)+'</h1>'+clean(l.body)+
+ printHTML('<div class="psum'+(ltr?' en':'')+'"><div class="ph"><span>زاد · '+esc(TRACK[l.track]||l.track)+' · الأسبوع '+l.week+' · '+esc(l.id)+'</span></div><h1>'+esc(l.title)+'</h1>'+clean(l.body).replace(/<details/g,'<details open')+
   '<h3>'+(ltr?'Practice questions':'أسئلة التدريب')+'</h3><ol>'+l.qs.map(q=>'<li>'+esc(q[0])+'<br><span class="pq">'+q[1].map((o,i)=>"abcd"[i]+") "+esc(o)).join("   ")+'</span></li>').join("")+'</ol>'+
   '<h3>'+(ltr?'Task':'المهمة العملية')+'</h3><p>'+clean(l.task)+'</p><h3>المصطلحات</h3><table>'+(l.terms||[]).map(t=>'<tr><td class="en">'+esc(t[0])+'</td><td>'+esc(t[1])+'</td></tr>').join("")+'</table>'+
   '<p class="pkey">مفتاح الإجابات: '+l.qs.map((q,i)=>(i+1)+"-"+"abcd"[q[2]]).join("، ")+'</p></div>')}
