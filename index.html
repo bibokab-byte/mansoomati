@@ -2081,65 +2081,68 @@ applyTheme();
 
 /* ================= المسارات والخطة ================= */
 const TRACK={en:"الإنجليزية",acc:"المحاسبة",phase:"محتوى المرحلة",ar:"العربية المهنية",review:"المراجعة الأسبوعية",ws:"ورشة السبت",rest:"راحة",quran:"القرآن",din:"العلوم الشرعية",family:"الأسرة"};
-const TARGET={en:360,acc:270,phase:150,ar:75,review:30,ws:120};
-const SESSION={en:60,acc:45,phase:30,ar:15,review:30,ws:120,quran:20,din:20,family:45};
+const TARGET={en:360,acc:360,phase:150,ar:75,review:30,ws:120};
+const RAMADAN_WEEKS=[10,11,12,13,14];
+const isRamadanWk=w=>RAMADAN_WEEKS.includes(w);
+function TG(k){const r=isRamadanWk(weekNo(today()));if(r&&k==="ar")return 0;if(k==="review")return TARGET[k];return Math.round(TARGET[k]*(r?0.6:1))}
+const SESSION={en:60,acc:60,phase:30,ar:15,review:30,ws:120,quran:20,din:20,family:45};
 const WEEK_TARGET=Object.values(TARGET).reduce((a,b)=>a+b,0);
 const PLAN=[
 [1,"1","إنشاء مشاريع Claude الأربعة ورفع الملفات","اختبار تحديد مستوى IELTS","التسجيل في ACCA-X وبدء FA1: تسجيل المعاملات المالية","إعداد مشاريع Claude والتعليمات"],
-[2,"1","Excel: تنظيم الجداول والتحقق من البيانات","30 مصطلحًا مصرفيًا + قراءة","FA1: القيد المزدوج","الذكاء الاصطناعي: كتابة الأوامر"],
-[3,"1","Excel: XLOOKUP والدوال الشرطية","كتابة بريد رسمي","FA1: المستندات ودفتر اليومية","الذكاء الاصطناعي: تلخيص اللوائح"],
-[4,"1","Excel: الجداول المحورية Pivot","استماع + مصطلحات محاسبية","MA1: التكاليف وأنواعها","Word: قوالب الخطابات الرسمية"],
-[5,"1","Excel: الدوال الديناميكية FILTER وUNIQUE","IELTS Writing Task 1","MA1: المعلومات الإدارية","Word: الفهارس ودمج المراسلات"],
-[6,"1","Excel: Power Query","قراءة أكاديمية","MA1: الموازنات البسيطة","PowerPoint: عرض موجه للإدارة"],
-[7,"1","Excel: الرسوم البيانية ولوحة مؤشرات","IELTS Writing Task 2","FA2: الحسابات والتسويات","الأمان الرقمي: كلمات المرور والمصادقة الثنائية"],
-[8,"1","Excel: تطبيق على سجل المساهمين ببيانات وهمية","محادثة: تقديم نفسك مهنيًا","FA2: ميزان المراجعة","Outlook وTeams: تنظيم العمل"],
-[9,"1","Excel: مراجعة منهج MO-211","استماع + Writing Task 2","FA2: الأخطاء وتصحيحها","الذكاء الاصطناعي: تحليل ملفات Excel"],
-[10,"1","اختبارات تجريبية MO-211","مقال قصير عن عملك","MA2: إدارة التكاليف","OneDrive والتخزين السحابي"],
-[11,"1","امتحان MO-211","قراءة + مفردات","MA2: التمويل والموازنات","مراجعة تقنية"],
-[12,"1","ملف LinkedIn بالإنجليزية","Writing Task 1 + Task 2","MA2: مراجعة","الذكاء الاصطناعي: السيرة الذاتية"],
-[13,"1","مراجعة المرحلة 1","اختبار IELTS تجريبي كامل (البوابة: 6.5)","مراجعة FIA","راحة أو تعويض"],
-[14,"2","التحقق من أهلية CAMS (40 نقطة) والتسجيل","50 مصطلحًا في مكافحة غسل الأموال","FFA: إطار المحاسبة المالية","Power BI: التثبيت والتعرف"],
-[15,"2","CAMS: مخاطر وأساليب غسل الأموال","قراءة منهج CAMS بالإنجليزية","FFA: الأصول الثابتة","Power BI: استيراد البيانات"],
-[16,"2","CAMS: تمويل الإرهاب والعقوبات","ملخص أسبوعي بالإنجليزية","FFA: المخزون","Power BI: Power Query"],
-[17,"2","CAMS: مخاطر القطاعات والمنتجات","Writing Task 2","FFA: الذمم والتسويات","Power BI: نمذجة البيانات"],
-[18,"2","CAMS: المعايير الدولية وتوصيات FATF","استماع","FFA: المخصصات","Power BI: أساسيات DAX"],
-[19,"2","CAMS: الأنظمة واللوائح","محادثة: شرح KYC بالإنجليزية","FFA: الأخطاء والقيود المعلقة","Power BI: DAX تطبيقي"],
-[20,"2","CAMS: برنامج الامتثال واعرف عميلك","Writing Task 1","FFA: القوائم المالية للشركات","Power BI: المرئيات"],
-[21,"2","CAMS: العناية الواجبة المعززة ومراقبة المعاملات","قراءة أكاديمية","FFA: قائمة التدفقات النقدية","Power BI: لوحة مؤشرات (1)"],
-[22,"2","CAMS: الإبلاغ عن المعاملات المشبوهة","Writing Task 2","FFA: مقدمة في القوائم الموحدة","Power BI: لوحة مؤشرات (2)"],
-[23,"2","CAMS: إجراء التحقيقات","محادثة","FFA: تحليل النسب","Power BI: النشر والمشاركة"],
-[24,"2","CAMS: اختبار تجريبي 1","مراجعة المصطلحات","FFA: مراجعة","مراجعة Power BI"],
-[25,"2","CAMS: اختبار تجريبي 2 ونقاط الضعف","استماع","FFA: أسئلة امتحانات سابقة","مشروع: لوحة سجل المساهمين (بيانات وهمية)"],
-[26,"2","امتحان CAMS (البوابة)","خفيف","امتحان FFA","راحة"],
-[27,"3","حجز موعد IELTS وخطة التحضير","مفردات أكاديمية","FMA: دور المحاسبة الإدارية","SQL: مقدمة"],
-[28,"3","IELTS: Listening مكثف","Listening الأقسام 1–4","FMA: تكاليف المواد والعمالة","SQL: الاستعلام SELECT"],
-[29,"3","IELTS: Reading مكثف","Reading: True/False/Not Given","FMA: التكاليف غير المباشرة","SQL: التجميع"],
-[30,"3","IELTS: Writing Task 1","الرسوم البيانية والوصف","FMA: التكلفة الحدية والاستيعابية","SQL: ربط الجداول"],
-[31,"3","IELTS: Writing Task 2","المقال مع التصحيح","FMA: تكاليف الأوامر والعمليات","Power Automate: مقدمة"],
-[32,"3","IELTS: Speaking","Speaking Part 2","FMA: التنبؤ","Power Automate: أتمتة مهمة متكررة"],
-[33,"3","IELTS: اختبار كامل 1","تصحيح نقاط الضعف","FMA: الموازنات","Excel: الماكرو"],
-[34,"3","IELTS: اختبار كامل 2","تصحيح نقاط الضعف","FMA: التكاليف المعيارية","Excel: VBA أو Office Scripts"],
-[35,"3","IELTS: تمارين على نقاط الضعف","Writing مع التصحيح","FMA: الانحرافات","الأمن السيبراني في المصارف"],
-[36,"3","IELTS: اختبار كامل 3","Speaking","FMA: مقاييس الأداء","الذكاء الاصطناعي: سير عمل كامل"],
-[37,"3","امتحان IELTS","خفيف","FMA: مراجعة","راحة"],
-[38,"3","تقرير عن إدارتك بالعربية والإنجليزية","كتابة تقرير تنفيذي","FMA: أسئلة امتحانات سابقة","مشروع: تقرير بلغتين بمساعدة الذكاء الاصطناعي"],
-[39,"3","نتيجة IELTS (البوابة: 7) ومراجعة المرحلة","مراجعة النتيجة","امتحان FMA","مراجعة تقنية"],
-[40,"4","التسجيل في CAPM واستكمال شروطه","كتابة تنفيذية","FAB: المؤسسة وبيئتها","أدوات إدارة المهام: Planner أو Trello"],
-[41,"4","CAPM: أساسيات إدارة المشاريع","مصطلحات إدارة المشاريع","FAB: الحوكمة","جدول جانت في Excel"],
-[42,"4","CAPM: المنهجيات التنبؤية","مراسلات رسمية","FAB: وظائف المؤسسة","تطبيق: نطاق مشروع حقيقي"],
-[43,"4","CAPM: منهجيات Agile","عرض تقديمي 5 دقائق","FAB: القيادة والإدارة","تطبيق: الجدول الزمني"],
-[44,"4","CAPM: تحليل الأعمال","محادثة: الاجتماعات","FAB: إدارة الأفراد","تطبيق: سجل المخاطر"],
-[45,"4","CAPM: مراجعة","التفاوض","FAB: الأخلاقيات المهنية","تطبيق: التكلفة"],
-[46,"4","CAPM: اختبار تجريبي 1","أسئلة المقابلات","FAB: مراجعة","لوحة متابعة المشروع"],
-[47,"4","CAPM: اختبار تجريبي 2","مقابلة تجريبية","FAB: أسئلة امتحانات سابقة","محفظة الأعمال: تجميع المخرجات"],
-[48,"4","امتحان CAPM","خفيف","خفيف (أسبوع CAPM)","راحة"],
-[49,"4","محفظة الأعمال","السيرة الذاتية بالإنجليزية","امتحان FAB","محفظة الأعمال: عرض تقديمي"],
-[50,"4","السيرة الذاتية النهائية","رسائل التقديم","وحدة Foundations in Professionalism","LinkedIn: نشر إنجاز"],
-[51,"4","التقديم لوظائف أو ترقية","مقابلات تجريبية","استلام دبلوم ACCA","مقابلات تجريبية"],
+[2,"1","Excel: تنظيم الجداول والتحقق من البيانات","إكمال اختبار تحديد المستوى + 30 مصطلحًا مصرفيًا","ACCA-X Introduction to Bookkeeping: القيد المزدوج (للفهم، دون امتحان FA1)","الذكاء الاصطناعي: كتابة الأوامر"],
+[3,"1","Excel: XLOOKUP والدوال الشرطية","كتابة بريد رسمي","Bookkeeping: المستندات ودفتر اليومية","الذكاء الاصطناعي: تلخيص اللوائح"],
+[4,"1","Excel: الجداول المحورية Pivot","استماع + مصطلحات محاسبية","Intermediate Bookkeeping: الحسابات والتسويات","Word: قوالب الخطابات الرسمية"],
+[5,"1","Excel: الدوال الديناميكية FILTER وUNIQUE","IELTS GT Writing Task 1: الرسالة","Intermediate Bookkeeping: ميزان المراجعة والأخطاء","Word: دمج المراسلات + 30 د تمارين MO-211"],
+[6,"1","Excel: Power Query","اختبار IELTS GT تجريبي تشخيصي","التسجيل طالبًا في FIA على MyACCA + مراجعة مسك الدفاتر","PowerPoint: عرض موجه للإدارة"],
+[7,"1","Excel: الرسوم البيانية ولوحة مؤشرات","IELTS Writing Task 2","FFA: إطار المحاسبة المالية (دورة ACCA-X Financial Accounting)","الأمان الرقمي: كلمات المرور والمصادقة الثنائية"],
+[8,"1","Excel: مراجعة منهج MO-211 واختبار تجريبي بالتوقيت","محادثة: تقديم نفسك مهنيًا","FFA: الأصول الثابتة والإهلاك","Outlook وTeams + اختبار MO-211 تجريبي"],
+[9,"1","امتحان MO-211","استماع + Writing Task 2","FFA: المخزون","الذكاء الاصطناعي: تحليل ملفات Excel"],
+[10,"1","رمضان: ملف LinkedIn بالإنجليزية","رمضان: قراءة + مفردات","رمضان: FFA الذمم المدينة والمخصصات","خفيف: OneDrive والتخزين السحابي"],
+[11,"1","رمضان: السيرة الذاتية بالعربية والإنجليزية","رمضان: Writing Task 1 + Task 2","رمضان: FFA التسويات والقيود المعلقة","خفيف: الذكاء الاصطناعي والسيرة الذاتية"],
+[12,"1","رمضان: احتياطي MO-211 إن لم يُجتز","رمضان: استماع","رمضان: FFA القوائم المالية للشركات","خفيف"],
+[13,"1","رمضان: مراجعة المرحلة 1","اختبار IELTS GT تجريبي كامل (البوابة: 6.5 واستماع 7)","رمضان: FFA قائمة التدفقات النقدية + اختبار تجريبي 1","راحة أو تعويض"],
+[14,"2","التحقق من أهلية CAMS (40 نقطة) ومركز Pearson VUE ثم الشراء","عيد الفطر: 50 مصطلحًا في مكافحة غسل الأموال","FFA: القوائم الموحدة البسيطة وتحليل النسب","CAMS: مخاطر وأساليب غسل الأموال"],
+[15,"2","CAMS: مخاطر وأساليب غسل الأموال","قراءة منهج CAMS بالإنجليزية","FFA: اختبار تجريبي 2 وأسئلة سابقة","CAMS: تمويل الإرهاب والعقوبات"],
+[16,"2","CAMS: تمويل الإرهاب والعقوبات","ملخص أسبوعي بالإنجليزية","امتحان FFA","CAMS: مخاطر القطاعات والمنتجات"],
+[17,"2","CAMS: مخاطر القطاعات والمنتجات","Writing Task 2","FMA: دور المحاسبة الإدارية (دورة ACCA-X Management Accounting)","CAMS: المعايير الدولية وتوصيات FATF"],
+[18,"2","CAMS: المعايير الدولية وتوصيات FATF","استماع بهدف 8","FMA: تكاليف المواد والعمالة","CAMS: الأنظمة واللوائح"],
+[19,"2","CAMS: الأنظمة واللوائح","محادثة: شرح KYC بالإنجليزية","FMA: التكاليف غير المباشرة","CAMS: برنامج الامتثال واعرف عميلك"],
+[20,"2","CAMS: برنامج الامتثال واعرف عميلك","IELTS GT Writing Task 1","FMA: التكلفة الحدية والاستيعابية","CAMS: العناية الواجبة المعززة ومراقبة المعاملات"],
+[21,"2","CAMS: العناية الواجبة المعززة ومراقبة المعاملات","قراءة","FMA: تكاليف الأوامر والعمليات","CAMS: الإبلاغ عن المعاملات المشبوهة"],
+[22,"2","CAMS: الإبلاغ والتحقيقات","Writing Task 2","FMA: الموازنات","CAMS: اختبار تجريبي 1"],
+[23,"2","CAMS: نقاط الضعف من الاختبار 1","محادثة","FMA: التنبؤ والتكاليف المعيارية","CAMS: اختبار تجريبي 2"],
+[24,"2","عيد الأضحى: مراجعة بطاقات CAMS","مراجعة المصطلحات","خفيف: FMA الانحرافات","راحة العيد"],
+[25,"2","امتحان CAMS (البوابة)","خفيف","FMA: مقاييس الأداء","راحة"],
+[26,"2","احتياطي: تعويض ما تأخر","استماع","FMA: اختبار تجريبي 1 (البوابة: 60%)","Power BI: التثبيت والتعرف"],
+[27,"3","حجز موعد IELTS GT وخطة التحضير","Listening بهدف 8","FMA: أسئلة امتحانات سابقة","Power BI: استيراد البيانات وPower Query"],
+[28,"3","IELTS: Listening مكثف (الهدف 8)","Listening الأقسام 1–4","FMA: اختبار تجريبي 2","Power BI: نمذجة البيانات وDAX"],
+[29,"3","IELTS: Reading (General Training)","Reading: True/False/Not Given","FMA: مراجعة نهائية","Power BI: المرئيات"],
+[30,"3","IELTS: Writing Task 1 (رسالة GT)","الرسائل الرسمية وشبه الرسمية","امتحان FMA","راحة"],
+[31,"3","IELTS: Writing Task 2","المقال مع التصحيح","وحدة Foundations in Professionalism (FiP): آخر موعد منتصف يوليو","Power BI: لوحة سجل المساهمين (بيانات وهمية)"],
+[32,"3","IELTS: Speaking","Speaking Part 2","التأكد من تطبيق الإعفاءات في MyACCA","SQL: مقدمة وSELECT"],
+[33,"3","IELTS: اختبار كامل 1","تصحيح نقاط الضعف","خفيف: مفردات محاسبية بالإنجليزية","SQL: التجميع وربط الجداول"],
+[34,"3","IELTS: اختبار كامل 2","تصحيح نقاط الضعف","خفيف (تركيز IELTS)","Power Automate: أتمتة مهمة متكررة"],
+[35,"3","IELTS: تمارين على نقاط الضعف","Writing مع التصحيح","خفيف (تركيز IELTS)","الأمن السيبراني في المصارف"],
+[36,"3","امتحان IELTS GT","خفيف","راحة","راحة"],
+[37,"3","تقرير عن إدارتك بالعربية والإنجليزية","كتابة تقرير تنفيذي","ACCA الجديد: التعرف على K3 قانون الأعمال","مشروع: تقرير بلغتين بمساعدة الذكاء الاصطناعي"],
+[38,"3","نتيجة IELTS وقرار الإعادة إن لزم","مراجعة النتيجة","K3: مقدمة القانون","Excel: الماكرو"],
+[39,"3","احتياطي ومراجعة المرحلة 3 (البوابة)","مراجعة","K3: العقود","مراجعة تقنية"],
+[40,"4","CAPM: دورة الـ 23 ساعة (1)","كتابة تنفيذية","K3: العقود (تابع)","CAPM: دورة الـ 23 ساعة"],
+[41,"4","CAPM: أساسيات إدارة المشاريع","مصطلحات إدارة المشاريع","K3: قانون العمل","CAPM: المنهجيات التنبؤية"],
+[42,"4","CAPM: طلب الأهلية من PMI","مراسلات رسمية","K3: قانون الشركات","CAPM: منهجيات Agile"],
+[43,"4","CAPM: تحليل الأعمال","عرض تقديمي 5 دقائق","K3: حوكمة الشركات","CAPM: تحليل الأعمال"],
+[44,"4","CAPM: المنهجيات التنبؤية بعمق","محادثة: الاجتماعات","K3: الإفلاس والاحتيال","تطبيق: نطاق مشروع وجدول جانت"],
+[45,"4","CAPM: Agile بعمق (أو إعادة IELTS إن لزم)","التفاوض","K3: مراجعة","تطبيق: سجل المخاطر"],
+[46,"4","CAPM: اختبار تجريبي 1","أسئلة المقابلات","وحدة Responsible Business Management","لوحة متابعة المشروع"],
+[47,"4","CAPM: نقاط الضعف","مقابلة تجريبية","K3: أسئلة امتحانات سابقة","محفظة الأعمال: تجميع المخرجات"],
+[48,"4","CAPM: اختبار تجريبي 2","خفيف","K3: اختبار تجريبي","محفظة الأعمال: عرض تقديمي"],
+[49,"4","CAPM: مراجعة نهائية","السيرة الذاتية بالإنجليزية","امتحان K3 (إن كنت جاهزًا)","LinkedIn: نشر إنجاز"],
+[50,"4","امتحان CAPM","خفيف","خفيف (أسبوع CAPM)","راحة"],
+[51,"4","التقديم لوظائف أو ترقية (10 طلبات)","مقابلات تجريبية","خطة Higher Diploma","مقابلات تجريبية"],
 [52,"4","تقييم السنة وخطة السنة الثانية","تقييم المستوى","خطة ACCA للسنة الثانية","تقييم السنة"]];
-const PHASES={"1":"الانطلاق","2":"CAMS","3":"الإثبات","4":"التموضع"};
-const PH_ITEMS={"1":["Excel وامتحان MO-211","دورات ACCA-X المجانية: FA1 وMA1 وFA2 وMA2","السيرة الذاتية وLinkedIn"],"2":["منهج CAMS كاملًا مع اختبارين تجريبيين","مادة FFA","Power BI يوم السبت"],"3":["تحضير IELTS المكثف ثم الامتحان","مادة FMA","SQL والأتمتة يوم السبت"],"4":["CAPM","مادة FAB واستكمال الدبلوم","محفظة الأعمال والتقديم للوظائف"]};
-const GATES={"1":"اختبار IELTS تجريبي بدرجة 6.5","2":"اجتياز CAMS","3":"IELTS بدرجة 7","4":"ملف جاهز للترقية أو الخليج"};
+const PHASES={"1":"الانطلاق","2":"CAMS وFFA","3":"الإثبات","4":"التموضع"};
+const PH_ITEMS={"1":["Excel وامتحان MO-211 (الأسبوع 9)","تأسيس محاسبي على ACCA-X ثم التحضير لـ FFA","السيرة الذاتية وLinkedIn","وضع رمضان: الأسابيع 10–14 بحمل 60%"],"2":["امتحان FFA (الأسبوع 16)","منهج CAMS وامتحانه (الأسبوع 25)","بداية FMA"],"3":["امتحان FMA (الأسبوع 30) ووحدة FiP قبل منتصف يوليو","تحضير IELTS General Training وامتحانه","Power BI وSQL يوم السبت"],"4":["CAPM (الأسبوع 50)","K3 قانون الأعمال نحو Higher Diploma","محفظة الأعمال والتقديم للوظائف"]};
+const GATES={"1":"IELTS GT تجريبي 6.5 (استماع 7)، وMO-211، وFFA تجريبي 60%","2":"اجتياز CAMS وFFA","3":"IELTS GT: استماع 8 والباقي 7، وإتمام FMA وFiP","4":"CAPM، ومحفظة منشورة، و10 طلبات"};
 const W1=[
  {d:"الأحد 6 ديسمبر",items:[["06:00","en",60,"اختبار المستوى: القواعد، والمفردات، والقراءة"],["19:30","acc",45,"التسجيل في ACCA-X على edX بالبريد نفسه في حساب ACCA، ثم الدرس A1"],["20:15","phase",30,"تثبيت المنظومة على الحاسوب والهاتف، وتنزيل أول نسخة احتياطية"],["20:45","ar",15,"الموقف 1: مذكرة للمدير العام"]]},
  {d:"الاثنين 7 ديسمبر",items:[["06:00","en",60,"اختبار المستوى: الاستماع، والكتابة (بريد رسمي)"],["19:30","acc",45,"أسئلة الدرس A1 ومهمته العملية، ثم أول وحدة في دورة FA1"],["20:15","phase",30,"إنشاء مشروع Claude «01 — اللغات المهنية» ولصق تعليماته"],["20:45","ar",15,"الموقف 2: خطاب لمصرف ليبيا المركزي"]]},
@@ -2151,19 +2154,20 @@ const W1=[
 const tkey=(di,ii)=>"w1-"+di+"-"+ii;
 function itemsFor(wk,dow){if(wk<=1)return W1[dow].items.map((it,ii)=>({k:tkey(dow,ii),it}));
  const r=PLAN[wk-1];let L;
+ const rm=isRamadanWk(wk);
  if(dow===5)L=[["—","rest",0,"راحة كاملة طوال النهار"],["20:00","review",30,"المراجعة الأسبوعية: قيّم أسبوعك وانسخ الملخص لـ Claude"]];
- else if(dow===6)L=[["09:00","en",60,"كتابة ومحادثة: "+r[3]],["10:15","acc",45,"مراجعة الأسبوع وأسئلة امتحان: "+r[4]],["11:15","ws",120,r[5]]];
- else L=[["06:00","en",60,r[3]],["19:30","acc",45,r[4]],["20:15","phase",30,r[2]],["20:45","ar",15,"صياغة خطاب أو مذكرة رسمية"]];
+ else if(dow===6)L=rm?[["10:00","en",40,"كتابة ومحادثة: "+r[3]],["10:50","acc",40,"مراجعة الأسبوع وأسئلة امتحان: "+r[4]],["11:40","ws",60,r[5]]]:[["09:00","en",60,"كتابة ومحادثة: "+r[3]],["10:15","acc",60,"مراجعة الأسبوع وأسئلة امتحان: "+r[4]],["11:30","ws",120,r[5]]];
+ else L=rm?[["بعد السحور","en",40,r[3]],["بعد التراويح","acc",40,r[4]],["بعد التراويح","phase",20,r[2]]]:[["06:00","en",60,r[3]],["19:30","acc",60,r[4]],["20:30","phase",30,r[2]],["21:00","ar",15,"صياغة خطاب أو مذكرة رسمية"]];
  return L.map((it,ii)=>({k:"w"+wk+"-"+dow+"-"+ii,it}))}
 
 /* ================= الدفتر (الإيداعات) ================= */
 function addLog(t,m,k,note){S.log.push({d:ymd(today()),t,m,k,n:note||""});save();refreshMoney()}
 function weekMins(){const t=today(),sun=addDays(t,-t.getDay()),a=ymd(sun),b=ymd(addDays(sun,6)),w={};Object.keys(TARGET).forEach(k=>w[k]=0);S.log.forEach(l=>{if(l.d>=a&&l.d<=b&&w[l.t]!==undefined)w[l.t]+=l.m});return w}
 function streak(){const days=new Set(S.log.filter(l=>l.m>0).map(l=>l.d));let n=0,d=today();if(!days.has(ymd(d)))d=addDays(d,-1);for(let i=0;i<400;i++){if(d.getDay()===5&&!days.has(ymd(d))){d=addDays(d,-1);continue}if(days.has(ymd(d))){n++;d=addDays(d,-1)}else break}return n}
-function commit(){const w=weekMins(),dow=today().getDay();const share=[1,2,3,4,5,5,6][dow]/6;let got=0,need=0;for(const k in TARGET){got+=Math.min(w[k],TARGET[k]);need+=TARGET[k]*share}return need?Math.round(Math.min(100,got/need*100)):0}
+function commit(){const w=weekMins(),dow=today().getDay();const share=[1,2,3,4,5,5,6][dow]/6;let got=0,need=0;for(const k in TARGET){got+=Math.min(w[k],TG(k));need+=TG(k)*share}return need?Math.round(Math.min(100,got/need*100)):0}
 const totalMin=()=>S.log.reduce((a,l)=>a+l.m,0);
 function drawLedger(){const w=weekMins(),t=today(),sun=addDays(t,-t.getDay());$("wkRange").textContent=shortDate(sun)+" إلى "+shortDate(addDays(sun,6));
- $("ledger").innerHTML=Object.keys(TARGET).map(k=>{const p=Math.min(100,w[k]/TARGET[k]*100);return '<div class="row k-'+k+'"><b>'+TRACK[k]+'</b><div class="bar"><i style="width:'+p+'%"></i></div><span class="num small">'+hrs(w[k])+' من '+hrs(TARGET[k])+' س</span></div>'}).join("");
+ $("ledger").innerHTML=Object.keys(TARGET).map(k=>{const p=Math.min(100,w[k]/Math.max(1,TG(k))*100);return '<div class="row k-'+k+'"><b>'+TRACK[k]+'</b><div class="bar"><i style="width:'+p+'%"></i></div><span class="num small">'+hrs(w[k])+' من '+hrs(TG(k))+' س</span></div>'}).join("");
  const c=commit(),col=c>=90?"var(--ok)":c>=70?"var(--teal)":c>=50?"var(--amber)":"var(--warn)";
  $("commitLine").style.setProperty("--c",col);$("commitLine").innerHTML='<b class="num">'+c+'%</b><span>التزام حتى اليوم، محسوب على أيام الدراسة التي مضت من الأسبوع (الجمعة راحة).</span>'}
 function refreshMoney(){drawLedger();drawHeader();drawToday(false);drawBook();drawVerdict();buildSummary()}
@@ -2445,7 +2449,7 @@ function setupListening(){const pl=$("playL");if(!pl)return;const p=TEST.find(x=
 /* ================= المراجعة الأسبوعية ================= */
 ["rDone","rBlock","rMock","rBand"].forEach(id=>{$(id).value=S.rev[id]||"";$(id).addEventListener("input",e=>{S.rev[id]=e.target.value;save();drawVerdict();buildSummary()})});
 $("weakList").addEventListener("input",e=>{S.weak=e.target.value;save();buildSummary()});
-function weakest(){const w=weekMins();return Object.keys(TARGET).filter(k=>k!=="review").sort((a,b)=>w[a]/TARGET[a]-w[b]/TARGET[b])[0]}
+function weakest(){const w=weekMins();return Object.keys(TARGET).filter(k=>k!=="review").sort((a,b)=>w[a]/Math.max(1,TG(a))-w[b]/Math.max(1,TG(b)))[0]}
 function drawVerdict(){const c=commit();let v,col;
  if(c>=90){v="التزام ممتاز. حافظ على الإيقاع، ولا ترفع الحمل قبل البوابة القادمة.";col="var(--ok)"}
  else if(c>=70){v="جيد، لكن هناك فجوة. عوّض المسار الأضعف بجلستين إضافيتين هذا الأسبوع.";col="var(--teal)"}
@@ -2455,7 +2459,7 @@ function drawVerdict(){const c=commit();let v,col;
  $("revHist").innerHTML=S.reviews.length?S.reviews.slice(-8).reverse().map(r=>'<div class="row" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="num">'+esc(r.d)+'</span><span>'+esc((r.done||"").slice(0,80))+'</span><b class="num">'+esc(r.c)+'%</b></div>').join(""):'<p class="mute">لا مراجعات محفوظة بعد.</p>'}
 $("revForm").addEventListener("submit",e=>{e.preventDefault();const T=ymd(today());S.reviews=S.reviews.filter(r=>r.d!==T);S.reviews.push({d:T,c:commit(),done:S.rev.rDone||"",block:S.rev.rBlock||"",mock:S.rev.rMock||"",band:S.rev.rBand||""});save();drawVerdict();buildSummary();$("copyMsg").textContent="حُفظت المراجعة. انسخ الملخص وأرسله لـ Claude."});
 function buildSummary(){const t=today(),w=weekMins(),L=["ملخص المنظومة — "+longDate(t)+(weekNo(t)?"، الأسبوع "+weekNo(t):"")];
- L.push("","[الدفتر] التزام "+commit()+"%، أيام متتالية "+streak()+"، رصيد السنة "+hrs(totalMin())+" ساعة");L.push(Object.keys(TARGET).map(k=>TRACK[k]+" "+w[k]+"/"+TARGET[k]+" د").join("، "));
+ L.push("","[الدفتر] التزام "+commit()+"%، أيام متتالية "+streak()+"، رصيد السنة "+hrs(totalMin())+" ساعة");L.push(Object.keys(TARGET).map(k=>TRACK[k]+" "+w[k]+"/"+TG(k)+" د").join("، "));
  if(S.rev.rDone)L.push("أهم ما أنجزته: "+S.rev.rDone);if(S.rev.rBlock)L.push("ما أخّرني: "+S.rev.rBlock);if(S.rev.rMock)L.push("آخر اختبار تجريبي: "+S.rev.rMock+"%");if(S.rev.rBand)L.push("تقدير IELTS: "+S.rev.rBand);
  const T=testTotals();if(T.t){L.push("","[اختبار المستوى] "+T.c+"/"+T.t+" ("+Math.round(T.c/T.t*100)+"%) — "+T.rows.join("، "));const wrong=[];TEST.forEach(p=>{if(!S.test.checked[p.id])return;p.qs.forEach((q,qi)=>{const v=S.ans["T"+p.id+qi];if(v!==q[2])wrong.push(p.id.toUpperCase()+(qi+1)+": "+q[0]+" → "+(v===undefined?"no answer":q[1][v]))})});if(wrong.length)L.push("الأخطاء:","- "+wrong.join("\n- "))}
  if(S.test.writing.trim())L.push("","[كتابة الاختبار]",S.test.writing.trim());if(S.test.speaking.trim())L.push("","[ملاحظات المحادثة]",S.test.speaking.trim());
@@ -2931,7 +2935,7 @@ function printLesson(id){const l=allLessons().find(x=>x.id===id);if(!l)return;co
   '<p class="pkey">مفتاح الإجابات: '+l.qs.map((q,i)=>(i+1)+"-"+"abcd"[q[2]]).join("، ")+'</p></div>')}
 
 /* ---------- جاهزيتي: مخطط عنكبوتي ---------- */
-const READY_DOM=[["IELTS 7","الإنجليزية","en"],["ACCA","المحاسبة","acc"],["MO-211","Excel","phase"],["CAMS","مكافحة غسل الأموال",null],["CAPM","إدارة المشاريع",null],["الملف المهني","السيرة والقيادة","cv"]];
+const READY_DOM=[["IELTS GT","الإنجليزية","en"],["FFA·FMA","المحاسبة","acc"],["MO-211","Excel","phase"],["CAMS","مكافحة غسل الأموال",null],["CAPM","إدارة المشاريع",null],["الملف المهني","السيرة والقيادة","cv"]];
 const READY_LV=["لا أعرف بعد","أعرف الأساسيات","أطبّق بمساعدة","أطبّق وحدي بثقة"];
 function trackKnow(tr){const L=proLessons().filter(l=>l.track===tr&&(S.lessons[l.id]||{}).score!=null);if(!L.length)return null;return L.reduce((a,l)=>a+S.lessons[l.id].score/5,0)/L.length}
 function readyCalc(){return READY_DOM.map((d,i)=>{let k=null;
