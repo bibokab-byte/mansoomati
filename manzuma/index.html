@@ -614,7 +614,7 @@ TOOLS.sort=function(t,box){var h='';t.items.forEach(function(it,i){h+='<div clas
 
 // ---------- lesson renderer ----------
 function advLesson(l,id){var h='<div class="adv" dir="ltr" lang="en">';
- if(l.plan)h+='<div class="card plan"><b>Today’s 35 minutes</b><div class="planbar">'+l.plan.map(function(p){return '<span style="flex:'+p[1]+'"><b>'+p[1]+'′</b> '+p[0]+'</span>'}).join('')+'</div></div>';
+ if(l.plan){var fx=window.MZ_FLEX!==false;h+='<div class="card plan"><b>'+(fx?'Lesson flow (at your own pace)':'Today’s 35 minutes')+'</b><div class="planbar">'+l.plan.map(function(p){return '<span style="flex:'+(fx?1:p[1])+'">'+(fx?'':'<b>'+p[1]+'′</b> ')+p[0]+'</span>'}).join('')+'</div></div>'}
  if(l.case)h+='<div class="card casecard"><div class="ctag">CASE</div>'+l.case+'</div>';
  if(l.video)l.video.forEach(function(v,i){h+='<div class="card sec"><span class="lbl">▶ Case walkthrough'+(l.video.length>1?' '+(i+1):'')+': '+v.title+'</span>'+plHTML(v,i)+'<p class="small muted">Works offline. Press ▶; the narration is read aloud by your device’s English voice (switch to captions only if you prefer). Pause any time and study the frame.</p></div>'});
  (l.sec||[]).forEach(function(s){h+='<div class="card sec"><span class="lbl">'+s[0]+'</span>'+s[1]+'</div>'});
@@ -3618,6 +3618,14 @@ function countDone(tk){return Object.keys(S.done).filter(function(k){return k.in
 function available(tk){var n=0;TR[tk].weeks.forEach(function(w){w.lessons.forEach(function(l){if(!l.soon)n++})});return n}
 function firstUndone(tk,upto){for(var k=0;k<=upto;k++){var a=at(tk,k);if(a&&!isDone(a.id))return a}return null}
 function lateCount(tk,K){var c=0;for(var k=0;k<K;k++){var a=at(tk,k);if(a&&!isDone(a.id))c++}return c}
+// (11 ديسمبر 2026) الوضع المرن بطلب : لا توقيت ولا أيام ثابتة ولا «تأخير». الدرس التالي متى سمح وقتها. S.set.flex=0 يعيد الجدول القديم.
+function FLEX(){return S.set.flex!==0}
+window.MZ_FLEX=S.set.flex!==0;
+function nextIdx(tk){var n=totalOf(tk);for(var k=0;k<n;k++){var a=at(tk,k);if(!isDone(a.id))return k}return n}
+function learnDays(){var d={};Object.keys(S.done).forEach(function(k){if(S.done[k]&&S.done[k].d)d[S.done[k].d]=1});return Object.keys(d).length}
+function doneOn(from,to){var n=0;Object.keys(S.done).forEach(function(k){var d=S.done[k]&&S.done[k].d;if(d&&d>=from&&d<=to&&TR[k.split('.')[0]])n++});return n}
+function noMin(s){return FLEX()?String(s).replace(/\s*\((?:نحو )?\d+\s*(?:د|دقيقة|دقائق)\)/g,'').replace(/:\s*\d+\s*د(?=[\s،.:<]|$)/g,':'):s}
+if(S.set.flex!==0&&typeof Q_STEPS==='string')Q_STEPS=Q_STEPS.replace(/\s*\(\d+\s*د\.?\)/g,'');
 function streak(){var days={};Object.keys(S.done).forEach(function(k){days[S.done[k].d]=1});var n=0,d=TODAY,g=0;
  if(isStudy(d)&&!days[d])d=addDays(d,-1);
  while(g++<800){if(days[d]){if(isStudy(d))n++;d=addDays(d,-1);continue}if(!isStudy(d)){d=addDays(d,-1);continue}break}return n}
@@ -3650,7 +3658,7 @@ $$('#tabs button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
 // ---------- TODAY ----------
 function sessionCard(k,K,showLate){var t=TR[k],a=at(k,K);if(!a)return '<div class="card session" style="--tc:'+t.color+'"><div class="ic">'+t.icon+'</div><div class="body"><div class="tt">أتممتِ دروس هذا المسار 🎉</div></div></div>';
  var l=a.l,id=a.id,dn=isDone(id),late=showLate?lateCount(k,K):0,h='';
- h+='<div class="card session'+(dn?' done':'')+'" style="--tc:'+t.color+'"><div class="ic">'+t.icon+'</div><div class="body"><div class="slot">'+t.name+' · '+t.slot+' · '+t.min+' د</div>';
+ h+='<div class="card session'+(dn?' done':'')+'" style="--tc:'+t.color+'"><div class="ic">'+t.icon+'</div><div class="body"><div class="slot">'+t.name+(FLEX()?(l.soon?' · الدرس التالي يُضاف قريبًا':' · درسك التالي'):' · '+t.slot+' · '+t.min+' د')+'</div>';
  h+='<div class="tt"'+(l.en?' dir="ltr" style="text-align:left"':'')+'>'+esc(l.t)+'</div>';
  if(l.en&&l.tag)h+='<div class="small" dir="ltr" style="text-align:left;color:var(--tc)">'+esc(l.tag)+'</div>';
  if(l.hifz)h+='<div class="small" style="color:var(--c-quran)">الحفظ: '+esc(l.hifz)+'</div>';
@@ -3659,7 +3667,7 @@ function sessionCard(k,K,showLate){var t=TR[k],a=at(k,K);if(!a)return '<div clas
  h+='<div class="row" style="margin-top:.5rem"><button class="btn sm" data-open="'+id+'">'+(dn?'راجعي الدرس':l.soon?'عرض العنوان':'ابدئي الدرس')+'</button>';
  if(late>0&&fu)h+='<button class="btn sm ghost" data-open="'+fu.id+'">أكملي الفائت أولًا</button>';
  return h+'</div></div></div>'}
-function rToday(){
+function rToday(){if(FLEX())return rTodayFlex();
  var el=$('#v-today'),before=TODAY<startDate(),study=isStudy(TODAY);
  var K=before?0:studyIdx(study?TODAY:nextStudy(TODAY)),W=Math.floor((study||K<1?K:K-1)/5);
  var h=new Date().getHours(),greet=h<11?'صباح الخير':h<17?'مساء النور':'مساء الخير';
@@ -3687,6 +3695,21 @@ function rToday(){
  html+='</div>';
  el.innerHTML=html;bindOpen(el);
 }
+function rTodayFlex(){
+ var el=$('#v-today'),h=new Date().getHours(),greet=h<11?'صباح الخير':h<17?'مساء النور':'مساء الخير',tot=0;ORDER.forEach(function(k){tot+=countDone(k)});
+ var today=doneOn(TODAY,TODAY);
+ var html='<div class="card hero"><div style="font-size:1.25rem;font-weight:700">'+greet+' </div><div class="muted">'+fmtDate(TODAY)+' · '+hijri(TODAY)+'</div>';
+ html+='<div style="margin-top:.4rem">🌿 <b>على راحتك:</b> لا مواعيد ولا مدة ولا «تأخير». متى وجدتِ فرصة، افتحي درسك التالي وأكملي من حيث توقفتِ، وأغلقيه متى احتجتِ.</div>';
+ html+='<div class="stats"><div class="stat"><b>'+tot+'</b>درسًا منجزًا</div><div class="stat"><b>'+today+'</b>درسًا اليوم</div><div class="stat"><b>'+learnDays()+'</b>يومًا تعلّمتِ فيه</div><div class="stat"><b>'+cardsDue().length+'</b>بطاقة للمراجعة</div></div></div>';
+ ORDER.forEach(function(k){html+=sessionCard(k,nextIdx(k),false)});
+ html+='<details class="card"><summary><b>دقائق قليلة فقط؟</b></summary><p>كل وقت يُحسب: اقرئي جزءًا من الدرس وأغلقيه، فملاحظاتك وإجاباتك تُحفظ، والدرس يبقى «التالي» حتى تضغطي «أنهيتُ الدرس». أو راجعي 5 بطاقات، أو اسمعي مقطع حفظك مرتين. القليل الدائم أحب إلى الله من الكثير المنقطع.</p><p class="small muted">تريدين اختيار درس آخر؟ تبويب «المسارات» يفتح لك كل الدروس المكتوبة بأي ترتيب.</p></details>';
+ if(dayIdx(TODAY)===5)html+='<div class="card session" style="--tc:var(--c-quran)"><div class="ic">📖</div><div class="body"><div class="slot">الجمعة (عبادة لا درس)</div><div class="tt">سورة الكهف، والإكثار من الصلاة على النبي صلى الله عليه وسلم</div></div></div>';
+ html+='<div class="card"><b>تقدمك في المسارات</b>';
+ ORDER.forEach(function(k){var t=TR[k],d=countDone(k),n=totalOf(k),p=Math.round(d/n*100);
+  html+='<div style="--tc:'+t.color+';margin-top:.5rem"><div class="row" style="justify-content:space-between"><span>'+t.icon+' '+t.name+'</span><span class="small muted">'+d+' من '+n+'</span></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'});
+ html+='</div>';
+ el.innerHTML=html;bindOpen(el);
+}
 function bindOpen(el){$$('[data-open]',el).forEach(function(b){b.onclick=function(){var p=b.dataset.open.split('.');openLesson(p[0],+p[1],+p[2])}});
  $$('[data-go]',el).forEach(function(b){b.onclick=function(){go(b.dataset.go)}})}
 
@@ -3695,15 +3718,15 @@ var curTrack=null,subjFilter='all';
 function rTracks(){
  var el=$('#v-tracks');
  if(!curTrack){
-  var h='<h2>المسارات الأربعة</h2><p class="muted">الدراسة <b>من الأحد إلى الخميس</b>، درس واحد يوميًا في كل مسار، و<b>الجمعة والسبت راحة</b>. الدروس المكتوبة كاملة تُفتح الآن، والقادمة تظهر عناوينها ويُضاف محتواها قبل موعدها.</p><div class="tracks">';
+  var h='<h2>المسارات الأربعة</h2><p class="muted">'+(FLEX()?'ادرسي <b>متى سمح وقتك</b> وبأي ترتيب، بلا مواعيد ولا مدة. كل الدروس المكتوبة مفتوحة، والقادمة تظهر عناوينها ويُضاف محتواها قبل أن تصلي إليها.':'الدراسة <b>من الأحد إلى الخميس</b>، درس واحد يوميًا في كل مسار، و<b>الجمعة والسبت راحة</b>. الدروس المكتوبة كاملة تُفتح الآن، والقادمة تظهر عناوينها ويُضاف محتواها قبل موعدها.')+'</p><div class="tracks">';
   ORDER.forEach(function(k){var t=TR[k],d=countDone(k),p=Math.round(d/totalOf(k)*100);
-   h+='<div class="card tcard" data-t="'+k+'" style="--tc:'+t.color+'"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><h3>'+t.icon+' '+t.name+'</h3><div class="small muted">'+t.min+' دقيقة · '+t.slot+'</div><div class="small muted">'+available(k)+' درسًا جاهزًا الآن</div></div><div class="ring" style="--p:'+p+'"><b>'+p+'%</b></div></div></div>'});
+   h+='<div class="card tcard" data-t="'+k+'" style="--tc:'+t.color+'"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><h3>'+t.icon+' '+t.name+'</h3>'+(FLEX()?'':'<div class="small muted">'+t.min+' دقيقة · '+t.slot+'</div>')+'<div class="small muted">'+available(k)+' درسًا جاهزًا الآن</div></div><div class="ring" style="--p:'+p+'"><b>'+p+'%</b></div></div></div>'});
   h+='</div><div class="card"><b>خطة السنة باختصار</b><div class="tablewrap"><table><tr><th>الشهر</th><th>🦷 Clinical Dentistry</th><th>🔤 الإنجليزية</th><th>📖 القرآن</th><th>🕌 الفقه</th><th>السيرة</th></tr>';
   for(var m=0;m<12;m++){h+='<tr><td>'+MONTHS[m]+'</td><td><span dir="ltr">'+DENTAL_MONTHS[m]+'</span></td><td>'+ENGLISH_MONTHS[m][0]+' ...</td><td>'+(m<3?'جزء عمّ':m<6?'جزء تبارك':m<9?'جزء قد سمع':'الجزآن 27 و26')+'</td><td>'+FIQH_W[m*4]+' ...</td><td>'+(SEERAH_W[m*4]||'')+' ...</td></tr>'}
   h+='</table></div></div>';
   el.innerHTML=h;$$('.tcard',el).forEach(function(c){c.onclick=function(){curTrack=c.dataset.t;subjFilter='all';rTracks();window.scrollTo(0,0)}});return;
  }
- var k=curTrack,t=TR[k],K0=Math.max(0,studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY))),cur0=at(k,Math.min(K0,totalOf(k)-1)),W=cur0?cur0.w:0;
+ var k=curTrack,t=TR[k],K0=Math.max(0,studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY))),cur0=at(k,Math.min(FLEX()?nextIdx(k):K0,totalOf(k)-1)),W=cur0?cur0.w:0;
  var h='<div class="row"><button class="btn sm ghost" id="backT">→ كل المسارات</button></div><h2 style="color:'+t.color+'">'+t.icon+' '+t.name+'</h2>';
  h+=trackInfo(k);
  if(k==='clin'&&typeof toolboxCard==='function')h+=toolboxCard();
@@ -3711,10 +3734,10 @@ function rTracks(){
  t.weeks.forEach(function(wk,w){
   var d=0;wk.lessons.forEach(function(l,i){if(isDone(lid(k,w,i)))d++});
   var ws=studyDate(posOf(k,w,0));
-  h+='<details class="week'+(w==W?' cur':'')+'"'+(w==W||(w<2&&W<2)?' open':'')+'><summary><span>'+esc(wk.title)+'</span><span class="badge">'+d+'/'+wk.lessons.length+'</span>'+(w==W?'<span class="badge ok">'+(t.en?'Now':'الآن')+'</span>':'')+'</summary>';
-  h+='<div class="small muted" style="padding:0 1rem .3rem">يبدأ '+fmtDate(ws)+'</div>';
+  h+='<details class="week'+(w==W?' cur':'')+'"'+(w==W||(w<2&&W<2)?' open':'')+'><summary><span>'+esc(wk.title)+'</span><span class="badge">'+d+'/'+wk.lessons.length+'</span>'+(w==W?'<span class="badge ok">'+(t.en?(FLEX()?'Next':'Now'):(FLEX()?'التالي':'الآن'))+'</span>':'')+'</summary>';
+  if(!FLEX())h+='<div class="small muted" style="padding:0 1rem .3rem">يبدأ '+fmtDate(ws)+'</div>';
   wk.lessons.forEach(function(l,i){if(k==='shar'&&subjFilter!=='all'&&l.s!==subjFilter)return;var id=lid(k,w,i),dn=isDone(id);
-   h+='<div class="lrow'+(dn?' done':'')+(l.soon?' soon':'')+'" data-open="'+id+'"><span class="chk">'+(dn?'✓':'')+'</span><span class="ln"'+(l.en?' dir="ltr" style="text-align:left"':'')+'>'+'<span class="small muted" dir="rtl">'+shortDate(studyDate(posOf(k,w,i)))+'</span> '+esc(l.t)+'</span><span class="sc">'+(l.soon?'قريبًا':dn&&S.done[id].n?S.done[id].s+'/'+S.done[id].n:'')+'</span></div>'});
+   h+='<div class="lrow'+(dn?' done':'')+(l.soon?' soon':'')+'" data-open="'+id+'"><span class="chk">'+(dn?'✓':'')+'</span><span class="ln"'+(l.en?' dir="ltr" style="text-align:left"':'')+'>'+(FLEX()?'':'<span class="small muted" dir="rtl">'+shortDate(studyDate(posOf(k,w,i)))+'</span> ')+esc(l.t)+'</span><span class="sc">'+(l.soon?'قريبًا':dn&&S.done[id].n?S.done[id].s+'/'+S.done[id].n:'')+'</span></div>'});
   h+='</details>'});
  el.innerHTML=h;$('#backT').onclick=function(){curTrack=null;rTracks()};
  $$('[data-tb]',el).forEach(function(b){b.onclick=function(){openToolbox(b.dataset.tb)}});
@@ -3722,7 +3745,8 @@ function rTracks(){
  $$('.lrow',el).forEach(function(r){r.onclick=function(){var p=r.dataset.open.split('.');openLesson(p[0],+p[1],+p[2])}});
 }
 function phaseTable(rows,heads){var h='<div class="tablewrap"><table><tr>'+heads.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>';rows.forEach(function(r){h+='<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
-function trackInfo(k){
+function trackInfo(k){return noMin(trackInfo0(k)).replace('درس مسائي 25 دقيقة من الأحد إلى الخميس، والعلوم تتوالى بالترتيب:',FLEX()?'درس متى سمح وقتك، والعلوم تتوالى بالترتيب:':'درس مسائي 25 دقيقة من الأحد إلى الخميس، والعلوم تتوالى بالترتيب:')}
+function trackInfo0(k){
  var h='<details class="card"'+(k==='clin'?' dir="ltr" style="text-align:left"':'')+'><summary><b>'+(k==='clin'?'About this course: structure, standards and how to study':'عن المسار: المراحل والمصادر وطريقة الدراسة')+'</b></summary>';
  if(k==='clin'){h+=DENTAL_INFO}
  if(k==='english'){h+=phaseTable(ENGLISH_PHASES,['المرحلة','المدة والمستوى','المحتوى','هدف النهاية'])+'<p><b>اليوم (35 د):</b> 15 د الدرس، 10 د بطاقات المفردات (قسم البطاقات هنا يغني عن Anki)، 10 د استماع. اضغطي على أي جملة إنجليزية فيها 🔊 لسماعها بصوت جهازك.</p><p>ابدئي بـ<b>اختبار تحديد المستوى</b> في قسم «المزيد». إن كانت نتيجتك عالية نختصر المرحلة الأولى.</p><p class="small muted">بصراحة: 35 دقيقة يوميًا نحو 200 ساعة في السنة. تكفي غالبًا للوصول إلى B2 جيد ومستوى متقدم في مصطلحات طب الأسنان. الوصول إلى C1 كامل يحتاج غالبًا وقتًا أطول.</p>'}
@@ -3735,14 +3759,14 @@ var LV=$('#lesson'),timerH=null;
 function openLesson(k,w,i){
  var t=TR[k],l=L(k,w,i);if(!l)return;var id=lid(k,w,i);
  var h='<div class="top"><button class="btn sm ghost" id="lClose">→ رجوع</button><span class="tl">'+esc(t.name)+' · '+esc(TR[k].weeks[w].title)+'</span>';
- if(!l.soon)h+='<button class="btn sm ghost timer" id="lTimer" title="مؤقت الدرس">⏱ '+t.min+':00</button>';
+ if(!l.soon&&!FLEX())h+='<button class="btn sm ghost timer" id="lTimer" title="مؤقت الدرس">⏱ '+t.min+':00</button>';
  h+='</div><div class="wrap" style="--tc:'+t.color+'">';
- var pk=posOf(k,w,i);h+='<div class="card lhead"'+(l.en?' dir="ltr" style="text-align:left"':'')+'><div class="small muted"><span dir="rtl">'+fmtDate(studyDate(pk))+'</span> · '+t.min+(l.en?' min':' دقيقة')+(l.s?' · '+SUBJ[l.s]:'')+(l.tag?' · '+esc(l.tag):'')+'</div><h2>'+esc(l.t)+'</h2>';
+ var pk=posOf(k,w,i);h+='<div class="card lhead"'+(l.en?' dir="ltr" style="text-align:left"':'')+'><div class="small muted">'+(FLEX()?(l.en?'At your own pace':'على راحتك'):'<span dir="rtl">'+fmtDate(studyDate(pk))+'</span> · '+t.min+(l.en?' min':' دقيقة'))+(l.s?' · '+SUBJ[l.s]:'')+(l.tag?' · '+esc(l.tag):'')+'</div><h2>'+esc(l.t)+'</h2>';
  if(l.g)h+='<div class="goal">🎯 <b>'+(l.en?'By the end you can:':'هدف الدرس:')+'</b> '+esc(l.g)+'</div>';
  if(l.hifz)h+='<div class="hifz">📗 الحفظ: '+esc(l.hifz)+'</div>';
  h+='</div>';
  var mat=lessonMaterial(k,w,i,l);
- if(l.soon){h+=mat+'<div class="card"><p><b>هذا الدرس قادم.</b> عنوانه محدد في خطة السنة، ومحتواه الكامل (الشرح والأمثلة والاختبار) يُضاف قبل موعده بأسبوع على الأقل، ليتناسب مع تقدمك ونتائج اختباراتك.</p><p class="muted">ركّزي الآن على دروس هذا الأسبوع.</p></div>';}
+ if(l.soon){h+=mat+'<div class="card"><p><b>هذا الدرس قادم.</b> عنوانه محدد في خطة السنة، ومحتواه الكامل (الشرح والأمثلة والاختبار) يُضاف قبل أن تصلي إليه، ليتناسب مع تقدمك ونتائج اختباراتك.</p><p class="muted">ركّزي الآن على الدروس الجاهزة قبله.</p></div>';}
  else{
   if(k==='quran')h+='<div class="card">'+Q_STEPS+'</div>';
   h+=mat;
@@ -3811,7 +3835,7 @@ function showCard(){var a=$('#cArea');if(qi>=queue.length){a.innerHTML='<div cla
 
 // ---------- REVIEW ----------
 var revW=null;
-function rReview(){
+function rReview(){if(FLEX())return rReviewFlex();
  var el=$('#v-review'),cw=Math.max(0,Math.min(NCW-1,weekOf(isStudy(TODAY)?TODAY:addDays(TODAY,-2))));if(revW===null)revW=cw;var w=revW;
  var R=S.reviews[w]||(S.reviews[w]={});
  var h='<h2>📝 المراجعة الأسبوعية</h2><div class="row"><button class="btn sm ghost" id="rPrev" '+(w<=0?'disabled':'')+'>→</button><b style="flex:1;text-align:center">'+esc('الأسبوع '+(w+1))+'<br><span class="small muted">'+fmtDate(weekStart(w))+' إلى '+fmtDate(studyDate(w*5+4))+'</span></b><button class="btn sm ghost" id="rNext" '+(w>=NCW-1?'disabled':'')+'>←</button></div>';
@@ -3848,6 +3872,29 @@ function rReview(){
   var notes=[];Object.keys(S.notes).forEach(function(id){var p=id.split('.');if(!TR[p[0]])return;var pk=posOf(p[0],+p[1],+p[2]);if(pk!=null&&Math.floor(pk/5)===w&&S.notes[id].trim())notes.push('- '+L(p[0],+p[1],+p[2]).t+': '+S.notes[id].trim())});if(notes.length)lines.push('ملاحظاتي وأسئلتي:\n'+notes.join('\n'));
   copy(lines.join('\n'))};
 }
+var revF=0;
+function rReviewFlex(){
+ var el=$('#v-review'),dw=dayIdx(TODAY),ws=addDays(TODAY,-dw+7*revF),we=addDays(ws,6),pws=addDays(ws,-7),pwe=addDays(ws,-1),key='f'+ws,R=S.reviews[key]||(S.reviews[key]={});
+ var h='<h2>📝 مراجعة الأسبوع</h2><div class="row"><button class="btn sm ghost" id="rPrev">→</button><b style="flex:1;text-align:center">'+(revF===0?'هذا الأسبوع':revF===-1?'الأسبوع الماضي':'قبل '+(-revF)+' أسابيع')+'<br><span class="small muted">'+fmtDate(ws)+' إلى '+fmtDate(we)+'</span></b><button class="btn sm ghost" id="rNext" '+(revF>=0?'disabled':'')+'>←</button></div>';
+ var tot=0,qs=0,qn=0,rows='',per={};
+ Object.keys(S.done).forEach(function(id){var x=S.done[id],k=id.split('.')[0];if(!TR[k]||!x||!x.d||x.d<ws||x.d>we)return;per[k]=(per[k]||0)+1;tot++;if(x.n){qs+=x.s;qn+=x.n}});
+ ORDER.forEach(function(k){rows+='<div class="row" style="justify-content:space-between;--tc:'+TR[k].color+';margin:.3rem 0"><span>'+TR[k].icon+' '+TR[k].name+'</span><b>'+(per[k]||0)+'</b></div>'});
+ var prev=doneOn(pws,pwe),qp=qn?Math.round(qs/qn*100):null;
+ h+='<div class="card"><b>1. ماذا أنجزتِ؟ (يُحسب تلقائيًا)</b>'+rows+'<div class="row" style="justify-content:space-between;margin-top:.4rem"><span>المجموع: <b>'+tot+'</b> '+(tot>2&&tot<11?'دروس':'درسًا')+' (الأسبوع الذي قبله: '+prev+')</span><span>متوسط الاختبارات: <b>'+(qp===null?'لا يوجد':qp+'%')+'</b></span></div></div>';
+ var v;if(!tot)v='أسبوع بلا دروس، وهذا يحدث مع الأطفال والبيت. لا تعويض ولا لوم: ابدئي بأصغر خطوة، مقطع حفظ أو 5 بطاقات، متى وجدتِ دقائق.';
+ else if(prev&&tot<prev)v='أنجزتِ '+tot+' هذا الأسبوع، أقل من الأسبوع الذي قبله ('+prev+'). لا بأس، فالمهم ألا ينقطع الخيط. حافظي على مراجعة القرآن ولو قليلًا.';
+ else v='أنجزتِ '+tot+' '+(tot>2&&tot<11?'دروس':'درسًا')+' على راحتك. بارك الله فيك، والاستمرار أهم من الكثرة.';
+ if(qp!==null&&qp<60)v+=' درجات الاختبارات منخفضة ('+qp+'%): أعيدي قراءة الشرح قبل الدرس التالي.';
+ h+='<div class="card"><b>2. التقييم</b><div class="verdict v-ok">'+v+'</div></div>';
+ h+='<div class="card"><b>3. تأملك</b><label class="small muted">ما أهم ما تعلمتِه؟</label><textarea data-t="learn">'+esc(R.learn||'')+'</textarea><label class="small muted">ما الذي عطّلك؟</label><textarea data-t="block">'+esc(R.block||'')+'</textarea><label class="small muted">خطوة صغيرة واحدة للأسبوع القادم</label><textarea data-t="decide">'+esc(R.decide||'')+'</textarea></div>';
+ h+='<div class="card"><b>4. القادم في كل مسار</b>';ORDER.forEach(function(k){var n=nextIdx(k),a=at(k,n);h+='<div style="margin-top:.4rem;color:'+TR[k].color+'"><b>'+TR[k].icon+' '+TR[k].name+':</b> <span'+(a&&a.l.en?' dir="ltr"':'')+' style="color:var(--fg,inherit)">'+(a?esc(a.l.t):'أتممتِ المسار')+'</span></div>'});h+='</div>';
+ h+='<div class="card"><button class="btn" id="rCopy">انسخي ملخص الأسبوع</button><p class="small muted">إن رغبتِ، الصقيه في محادثتنا لأراجعه معك.</p></div>';
+ el.innerHTML=h;
+ $('#rPrev').onclick=function(){revF--;rReviewFlex()};$('#rNext').onclick=function(){if(revF<0){revF++;rReviewFlex()}};
+ $$('textarea[data-t]',el).forEach(function(t){t.oninput=function(){R[t.dataset.t]=t.value;save()}});
+ $('#rCopy').onclick=function(){var lines=['مراجعة الأسبوع ('+ws+' إلى '+we+')'];ORDER.forEach(function(k){lines.push(TR[k].name+': '+(per[k]||0))});lines.push('المجموع: '+tot+' (قبله: '+prev+')، متوسط الاختبارات: '+(qp===null?'-':qp+'%'));
+  if(R.learn)lines.push('تعلمت: '+R.learn);if(R.block)lines.push('عطّلني: '+R.block);if(R.decide)lines.push('خطوتي: '+R.decide);copy(lines.join('\n'))};
+}
 function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('نُسخ الملخص')},function(){fallback()})}else fallback();
  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('نُسخ الملخص')}catch(e){toast('انسخيه يدويًا')}document.body.removeChild(ta)}}
 
@@ -3860,13 +3907,13 @@ function rMore(){
  h+='<details class="card"><summary><b>اختبار تحديد المستوى في الإنجليزية (20 دقيقة)</b></summary><div id="ptest"></div></details>';
  h+='<details class="card"><summary><b>مع الطفلين وزوجك</b></summary><ul><li><b>يوميًا (10 د):</b> آية الأسبوع بعد المغرب، ونجمة على لوحة الثلاجة. وقصة النوم من درس السيرة تنتهي بسؤال: «ماذا كنت ستفعل لو كنت مكانه؟»</li><li><b>الثلاثاء:</b> حديث الأسبوع على الغداء، وكل فرد يذكر مثالًا يطبقه.</li><li><b>الجمعة مع زوجك (30 د):</b> تسميع آية الأسبوع، سؤالان عن السيرة، وعمل خير للأسبوع القادم.</li><li><b>صلاة جماعة في البيت:</b> صلاة واحدة يوميًا على الأقل بإمامة زوجك عند وجوده.</li><li><b>شهريًا:</b> أم المؤمنين التي تدرسينها تُحكى للطفلين مع رسمة يصنعانها، واحتفال صغير عند إتمام سورة.</li><li><b>بالإنجليزية:</b> جملتان يوميًا مع الطفلين (ألوان، أعداد، Wash your hands).</li><li><b>مع زوجك وحده:</b> جلسة شهرية لقراءة باب حق الزوجين من رياض الصالحين.</li></ul></details>';
  h+='<details class="card"><summary><b>تجهيزات مرة واحدة (عند توفر الإنترنت)</b></summary><ul><li>مصحف ورقي برواية قالون عن نافع.</li><li>تطبيق مصحف يسمح بتنزيل التلاوات، وتنزيل تلاوة الحصري «المصحف المعلّم» لجزء عمّ.</li><li>شرح صوتي للقاعدة النورانية ولتحفة الأطفال.</li><li>كتب PDF: الرحيق المختوم، الأربعون النووية وشرحها، متن الأخضري، تفسير السعدي، تراجم سيدات بيت النبوة.</li><li>كتاب English Grammar in Use (Murphy)، و10 حلقات من BBC 6 Minute English شهريًا.</li><li>دفتر بثلاثة أقسام: طب الأسنان، الإنجليزية، العلوم الشرعية.</li></ul></details>';
- h+='<div class="card"><b>الإعدادات</b><div class="grid2" style="margin-top:.5rem"><label>تاريخ بدء المنظومة (يوم دراسة)<input type="date" id="sDate" value="'+startDate()+'"></label><label>سرعة النطق الإنجليزي<select id="sRate"><option value="0.7">بطيء</option><option value="0.85">متوسط</option><option value="1">عادي</option></select></label></div><p class="small muted">غيّري تاريخ البدء إن بدأتِ متأخرة، فيُعاد ترتيب الأسابيع على التاريخ الجديد.</p></div>';
+ h+='<div class="card"><b>الإعدادات</b><label style="display:flex;gap:.5rem;align-items:center;margin:.5rem 0"><input type="checkbox" id="sFlex" '+(FLEX()?'checked':'')+' style="transform:scale(1.3)"> <span><b>الدراسة على راحتي</b> (بلا مواعيد ولا مدة ولا أيام ثابتة)</span></label><div class="grid2" style="margin-top:.5rem"><label>تاريخ بدء المنظومة (يوم دراسة)<input type="date" id="sDate" value="'+startDate()+'"></label><label>سرعة النطق الإنجليزي<select id="sRate"><option value="0.7">بطيء</option><option value="0.85">متوسط</option><option value="1">عادي</option></select></label></div><p class="small muted">غيّري تاريخ البدء إن بدأتِ متأخرة، فيُعاد ترتيب الأسابيع على التاريخ الجديد.</p></div>';
  h+=syncCard();
  h+='<div class="card"><b>النسخ الاحتياطي والنقل اليدوي</b><p class="small muted">احفظي نسخة كل خميس بعد آخر درس. وللنقل دون مزامنة: «نسخ التقدم كنص» هنا، وأرسليه لنفسك (واتساب مثلًا)، ثم في الجهاز الآخر الصقيه في الخانة بالأسفل واضغطي «دمج». الدمج يضيف تقدّم الجهاز الآخر ولا يمسح ما عندك.</p><div class="row"><button class="btn" id="bExp">تصدير نسخة</button><label class="btn ghost">استيراد نسخة<input type="file" id="bImp" accept=".json,application/json" hidden></label><button class="btn ghost" id="bCopy">نسخ التقدم كنص</button><button class="btn ghost" id="bReset" style="color:var(--bad)">مسح كل التقدم</button></div><div class="row" style="margin-top:.5rem"><textarea id="bPaste" dir="ltr" rows="2" placeholder="الصقي التقدم المنسوخ هنا" style="flex:1;min-width:12rem"></textarea><button class="btn ghost" id="bMerge">دمج</button></div></div>';
  h+='<p class="small muted" style="text-align:center">منظومتي · النسخة 1 · ديسمبر 2026<br>«من سلك طريقًا يلتمس فيه علمًا سهّل الله له به طريقًا إلى الجنة» رواه مسلم (2699)</p>';
  el.innerHTML=h;
  $('#sRate').value=String(S.set.rate||0.85);$('#sRate').onchange=function(){S.set.rate=+this.value;save();speak('Hello. This is the speed.')};
- $('#sDate').onchange=function(){if(!this.value)return;if(!isStudy(this.value)){toast('اختاري يوم دراسة (الأحد إلى الخميس)');this.value=startDate();return}S.set.start=this.value;save();toast('تم تعديل تاريخ البدء')};
+ $('#sFlex').onchange=function(){S.set.flex=this.checked?1:0;S.mt=S.mt||{};S.mt['set/flex']=Date.now();save();location.reload()};$('#sDate').onchange=function(){if(!this.value)return;if(!isStudy(this.value)){toast('اختاري يوم دراسة (الأحد إلى الخميس)');this.value=startDate();return}S.set.start=this.value;save();toast('تم تعديل تاريخ البدء')};
  $('#bExp').onclick=function(){var b=new Blob([JSON.stringify(S)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='manzuma-mawadda-'+TODAY+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('تم تنزيل النسخة')};
  $('#bImp').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.done)throw 0;importMerge(d);toast('تم دمج النسخة مع تقدمك');rMore()}catch(e){toast('الملف غير صالح')}};r.readAsText(f)};
  $('#bReset').onclick=function(){var b=this;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكدة؟ اضغطي مرة ثانية للمسح';setTimeout(function(){delete b.dataset.sure;b.textContent='مسح كل التقدم'},5000);return}try{localStorage.removeItem(KEY);localStorage.removeItem(SYK)}catch(e){}location.reload()};
@@ -4088,7 +4135,7 @@ function bindMaterial(k,w,i){$$('[data-sur]',LV).forEach(function(b){b.onclick=f
 
 // ---- واجهة المصحف ----
 function rLib(){var el=$('#v-lib'),h='<h2>📖 المصحف والمكتبة</h2>';
- var K=studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY)),qa=K>=0?at('quran',K):null,ql=qa&&qa.l,W=qa?qa.w:-1,today=[];
+ var K=FLEX()?nextIdx('quran'):studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY)),qa=K>=0?at('quran',K):null,ql=qa&&qa.l,W=qa?qa.w:-1,today=[];
  if(ql)today=ql.hifz?surahByName(ql.hifz):(W>=0?surahRangeFrom(quranWeekTitle(W)):[]);
  if(today.length)h+='<div class="card hero"><b>حلقة اليوم</b><div class="muted">'+esc(ql.hifz||quranWeekTitle(W))+'</div><div class="row" style="margin-top:.5rem">'+today.map(function(s){return '<button class="btn ghost" data-sur="'+s+'" data-mode="halaqa">🎧 '+SN[s]+'</button>'}).join('')+'</div></div>';
  var due=hifzDue();
@@ -4123,8 +4170,8 @@ if(IS_APP&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('s
 
 // ---- دليل الاستخدام ----
 var GUIDE='<ol class="guide">'+
-'<li><b>☀️ اليوم:</b> افتحيه كل يوم. فيه دروس اليوم الأربعة بمواعيدها: القرآن بعد الفجر (35 د)، وطب الأسنان (35 د)، والإنجليزية (35 د)، والعلوم الشرعية مساءً (25 د). اضغطي «ابدئي الدرس». إن تأخر درس ظهرت علامة «متأخرة» وزر «أكملي الفائت أولًا». وفي اليوم الصعب يكفي الحد الأدنى: 10 د قرآن و10 د بطاقات.</li>'+
-'<li><b>داخل الدرس:</b> اقرئي الهدف ثم الشرح والأمثلة، ونفّذي النشاط. شغّلي المؤقت ⏱ إن أردتِ. أجيبي الاختبار ثم «صحّحي» (80% فأكثر ممتاز). اكتبي ملاحظتك، ثم اضغطي <b>«أنهيتُ الدرس ✓»</b> ليُحسب في تقدمك. في الإنجليزية اضغطي أي كلمة عليها 🔊 لتسمعي نطقها.</li>'+
+(FLEX()?'<li><b>☀️ اليوم:</b> افتحيه متى وجدتِ وقتًا. فيه درسك التالي في كل مسار، بلا مواعيد ولا مدة ولا «تأخير». اضغطي «ابدئي الدرس»، وأغلقيه متى احتجتِ، فيبقى مكانك محفوظًا حتى تضغطي «أنهيتُ الدرس».</li>':'<li><b>☀️ اليوم:</b> افتحيه كل يوم. فيه دروس اليوم الأربعة بمواعيدها: القرآن بعد الفجر (35 د)، وطب الأسنان (35 د)، والإنجليزية (35 د)، والعلوم الشرعية مساءً (25 د). اضغطي «ابدئي الدرس». إن تأخر درس ظهرت علامة «متأخرة» وزر «أكملي الفائت أولًا». وفي اليوم الصعب يكفي الحد الأدنى: 10 د قرآن و10 د بطاقات.</li>')+
+'<li><b>داخل الدرس:</b> اقرئي الهدف ثم الشرح والأمثلة، ونفّذي النشاط. أجيبي الاختبار ثم «صحّحي» (80% فأكثر ممتاز). اكتبي ملاحظتك، ثم اضغطي <b>«أنهيتُ الدرس ✓»</b> ليُحسب في تقدمك. في الإنجليزية اضغطي أي كلمة عليها 🔊 لتسمعي نطقها.</li>'+
 '<li><b>📖 المصحف:</b> الفاتحة وجزء عمّ مكتوبان كاملين برواية قالون بخط مصحف قالون. اضغطي أي سورة، ثم اختاري:<ul><li><b>📖 قراءة:</b> اضغطي أي آية لتسمعيها وتقرئي تفسيرها، أو «استمعي للسورة مع المتابعة».</li><li><b>🎧 حلقة التحفيظ:</b> حددي الآيات وعدد التكرار، ثم استمعي، ثم فعّلي «وقفة للترديد»، ثم أخفي النص تدريجيًا (أوائل الكلمات، ثم أول كلمة، ثم مخفي). في «مخفي» اقرئي من حفظك، واضغطي الآية لتكشفيها، وقيّميها ✓ أو ✗. سجّلي صوتك بزر 🎙 وقارنيه بالحصري.</li><li><b>📝 التفسير الميسر:</b> كل مجموعة آيات وتحتها معناها.</li></ul>وفيه أيضًا: محفوظاتي ومواعيد مراجعتها، واختيار القارئ، وأصول رواية قالون، والأربعون النووية.</li>'+
 '<li><b>📚 المسارات:</b> خطة السنة كاملة (48 أسبوعًا) لكل مسار، مع ما أنجزتِ. الدروس الرمادية «قادمة»: عنوانها محدد ومحتواها يُضاف قبل موعدها. ودروس القرآن والحديث والتفسير القادمة فيها النص الكامل من الآن.</li>'+
 '<li><b>🗂️ البطاقات:</b> 10 دقائق يوميًا لمصطلحات الأسنان والإنجليزية. اقلبي البطاقة، ثم اختاري «عرفتها» أو «لم أعرفها»، فتعود إليك الصعبة أسرع. كلمات كل درس إنجليزي تُضاف وحدها عند إنهائه.</li>'+
@@ -4365,7 +4412,7 @@ function spHub(){return '<div class="card sphub"><b>✨ ركني الخاص</b><
 function spBind(el){$$('[data-sp]',el).forEach(function(b){b.onclick=function(){({journey:spJourney,ready:spReady,talk:spTalk,brush:spBrush})[b.dataset.sp]()}})}
 var _spRT=rToday;rToday=function(){_spRT();var el=$('#v-today');try{spCheckBadges()}catch(e){}
  var hero=$('.hero',el);if(hero)hero.insertAdjacentHTML('afterend',spHub());
- if(!isStudy(TODAY)&&TODAY>=startDate()){var c=$$('.card.session',el)[0];if(c)c.insertAdjacentHTML('afterend',spFamilyCard())}
+ if(!FLEX()&&!isStudy(TODAY)&&TODAY>=startDate()){var c=$$('.card.session',el)[0];if(c)c.insertAdjacentHTML('afterend',spFamilyCard())}
  spBind(el)};
 if(cur==='today')try{rToday()}catch(e){}
 (function(){var m=/[?&]sp=(\w+)/.exec(location.search);if(m)setTimeout(function(){({journey:spJourney,ready:spReady,talk:spTalk,brush:spBrush,cert:function(){spCert(0)}})[m[1]]()},300)})();
@@ -4634,8 +4681,8 @@ function tjLesson(i){tjStop();var r=TJ[i],h='<div class="card lhead" style="--tc
   var cl=$('#spClose',L);var oc=cl.onclick;cl.onclick=function(){tjStop();oc()}})}
 // حكم اليوم: درس تجويد واحد لكل يوم دراسة من بداية المنظومة (ضمن وقت القرآن)
 function tjToday(){var K=studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY));if(K<0)K=0;var i=tjNext();if(i<0)return '';var r=TJ[i];
- return '<div class="card session" style="--tc:var(--c-quran)"><div class="ic">📗</div><div class="body"><div class="slot">تجويد قالون · ضمن وقت القرآن ('+arN(r.min)+' د)</div><div class="tt">الدرس '+arN(i+1)+': '+esc(r.t)+'</div><div class="row" style="margin-top:.4rem"><button class="btn sm" data-tjgo="'+i+'">▶ ابدئي الدرس</button><button class="btn sm ghost" data-tjgo="v'+i+'">🎬 الفيديو</button><button class="btn sm ghost" data-tjgo="all">كل الأحكام</button></div></div></div>'}
-var _tjRT=rToday;rToday=function(){_tjRT();var el=$('#v-today');if(isStudy(TODAY)||TODAY<startDate()){var c=$$('.card.session',el)[0];if(c)c.insertAdjacentHTML('afterend',tjToday())}
+ return '<div class="card session" style="--tc:var(--c-quran)"><div class="ic">📗</div><div class="body"><div class="slot">تجويد قالون'+(FLEX()?' · درسك التالي':' · ضمن وقت القرآن ('+arN(r.min)+' د)')+'</div><div class="tt">الدرس '+arN(i+1)+': '+esc(r.t)+'</div><div class="row" style="margin-top:.4rem"><button class="btn sm" data-tjgo="'+i+'">▶ ابدئي الدرس</button><button class="btn sm ghost" data-tjgo="v'+i+'">🎬 الفيديو</button><button class="btn sm ghost" data-tjgo="all">كل الأحكام</button></div></div></div>'}
+var _tjRT=rToday;rToday=function(){_tjRT();var el=$('#v-today');if(FLEX()||isStudy(TODAY)||TODAY<startDate()){var c=$$('.card.session',el)[0];if(c)c.insertAdjacentHTML('afterend',tjToday())}
  $$('[data-tjgo]',el).forEach(function(b){b.onclick=function(){var g=b.dataset.tjgo;g==='all'?tjOpen():g[0]==='v'?tjVideo(+g.slice(1)):tjLesson(+g)}})};
 var _tjRL=rLib;rLib=function(){_tjRL();var el=$('#v-lib'),d=TJ.filter(function(r,i){return S.tj[i]}).length;var x=$('.card',el);var html='<div class="card hero tjhero"><b>📗 أحكام التجويد برواية قالون</b><div class="small">'+arN(TJ.length)+' درسًا بالشرح والصوت والصورة والأمثلة الملوّنة من مصحف قالون · أتممتِ '+arN(d)+'</div><button class="btn" id="tjGo" style="margin-top:.5rem">افتحي دروس التجويد</button></div>';
  if(x)x.insertAdjacentHTML('beforebegin',html);else el.insertAdjacentHTML('beforeend',html);$('#tjGo',el).onclick=function(){tjOpen()}};
@@ -4904,7 +4951,7 @@ function wwRing(ds){var t=wwPray(ds),now=ds===ymd(new Date())?wwNowH():null,cx=2
  s+='<path d="'+arc(168,t[0],t[1])+'" fill="none" stroke="#7b8fc7" stroke-width="22" opacity=".85"/>';
  for(var h=0;h<24;h++){var a=P(150,h),b=P(h%6?154:146,h);s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="var(--muted)" stroke-width="'+(h%6?1:2)+'"/>'}
  [0,6,12,18].forEach(function(h){var q=P(130,h);s+='<text x="'+q[0]+'" y="'+(q[1]+5)+'" font-size="13" text-anchor="middle" fill="var(--muted)">'+(h===0?'12 ل':h===12?'12 ظ':h===6?'6 ص':'6 م')+'</text>'});
- if(isStudy(ds))wwPlan(t).forEach(function(x){var tr=TR[x[0]];s+='<path d="'+arc(110,x[1],x[1]+x[2]/60)+'" fill="none" stroke="'+tr.color+'" stroke-width="18" stroke-linecap="round"/>';var q=P(86,x[1]+x[2]/120);s+='<text x="'+q[0]+'" y="'+(q[1]+7)+'" font-size="19" text-anchor="middle">'+tr.icon+'</text>'});
+ if(isStudy(ds)&&!FLEX())wwPlan(t).forEach(function(x){var tr=TR[x[0]];s+='<path d="'+arc(110,x[1],x[1]+x[2]/60)+'" fill="none" stroke="'+tr.color+'" stroke-width="18" stroke-linecap="round"/>';var q=P(86,x[1]+x[2]/120);s+='<text x="'+q[0]+'" y="'+(q[1]+7)+'" font-size="19" text-anchor="middle">'+tr.icon+'</text>'});
  t.forEach(function(h,i){var q=P(168,h),l=P(196,h);s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(i===1?5:8)+'" fill="#fff" stroke="var(--acc)" stroke-width="3"/><text x="'+l[0]+'" y="'+(l[1]+5)+'" font-size="'+(i===1?12:14)+'" font-weight="800" text-anchor="middle" fill="var(--ink)">'+WW_PN[i]+'</text>'});
  if(now!=null){var e=P(160,now);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#d1495b" stroke-width="4" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="7" fill="#d1495b"/>'}
  var nx=wwNext();if(now!=null)s+='<text x="'+cx+'" y="'+(cy+40)+'" font-size="15" text-anchor="middle" fill="var(--muted)">'+WW_PN[nx.i]+' بعد</text><text x="'+cx+'" y="'+(cy+66)+'" font-size="22" font-weight="900" text-anchor="middle" fill="var(--acc)">'+wwDur(nx.in)+'</text>';
@@ -4914,7 +4961,7 @@ function wwDay(ds){ds=ds||ymd(new Date());var p=wwPset(),loc=wwLoc(),t=wwPray(ds
  h+='<div class="card">'+wwRing(ds)+'<p class="small muted" style="text-align:center">الحلقة الخارجية: النهار ذهبي والليل كحلي. الأقواس الداخلية: جلسات دراستك المقترحة. العقرب الأحمر: الآن.</p>'+
   '<div class="row" style="justify-content:center"><button class="btn sm ghost" id="wwD-">→ أمس</button><button class="btn sm ghost" id="wwD0">اليوم</button><button class="btn sm ghost" id="wwD1">غدًا ←</button></div></div>';
  h+='<div class="card"><b>المواقيت</b>'+t.map(function(x,i){var on=ds===ymd(new Date())&&i===nx.i&&!nx.tom;return '<div class="wwpt'+(on?' now':'')+'"><span>'+WW_PN[i]+(on?' · التالية':'')+'</span><span>'+wwFmt(x)+'</span></div>'}).join('')+'</div>';
- if(isStudy(ds)){h+='<div class="card"><b>🗓️ جدول دراستك المقترح حول الصلوات</b><p class="small muted">مبني على أوقات اليوم الحقيقية، فيتحرك معكِ بين الشتاء والصيف.</p>'+wwPlan(t).map(function(x){var tr=TR[x[0]],a=at(x[0],Math.max(0,studyIdx(ds))),dn=a&&isDone(a.id);
+ if(isStudy(ds)&&!FLEX()){h+='<div class="card"><b>🗓️ جدول دراستك المقترح حول الصلوات</b><p class="small muted">مبني على أوقات اليوم الحقيقية، فيتحرك معكِ بين الشتاء والصيف.</p>'+wwPlan(t).map(function(x){var tr=TR[x[0]],a=at(x[0],Math.max(0,studyIdx(ds))),dn=a&&isDone(a.id);
    return '<div class="card session'+(dn?' done':'')+'" style="--tc:'+tr.color+';margin:.4rem 0"><div class="ic">'+tr.icon+'</div><div class="body"><div class="slot">'+wwFmt(x[1])+' إلى '+wwFmt(x[1]+x[2]/60)+' · '+x[3]+'</div><div class="tt"'+(tr.en?' dir="ltr" style="text-align:left"':'')+'>'+(a?esc(a.l.t):tr.name)+'</div>'+(a&&!a.l.soon?'<div class="row"><button class="btn sm" data-open="'+a.id+'">افتحي الدرس</button><button class="btn sm ghost" data-focus="'+x[0]+'">🎧 جلسة تركيز</button></div>':'')+'</div></div>'}).join('')+'</div>'}
  else h+='<div class="card">🌿 يوم راحة: لا دروس. صلاة في وقتها، ووقت للأسرة.</div>';
  h+='<details class="card"><summary><b>⚙️ المدينة وطريقة الحساب</b></summary><label>المدينة<select id="wwCity">'+WW_CITIES.map(function(c,i){return '<option value="'+i+'"'+((p.c||0)===i?' selected':'')+'>'+c[0]+'</option>'}).join('')+'<option value="-1"'+(p.c===-1?' selected':'')+'>موقعي الحالي (GPS)</option></select></label>'+
@@ -4953,7 +5000,7 @@ function wwSound(kind){wwSoundStop();if(kind==='silent')return;var AC=window.Aud
 function wwBell(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var c=new AC();[528,792,1056].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.25/(i+1),c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+4);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+4.2)});setTimeout(function(){try{c.close()}catch(e){}},5000)}
 function wwFocusLog(min){S.focus=S.focus||{};var f=S.focus[TODAY]||{m:0,n:0};f.m=Math.round((f.m||0)+min);if(min>=10)f.n=(f.n||0)+1;S.focus[TODAY]=f;save();try{spCheckBadges()}catch(e){}}
 function wwFocusTotals(){var m=0,n=0;Object.keys(S.focus||{}).forEach(function(d){m+=S.focus[d].m||0;n+=S.focus[d].n||0});return {m:m,n:n}}
-function wwFocus(tk){var K=Math.max(0,studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY)));tk=tk||ORDER.filter(function(k){var a=at(k,K);return a&&!isDone(a.id)})[0]||'quran';
+function wwFocus(tk){var K=Math.max(0,studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY)));tk=tk||ORDER.filter(function(k){var a=at(k,FLEX()?nextIdx(k):K);return a&&!isDone(a.id)})[0]||'quran';
  var cfg={tk:tk,min:TR[tk].min,snd:S.set.fsnd||'rain'},tot=wwFocusTotals(),td=(S.focus||{})[TODAY];
  var h='<div class="card hero"><div style="font-size:1.2rem;font-weight:800">🎧 وضع التركيز</div><div class="muted">جلسة واحدة بلا مقاطعة: الشاشة تبقى مضاءة، وصوت طبيعي هادئ مولَّد على جهازك دون إنترنت، وجرس لطيف في النهاية.</div>'+
   '<div class="stats"><div class="stat"><b>'+(td?td.m:0)+'</b>دقيقة اليوم</div><div class="stat"><b>'+Math.round(tot.m/6)/10+'</b>ساعة إجمالًا</div><div class="stat"><b>'+tot.n+'</b>جلسة مكتملة</div></div></div>';
@@ -4969,7 +5016,7 @@ function wwFocus(tk){var K=Math.max(0,studyIdx(isStudy(TODAY)?TODAY:nextStudy(TO
   $$('[data-snd]',LVx).forEach(function(b){b.onclick=function(){cfg.snd=b.dataset.snd;S.set.fsnd=cfg.snd;save();pr('data-snd',cfg.snd);wwSound(cfg.snd);clearTimeout(wwFocus._t);wwFocus._t=setTimeout(wwSoundStop,4000)}});
   wwStopFns.push(wwSoundStop);
   $('#wwGo',LVx).onclick=function(){clearTimeout(wwFocus._t);wwFocusRun(cfg)}})}
-function wwFocusRun(cfg){var tr=TR[cfg.tk],K=Math.max(0,studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY))),a=at(cfg.tk,K),total=cfg.min*60,el=0,paused=false,lock=null,phase='breath',bt=0;
+function wwFocusRun(cfg){var tr=TR[cfg.tk],K=Math.max(0,studyIdx(isStudy(TODAY)?TODAY:nextStudy(TODAY))),a=at(cfg.tk,FLEX()?nextIdx(cfg.tk):K),total=cfg.min*60,el=0,paused=false,lock=null,phase='breath',bt=0;
  var ov=document.createElement('div');ov.id='wwFocus';document.body.appendChild(ov);wwSound(cfg.snd);
  function wl(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l},function(){})}catch(e){}}wl();
  var vis=function(){if(document.visibilityState==='visible'&&!lock)wl()};document.addEventListener('visibilitychange',vis);
@@ -5041,7 +5088,8 @@ function wwStats(){var st=startDate(),byDay={},tot=0,qs=0,qn=0;Object.keys(S.don
  // الإيقاع والتوقع
  var K=TODAY<st?0:studyIdx(isStudy(TODAY)?addDays(TODAY,1):nextStudy(TODAY)),exp=0;ORDER.forEach(function(k){exp+=Math.min(K,totalOf(k))});
  var all=0;ORDER.forEach(function(k){all+=totalOf(k)});var pace=exp?tot/exp:0,fc='';
- if(K>=3&&tot>0){var need=Math.ceil((all-tot)/(tot/K)),fin=studyDate(K+need);fc='بإيقاعك الحالي ('+tot+' درسًا في '+K+' يوم دراسة) تنهين السنة كاملة في <b>'+fmtDate(fin)+'</b>'+(pace>=.95?'، أي في موعدها أو قبله. ممتاز.':'. ولتعودي إلى الموعد: أكملي '+(exp-tot)+' '+(exp-tot>2&&exp-tot<11?'دروس':'درسًا')+' فائتة بدرس إضافي واحد يوميًا.')}
+ if(FLEX()){var ld=learnDays();fc=ld>=3&&tot>0?'تعلّمتِ في '+ld+' يومًا وأنجزتِ '+tot+' درسًا، بمعدل '+(Math.round(tot/ld*10)/10)+' في يوم التعلّم. لا موعد نهائي: تكملين على راحتك.':'يظهر الإيقاع بعد 3 أيام تعلّم.'}
+ else if(K>=3&&tot>0){var need=Math.ceil((all-tot)/(tot/K)),fin=studyDate(K+need);fc='بإيقاعك الحالي ('+tot+' درسًا في '+K+' يوم دراسة) تنهين السنة كاملة في <b>'+fmtDate(fin)+'</b>'+(pace>=.95?'، أي في موعدها أو قبله. ممتاز.':'. ولتعودي إلى الموعد: أكملي '+(exp-tot)+' '+(exp-tot>2&&exp-tot<11?'دروس':'درسًا')+' فائتة بدرس إضافي واحد يوميًا.')}
  else fc='يظهر التوقع بعد 3 أيام دراسة.';
  // أفضل يوم
  var wd=[0,0,0,0,0];Object.keys(byDay).forEach(function(d){var g=parse(d).getDay();if(g<5)wd[g]+=byDay[d]});var bw=wd.indexOf(Math.max.apply(null,wd));
@@ -5144,7 +5192,7 @@ try{SP_BADGES.push(
  ['chart3','🦷','مخطِّطة ماهرة','80% فأكثر في حالات Charting Lab الثلاث',function(){var c=S.chart||{};return [0,1,2].every(function(i){return (c[i]||0)>=80})}])}catch(e){}
 function wwHub(){var ms=wwMistStats(),td=(S.focus||{})[TODAY],cb=Object.keys(S.chart||{}).length;
  return '<div class="card sphub wwhub"><b>🚀 أدواتي الذكية</b>'+wwStrip()+'<div class="tbgrid" style="margin-top:.5rem">'+
- [['pray','🕌','يومي مع الصلاة','المواقيت وجدول الدراسة'],['focus','🎧','وضع التركيز',td?td.m+' د اليوم':'35 د بلا مقاطعة'],['mist','📕','دفتر أخطائي',ms.due?ms.due+' للمراجعة اليوم':ms.all?ms.mast+' أُتقن':'يُجمع تلقائيًا'],['stats','📈','لوحة إنجازي','خريطة السنة والتوقع'],['chart','🦷','Charting Lab',cb?cb+' / 3 cases':'Odontogram cases']]
+ [['pray','🕌','يومي مع الصلاة','المواقيت وجدول الدراسة'],['focus','🎧','وضع التركيز',td?td.m+' د اليوم':(FLEX()?'جلسة بلا مقاطعة':'35 د بلا مقاطعة')],['mist','📕','دفتر أخطائي',ms.due?ms.due+' للمراجعة اليوم':ms.all?ms.mast+' أُتقن':'يُجمع تلقائيًا'],['stats','📈','لوحة إنجازي','خريطة السنة والتوقع'],['chart','🦷','Charting Lab',cb?cb+' / 3 cases':'Odontogram cases']]
  .map(function(x){return '<button class="tbbtn" data-ww="'+x[0]+'"><span class="e">'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></button>'}).join('')+'</div></div>'}
 function wwGo(k){({pray:function(){wwDay()},focus:function(){wwFocus()},mist:wwMist,stats:wwStats,chart:function(){wwChart()}})[k]()}
 var _wwRT=rToday;rToday=function(){_wwRT();var el=$('#v-today');try{wwHarvest()}catch(e){}
